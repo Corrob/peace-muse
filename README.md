@@ -5,7 +5,8 @@ A quiet web practice for understanding a feeling and taking one kind step —
 
 Free, no accounts, no tracking. Nothing you write ever leaves your device.
 
-Grown from the book *The Dance of Love and Light*. Intended home: **peacemuse.org**.
+Grown from the book [*The Dance of Love and Light*](https://a.co/d/0909tTeI) by
+Cory Harasha. Intended home: **peacemuse.org**.
 
 > **This is not therapy.** Peace Muse is a self-guided reflection practice for
 > everyday feelings. It is not diagnosis or treatment, and it is not built for
@@ -117,5 +118,5 @@ MIT — see [LICENSE](./LICENSE). That covers the practice text and the feelings
 and needs vocabulary as well as the code, so you're free to fork, adapt, and
 ship your own version.
 
-The practice grew out of *The Dance of Love and Light*; attribution is
-appreciated but not required.
+The practice grew out of [*The Dance of Love and Light*](https://a.co/d/0909tTeI)
+by Cory Harasha; attribution is appreciated but not required.

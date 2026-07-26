@@ -193,7 +193,11 @@ export default function About() {
           <a href="https://www.cnvc.org/" target="_blank" rel="noopener noreferrer">
             Nonviolent Communication
           </a>
-          . It grew out of the book <em>The Dance of Love and Light</em>.
+          . It grew out of the book{" "}
+          <a href="https://a.co/d/0909tTeI" target="_blank" rel="noopener noreferrer">
+            <em>The Dance of Love and Light</em>
+          </a>{" "}
+          by Cory Harasha.
         </p>
         <p>
           It leans on well-studied ideas — naming a feeling to soften it, allowing before
@@ -285,7 +289,7 @@ export default function About() {
       </div>
 
       <p className={styles.foot}>
-        Peace Muse · from <em>The Dance of Love and Light</em>
+        Peace Muse · from <em>The Dance of Love and Light</em> by Cory Harasha
       </p>
     </div>
   );
