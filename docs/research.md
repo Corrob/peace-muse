@@ -3,6 +3,7 @@
 **For:** Peace Muse (peacemuse.org) — Look / Let / Learn / Love
 **Purpose:** Evidence-based revisions to the single-session flow, aimed at increasing *felt* payoff at the end of one session and downstream behavior change.
 **Status:** Research synthesis + prioritized recommendations. Handoff document for prototype implementation.
+**See also:** [`music.md`](./music.md) — whether and where music belongs in this flow. It builds on §1.4 (rumination), §1.5 (soothing vs. excitement), §1.6 (peak-end) and §1.7 (the action plan), and does not restate them.
 
 ---
 
