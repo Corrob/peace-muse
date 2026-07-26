@@ -1,0 +1,30 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+.ember {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, color-mix(in oklab, var(--ember) 72%, #fff), var(--ember));
+  box-shadow: 0 0 54px color-mix(in oklab, var(--ember) 50%, transparent);
+  animation: breathe 11s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.64); }
+  36% { transform: scale(1); }
+  64% { transform: scale(1); }
+}
+.word {
+  min-height: 22px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  font-size: 14.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ember { animation: none; transform: scale(0.9); }
+}

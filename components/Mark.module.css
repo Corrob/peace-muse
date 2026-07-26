@@ -1,0 +1,23 @@
+/* Each arc draws itself once, in step order, then the whole set turns slowly. */
+.arc {
+  stroke-dashoffset: 45.378; /* == DASH: arc fully retracted */
+  animation: draw 0.85s cubic-bezier(0.22, 0.75, 0.3, 1) forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.spin {
+  transform-origin: 50% 50%;
+  /* Slow enough to read as drift, not motion. Starts after the arcs finish drawing. */
+  animation: turn 96s linear 1.6s infinite;
+}
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+/* The mark is decorative here — hold it still and fully drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .arc { stroke-dashoffset: 0; animation: none; }
+  .spin { animation: none; }
+}

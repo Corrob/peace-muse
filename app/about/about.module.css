@@ -1,0 +1,169 @@
+.page {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 72px) 24px 80px;
+}
+.back {
+  display: inline-block;
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+.back:hover { color: var(--ink); }
+.h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.h1 em { font-style: italic; color: var(--ember); }
+.lede { color: var(--muted); font-size: 18px; margin: 0 0 8px; max-width: 52ch; }
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 36px 0 12px;
+}
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+.stepcard {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.stepcard h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.stepcard h3 i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.stepcard p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.section { margin-top: 48px; }
+.section h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 12px;
+  scroll-margin-top: 24px;
+}
+.section p { color: var(--muted); margin: 0 0 14px; }
+.section strong { color: var(--ink); }
+.section a { color: var(--ember); font-weight: 600; text-decoration: none; }
+.section a:hover { text-decoration: underline; }
+
+.care {
+  /* .care isn't a .section, so it had no top margin — the caveat panel butted right into it. */
+  margin-top: 48px;
+  background: color-mix(in oklab, var(--danger) 7%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--danger) 26%, transparent);
+  border-radius: 16px;
+  padding: 22px 24px;
+  scroll-margin-top: 24px;
+}
+.care h2 { color: var(--ink); }
+.care a { color: var(--danger); }
+.care .num {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+
+/* evidence list — checkable claims, honest about size */
+.evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.evidence li {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.eclaim { font-family: var(--serif); font-size: 18px; margin: 0 0 5px; color: var(--ink); }
+.esrc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+/* Underline stays quiet so a paragraph of citations doesn't turn into a wall of links. */
+.cite {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.cite:hover,
+.cite:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+.esize {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  /* No uppercasing — "d" and "g" are the statistics' names, not styling. */
+  font-weight: 600;
+  color: var(--faint);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 6px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+/* Reads as a quiet inset panel, deliberately flatter than the claim cards above it. */
+.caveat {
+  margin-top: 16px;
+  background: color-mix(in oklab, var(--edge) 22%, transparent);
+  border: 1px solid color-mix(in oklab, var(--edge) 55%, transparent);
+  border-radius: 14px;
+  padding: 16px 18px 15px;
+  color: var(--faint);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.caveatLabel {
+  margin: 0 0 9px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Numerals sit in the gutter so the two caveats are countable at a glance. */
+.caveatList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: caveat;
+  display: grid;
+  gap: 7px;
+}
+.caveatList li {
+  counter-increment: caveat;
+  position: relative;
+  padding-left: 24px;
+}
+.caveatList li::before {
+  content: counter(caveat);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.9;
+  /* --edge is near-invisible on the dark surface; key the numeral off the text color. */
+  color: color-mix(in oklab, var(--faint) 65%, transparent);
+}
+.caveatSum {
+  margin: 11px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in oklab, var(--edge) 55%, transparent);
+}
+
+.cta { margin-top: 44px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.foot { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--edge); color: var(--faint); font-size: 13px; }

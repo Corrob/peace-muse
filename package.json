@@ -1,0 +1,35 @@
+{
+  "name": "peace-muse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A quiet web practice for understanding a feeling and taking one kind step — Look, Let, Learn, Love.",
+  "license": "MIT",
+  "homepage": "https://peacemuse.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Corrob/peace-muse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Corrob/peace-muse/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev -p 4820",
+    "build": "next build",
+    "start": "next start -p 4820",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.22",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

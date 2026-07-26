@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!--
+    Favicon variant of the mark. Retuned for 16px, not just scaled down:
+    r=38 / stroke 16 (vs 40 / 9), and each arc is 52° instead of 65° so the fatter
+    round caps don't swallow the gaps. C = 2πr = 238.76; dash = 34.49.
+  -->
+  <g fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="34.49 204.27">
+    <circle cx="50" cy="50" r="38" stroke="#7d6bc0" transform="rotate(-71 50 50)"/>
+    <circle cx="50" cy="50" r="38" stroke="#3e9e8e" transform="rotate(19 50 50)"/>
+    <circle cx="50" cy="50" r="38" stroke="#e0a63c" transform="rotate(109 50 50)"/>
+    <circle cx="50" cy="50" r="38" stroke="#c77fb0" transform="rotate(199 50 50)"/>
+  </g>
+</svg>
