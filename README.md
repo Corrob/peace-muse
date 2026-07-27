@@ -78,6 +78,9 @@ components/
 lib/
   content.ts            Feelings, needs, actions, and copy — all the "intelligence"
   storage.ts            localStorage (last turn, trial log) + plan/calendar helpers
+docs/
+  research.md           Why the flow is shaped this way, with citations
+  music.md              Design spec for adding music — researched, not yet built
 ```
 
 ## Privacy
