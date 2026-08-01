@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description: "Understand a feeling. Take one kind step.",
     type: "website",
   },
+  // The share card is the distribution channel for a page you send to a friend
+  // having a hard day, so it gets the large format.
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

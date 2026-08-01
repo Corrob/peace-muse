@@ -929,7 +929,7 @@ function SentenceBlock({
   // inline-block, and an inline-block swallows the space at its edges and
   // can't be broken across lines — so whole-fragment spans dropped the space
   // before every italic and stranded the following comma at a line start.
-  const words = useMemo(() => tokenize(parts), [parts.map((p) => p.t).join(" ")]);
+  const words = useMemo(() => tokenize(parts), [parts.map((p) => p.t).join("\u0000")]);
   // The sentence writes itself; the buttons arrive once the last word lands.
   const STEP = 0.1;
   const settled = words.length * STEP + 0.7;

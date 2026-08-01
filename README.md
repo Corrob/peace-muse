@@ -15,7 +15,7 @@ Cory Harasha. Intended home: **peacemuse.org**.
 > about harming yourself, please reach out to someone who can help right now —
 > outside the US, [findahelpline.com](https://findahelpline.com).
 
-**Status: prototype.** It works end to end and is being trialled with a handful of
+**Status: prototype.** It works end to end and is being trialed with a handful of
 people. Expect the copy and the flow to keep moving.
 
 ## How the practice works
@@ -25,22 +25,54 @@ people. Expect the copy and the flow to keep moving.
 | **Look** | Name the feeling exactly, on a two-ring wheel — family on the outer ring, shade on the inner. Then, optionally, one plain line about what happened. |
 | **Let** | Let the feeling be here for a few breaths. No fixing yet. |
 | **Learn** | Step back from it *first*, then ask why — and hear the need underneath, on a needs wheel built the same way. |
-| **Love** | Warmth toward yourself first, then one small step that honours the need. |
-| **Close** | The step becomes an if-then plan, read back once, and the session ends on the warmest screen with nothing asked of you. |
+| **Love** | Warmth toward yourself first, then one small step that honors the need. |
+| **Close** | The step becomes an if-then plan, read back once. One skippable question — how's the weather now? — sits *before* the last screen, so the session still ends on its warmest moment with nothing asked of you. |
 
 The shape is deliberate and evidence-informed rather than invented: affect
 labeling, self-distanced reflection, self-compassion, and implementation
 intentions, with the ordering chosen so the session *ends* on its warmest moment.
 The full reasoning, with citations and honest effect sizes, is in
-[`docs/research.md`](docs/research.md) and summarised on the in-app
+[`docs/research.md`](docs/research.md) and summarized on the in-app
 [`/about`](app/about/page.tsx) page — both written to be checkable rather than
 persuasive. Effects in this literature are small; the app claims no more than
 that.
 
+## The practice at reading length
+
+Some people want to understand a thing before doing it. `/read` is the long
+version — `/read/look`, `/read/let`, `/read/learn`, `/read/love` — each saying
+what the step is, what the evidence does and does not support, how it goes
+wrong, and how to run it on paper with no app at all. Roughly 5,500 words in
+total, and the first draft of what a book on this practice would say.
+
+One incident runs through all four essays as `scene` blocks — the same person,
+the same week, one step further along each time — so a reader can follow a
+single turn from beginning to end without doing one.
+
+The prose lives in [`lib/essays.ts`](lib/essays.ts) as near-plain text rather
+than JSX, so it can be edited (or lifted into a manuscript) without touching
+markup. `components/Prose.tsx` renders it and understands exactly three pieces
+of inline markup: `*emphasis*`, `**strong**`, and `[text](href)` (a href
+starting with `/` stays in the tab and routes client-side; anything else opens
+in a new tab and says so).
+
+These pages are also the site's only real surface for search — hence
+`app/sitemap.ts`, canonical URLs, prerendered share cards
+(`app/opengraph-image.tsx` plus one per essay), and `Article` structured data on
+each essay. Page `<h1>`s lead with what a reader would search for; `titleTag`
+overrides the `<title>` where the two want different words.
+
+Two rules for edits here. Every claim links to a DOI, and every citation is one
+that already appears in [`docs/research.md`](docs/research.md) — don't add one
+that isn't checkable. And the essays describe the app as it actually behaves:
+the intensity read, the deferred writing at high intensity, the skippable
+weather question after the plan. If you change the flow, these change too.
+
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
-- No backend, no database, no external calls — all content is static in `lib/content.ts`
+- No backend, no database, no external calls — all content is static in `lib/`
+  (`content.ts` for the flow, `essays.ts` for the reading pages)
 - Bespoke CSS (CSS Modules + design tokens in `app/globals.css`); no UI framework
 - Fully static-prerenderable; deploys to Vercel with zero config
 
@@ -58,7 +90,15 @@ Other ports: `npm run dev -- -p 5123`.
 ```bash
 npm run build
 npm run start
+npm test         # vitest — the markup parser and the essay content
 ```
+
+The tests cover the two things that can break quietly: `lib/inline.ts`, the
+three-rule parser the essays are written in (it has already shipped one bug —
+DOIs containing parentheses, truncated mid-URL), and the essay data itself —
+that every cross-reference points at a page that exists, that heading anchors
+are unique, and that title tags and descriptions stay short enough not to be
+truncated in a search result.
 
 ## Structure
 
@@ -67,16 +107,26 @@ app/
   page.tsx              Home — luminous, few words, one "Begin"
   practice/page.tsx     The Look · Let · Learn · Love flow
   about/page.tsx        How it works, the evidence, and the safety page
+  read/page.tsx         Reading index — the four essays, then why this order
+  read/[slug]/page.tsx  One essay per step, prerendered from lib/essays.ts
   globals.css           Design tokens (light/dark home + immersive dark practice)
+  sitemap.ts, robots.ts Search surface for the reading pages
+  opengraph-image.tsx   Share cards, prerendered (one site-wide, one per essay)
   icon.svg              Favicon
 components/
   Practice.tsx          The flow state machine and every step's UI
+  Prose.tsx             Turns essay blocks into elements
   Wheel.tsx             The two-ring wheel: tap, drag-to-swing, or arrow keys
   BreathEmber.tsx       The breathing beat used in Let and Savor
   Mark.tsx              The four-arc mark — one arc per step
+  MarkSvg.tsx           The same mark, flattened for share cards
+  markGeometry.ts       Arc constants both marks share
   SessionLog.tsx        Local trial log + copy-to-clipboard export
 lib/
   content.ts            Feelings, needs, actions, and copy — all the "intelligence"
+  essays.ts             The four long-form essays, as near-plain text
+  inline.ts             The 3-rule markup parser and heading slugs (tested)
+  jsonLd.ts             Script-safe serialization for structured data
   storage.ts            localStorage (last turn, trial log) + plan/calendar helpers
 docs/
   research.md           Why the flow is shaped this way, with citations
@@ -96,12 +146,12 @@ neither leaves the device unless you press "Copy my session log" on the About
 page and send it yourself. Clearing browser data removes both.
 
 If remote collection is ever added, it will be opt-in, will never include written
-text, and the wording above will change before the behaviour does.
+text, and the wording above will change before the behavior does.
 
 ## Accessibility
 
 Keyboard-operable end to end (the wheel is a single tab stop with arrow-key
-navigation), `prefers-reduced-motion` respected throughout, colour contrast
+navigation), `prefers-reduced-motion` respected throughout, color contrast
 checked against WCAG 2.1 AA, and the whole flow scanned with axe-core.
 Regressions here are bugs — please report them.
 
@@ -115,7 +165,7 @@ Two things to know before proposing changes to the flow: the order of the steps
 and the shape of the ending are load-bearing, and the safety routes (988, the
 "when to reach for more" page) must stay reachable from every screen.
 
-## Licence
+## License
 
 MIT — see [LICENSE](./LICENSE). That covers the practice text and the feelings
 and needs vocabulary as well as the code, so you're free to fork, adapt, and

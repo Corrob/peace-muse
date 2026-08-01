@@ -450,7 +450,7 @@ export const FRIEND_TURN =
 /* ---------------------------------------------------------------
    CLOSE · if-then plan
    Gollwitzer & Sheeran (2006): contingent "if X, then I will Y" plans
-   beat general intentions (d = 0.65). Keller et al. (2024): larger
+   beat general intentions (d = 0.65). Sheeran et al. (2024): larger
    effects when the plan is rehearsed at least once.
    --------------------------------------------------------------- */
 
@@ -479,7 +479,7 @@ export const CUES: Record<Temper, string[]> = {
 };
 
 /**
- * Mix a hex colour toward white. Used to tint the shades of one feeling so the
+ * Mix a hex color toward white. Used to tint the shades of one feeling so the
  * inner ring reads as a range of the same hue — and it has to stay hex, since
  * label contrast is computed from the value.
  */

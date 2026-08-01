@@ -4,6 +4,7 @@
 **Purpose:** Evidence-based revisions to the single-session flow, aimed at increasing *felt* payoff at the end of one session and downstream behavior change.
 **Status:** Research synthesis + prioritized recommendations. Handoff document for prototype implementation.
 **See also:** [`music.md`](./music.md) — whether and where music belongs in this flow. It builds on §1.4 (rumination), §1.5 (soothing vs. excitement), §1.6 (peak-end) and §1.7 (the action plan), and does not restate them.
+**And:** the reader-facing essays in [`lib/essays.ts`](../lib/essays.ts), served at `/read`, which turn the findings below into plain prose for people learning the practice by reading. Nothing may be claimed there that isn't established here.
 
 ---
 
@@ -54,7 +55,7 @@ Kross, Ayduk & Mischel (2005), two experiments manipulating self-perspective (im
 
 - A **"why" focus from a self-distanced perspective** ("distanced-why") enabled cool, reflective processing without reactivating hot negative affect.
 - The effect was **mediated by construing the experience in abstract rather than concrete terms**.
-- Effectiveness was **not moderated** by whether the experience was resolved or unresolved — so it works on live material.
+- Effectiveness was **not moderated** by whether the experience was resolved or unresolved — so it is not limited to settled memories. (This is still a cued recall task in a lab; see §5 on transfer.)
 
 Kross & Ayduk (2011): self-distancing and distraction are comparably effective in the short term, but diverge over time — compared to distraction, self-distanced reflection produced less rumination and less distress on revisiting the experience up to one week later. Kross & Ayduk (2008) found the same at one and seven days post-recall.
 
@@ -100,7 +101,7 @@ Schleider et al. (2025, preprint) dismantled a validated behavioral-activation s
 
 *(Note: preprint, not yet peer-reviewed at time of writing. Effect sizes are small. Treat as directional.)*
 
-On plan format — Gollwitzer & Sheeran (2006), meta-analysis of 94 independent tests, >8,000 participants: implementation intentions ("if situation Y, then I will do Z") produced a medium-to-large effect on goal attainment, **d = 0.65**, and d = 0.77 on preventing derailment of goal striving. A later meta-analysis across 642 tests (Keller, Sheeran, Gollwitzer et al., 2024) found effects across cognitive, affective, and behavioral outcomes (.27 ≤ d ≤ .66), with **larger effects when plans used the contingent if-then format, when motivation was high, and when the plan was rehearsed at least once.**
+On plan format — Gollwitzer & Sheeran (2006), meta-analysis of 94 independent tests, >8,000 participants: implementation intentions ("if situation Y, then I will do Z") produced a medium-to-large effect on goal attainment, **d = 0.65**, and d = 0.77 on preventing derailment of goal striving. A later meta-analysis across 642 tests (Sheeran, Listrom & Gollwitzer, 2024) found effects across cognitive, affective, and behavioral outcomes (.27 ≤ d ≤ .66), with **larger effects when plans used the contingent if-then format, when motivation was high, and when the plan was rehearsed at least once.**
 
 **Implication:** the session must end with a specific if-then plan tied to the identified need, rehearsed once — not a general resolution or intention.
 
@@ -232,7 +233,7 @@ Kahneman, D., Fredrickson, B. L., Schreiber, C. A., & Redelmeier, D. A. (1993). 
 
 Kashdan, T. B., Barrett, L. F., & McKnight, P. E. (2015). Unpacking emotion differentiation. *Current Directions in Psychological Science, 24*(1), 10–16.
 
-Keller, L., Sheeran, P., Gollwitzer, P. M., et al. (2024). The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests. *European Review of Social Psychology, 36*(1), 162–194.
+Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests. *European Review of Social Psychology, 36*(1), 162–194.
 
 Kirschner, H., Kuyken, W., Wright, K., Roberts, H., Brejcha, C., & Karl, A. (2019). Soothing your heart and feeling connected: A new experimental paradigm to study the benefits of self-compassion. *Clinical Psychological Science, 7*(3), 545–565.
 

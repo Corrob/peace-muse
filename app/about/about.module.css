@@ -47,6 +47,30 @@
 .stepcard h3 i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .stepcard p { margin: 0; color: var(--muted); font-size: 15px; }
 
+/* Each card is the door to that step's essay, so it has to read as a link
+   without turning four cards into four loud calls to action. */
+.stepcard {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.12s ease;
+}
+.stepcard:hover { border-color: var(--faint); transform: translateY(-1px); }
+.stepmore {
+  display: block;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ember);
+}
+.readAll {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.readAll a { color: var(--ember); font-weight: 600; text-decoration: none; }
+.readAll a:hover { text-decoration: underline; }
+
 .section { margin-top: 48px; }
 .section h2 {
   font-family: var(--serif);

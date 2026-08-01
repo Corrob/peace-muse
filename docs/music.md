@@ -34,7 +34,7 @@ Six findings drive the spec:
    reading comprehension; instrumental music does not. Look, Learn, and Plan are
    all verbal tasks.
 4. **The breath timing is already right.** `BreathEmber` runs at ≈5.26
-   breaths/min, inside the 5–6/min resonance window that maximises HRV. It
+   breaths/min, inside the 5–6/min resonance window that maximizes HRV. It
    doesn't need retuning — but it does have a drift bug (§4.3).
 5. **Warmth, not excitement, at the payoff step.** This follows directly from
    Kirschner et al. (2019), already load-bearing in `research.md` §1.5.
@@ -67,7 +67,7 @@ the feeling at the outset tends to be rejected rather than absorbed.
 Support exists for affect regulation in clinical populations, and experimental
 work on emotion modulation after sadness induction has examined the sequencing
 effect directly: the order of music with differing emotional valence does change
-the resulting emotional state. But randomised comparisons of the iso-principle
+the resulting emotional state. But randomized comparisons of the iso-principle
 against other music-listening approaches remain rare, particularly in
 non-clinical samples.
 
@@ -137,8 +137,8 @@ task.
 ### 1.4 The breath timing is already correct
 
 Breathing at roughly 0.1 Hz — 6 breaths/min — evokes coherent oscillation across
-physiological systems, maximising heart rate variability and cardiorespiratory
-synchronisation; 5.5–6/min is the commonly cited resonance window for adults.
+physiological systems, maximizing heart rate variability and cardiorespiratory
+synchronization; 5.5–6/min is the commonly cited resonance window for adults.
 Relaxation and breathwork music is conventionally written at 50–70 BPM for the
 same reason, and music with a slow steady pulse near resting heart rate is
 associated with slowed breathing and parasympathetic engagement.
@@ -185,7 +185,7 @@ accepts.
 Higher-tempo music with a strong rhythm raises arousal and is used to "psych up":
 it is associated with increased self-efficacy, greater use of mental skills, and
 higher reported activation and motivation. Beat accentuation, tempo
-synchronisation, and *personally preferred* selection are the levers.
+synchronization, and *personally preferred* selection are the levers.
 
 That preference lever cuts against a fixed catalogue. Self-chosen music
 outperforms researcher-chosen music on several outcomes — it enhances pain
@@ -370,7 +370,7 @@ here is what stops `Practice.tsx` (already 1543 lines) from growing further.
 - `TurnLog` gains `sound: boolean` and `carried: boolean`. Structured only, no free
   text — consistent with the header comment at `storage.ts:71`. **The `cols` array
   in `logAsText()` (`storage.ts:141`) must be updated to match**, or the TSV header
-  silently desynchronises from its rows.
+  silently desynchronizes from its rows.
 
 **`components/Practice.tsx`** — one hook call rather than a block of effects:
 
@@ -480,7 +480,7 @@ is permitted here — this is the one role where it helps — but keep it under
 **Post-processing** (`ffmpeg`; adds no project dependency):
 
 1. Trim silence; set a clean fade-in and fade-out.
-2. Normalise to a consistent perceived loudness — target around **−20 LUFS**,
+2. Normalize to a consistent perceived loudness — target around **−20 LUFS**,
    deliberately quiet, since these play under text late at night.
 3. `-c:a aac -b:a 64k -ac 1` (`meet`, `settle`) or `-b:a 96k -ac 2` (`warm`,
    `carry`).
@@ -492,7 +492,7 @@ is permitted here — this is the one role where it helps — but keep it under
 
 Adding audio changes what the app ships, so the honesty surfaces have to move
 with it — the README's own standard: *"the wording above will change before the
-behaviour does."*
+behavior does."*
 
 - **`README.md`, Privacy** — document the third `localStorage` key
   (`peacemuse:sound`), and state that audio ships with the site, is requested from
@@ -504,21 +504,21 @@ behaviour does."*
   a plain disclosure that the music is AI-generated.
 - **`app/about/page.tsx#evidence`** — optionally an iso-principle line with its
   caveat, matching the existing `EVIDENCE[]` shape and its honest-effect-size
-  convention. Given §1.1's thin randomised base, "directional" is the strongest
+  convention. Given §1.1's thin randomized base, "directional" is the strongest
   claim available.
 - **`LICENSE`** — MIT currently covers the practice text and vocabulary as well as
   the code. Audio needs a scope note, and the reasoning is not simple:
   - Suno's paid tiers grant commercial rights to outputs.
   - The 2026 terms shifted the framing from *ownership* to *granted commercial
     rights*, with Suno remaining the nominal author and the user holding a
-    perpetual licence to exploit.
+    perpetual license to exploit.
   - Suno does not indemnify users against third-party infringement claims.
   - Suno's own documentation states that music made entirely with AI would not
     qualify for copyright protection, since writing a prompt is not authorship.
 
   So the honest statement is a **usage grant for this site plus a credit line** —
   not a copyright assertion, and not a blanket MIT grant that the repo is not in a
-  position to give. **This is a judgement call for the project owner, not a
+  position to give. **This is a judgment call for the project owner, not a
   technical decision.**
 
 ---
@@ -593,7 +593,7 @@ Recorded so they are not silently assumed in later:
 - §1.2 is the one place where a plausible-sounding feature could make someone
   measurably worse. The constraints there are requirements, not preferences — the
   same standing as the self-compassion escape hatch in `research.md` §3.2.
-- The iso-principle's randomised evidence base in non-clinical populations is
+- The iso-principle's randomized evidence base in non-clinical populations is
   thin. If the matching track cannot be made to resolve convincingly, shipping
   `settle` alone is a legitimate and safer outcome.
 - Music is additive only. Every screen must carry its full meaning in text, for

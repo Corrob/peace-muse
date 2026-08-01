@@ -1,20 +1,38 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SessionLog from "@/components/SessionLog";
+import { ESSAYS } from "@/lib/essays";
 import styles from "./about.module.css";
 
+const TITLE = "How Peace Muse works, and the research behind it";
+const DESCRIPTION =
+  "What the four-step practice is, where it borrows from, what the evidence does and doesn’t support, and when to reach for real care.";
+
 export const metadata: Metadata = {
-  title: "About — Peace Muse",
-  description:
-    "How the Look · Let · Learn · Love practice works, where it comes from, and when to reach for more.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    type: "website",
+    url: "/about",
+    // An explicit `openGraph` block drops the inherited root card, so name it.
+    images: ["/opengraph-image"],
+  },
 };
 
-const STEPS = [
-  { word: "Look", color: "#7d6bc0", body: "Name the feeling exactly, and — if you like — what happened, plainly. Short on purpose." },
-  { word: "Let", color: "#3e9e8e", body: "Let it be here for a few breaths. No fixing yet." },
-  { word: "Learn", color: "#e0a63c", body: "Step back from it, then ask why — and hear the need underneath." },
-  { word: "Love", color: "#c77fb0", body: "Warmth toward yourself first, then one small step that honors the need." },
-];
+/**
+ * Word, color, and slug come from the essays, so a card can't name a step the
+ * reading section doesn't have. Only the summary line is local: here it says
+ * what the step *is*, while the essay's `gist` promises what the essay reveals.
+ */
+const SUMMARY: Record<string, string> = {
+  look: "Name the feeling exactly, and — if you like — what happened, plainly. Short on purpose.",
+  let: "Let it be here for a few breaths. No fixing yet.",
+  learn: "Step back from it, then ask why — and hear the need underneath.",
+  love: "Warmth toward yourself first, then one small step that honors the need.",
+};
 
 interface Evidence {
   claim: string;
@@ -143,7 +161,7 @@ const EVIDENCE: Evidence[] = [
 
 export default function About() {
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <Link href="/" className={styles.back}>
         ← Peace Muse
       </Link>
@@ -163,17 +181,29 @@ export default function About() {
         </Link>
       </div>
 
-      <div className={styles.steps}>
-        {STEPS.map((s) => (
-          <div key={s.word} className={styles.stepcard}>
-            <h3>
-              <i style={{ background: s.color }} />
-              {s.word}
-            </h3>
-            <p>{s.body}</p>
-          </div>
-        ))}
-      </div>
+      <section aria-labelledby="steps-heading">
+        <h2 className="sr-only" id="steps-heading">
+          The four steps
+        </h2>
+        <div className={styles.steps}>
+          {ESSAYS.map((e) => (
+            <Link key={e.slug} href={`/read/${e.slug}`} className={styles.stepcard}>
+              <h3>
+                <i style={{ background: e.color }} aria-hidden="true" />
+                {e.word}
+              </h3>
+              <p>{SUMMARY[e.slug]}</p>
+              <span className={styles.stepmore}>Read more →</span>
+            </Link>
+          ))}
+        </div>
+
+        <p className={styles.readAll}>
+          Or read the whole practice at length —{" "}
+          <Link href="/read">four essays, one per step</Link>, including how to run
+          it on paper.
+        </p>
+      </section>
 
       <section className={styles.section} id="lineage">
         <h2>Where it comes from</h2>
@@ -203,6 +233,35 @@ export default function About() {
           It leans on well-studied ideas — naming a feeling to soften it, allowing before
           analyzing, self-compassion before problem-solving, and small committed action —
           but it is a self-guided practice, not a clinical treatment.
+        </p>
+      </section>
+
+      {/* Who wrote this, and what they are not. Disclosed non-expertise plus
+          visible sourcing is a trust signal; the undisclosed kind is not. */}
+      <section className={styles.section} id="author">
+        <h2>Who made this</h2>
+        <p>
+          Peace Muse is made by Cory Harasha, who wrote{" "}
+          <a href="https://a.co/d/0909tTeI" target="_blank" rel="noopener noreferrer">
+            <em>The Dance of Love and Light</em>
+          </a>
+          , the book this practice grew out of.
+        </p>
+        <p>
+          <strong>Not a clinician, and this is not clinical treatment.</strong>{" "}
+          What&rsquo;s on offer instead is sourcing: every claim below, and every
+          claim in the{" "}
+          <Link href="/read">four essays</Link>, links to the study behind it,
+          with the effect size stated and the thin evidence marked as thin. If
+          something here reads as overstated, that&rsquo;s a bug —{" "}
+          <a
+            href="https://github.com/Corrob/peace-muse/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            please say so
+          </a>
+          .
         </p>
       </section>
 
@@ -240,6 +299,13 @@ export default function About() {
             nothing stronger than that.
           </p>
         </aside>
+        <p className={styles.readAll}>
+          Each claim is unpacked at length in the essay for its step —{" "}
+          <Link href="/read/look">naming</Link>,{" "}
+          <Link href="/read/let">allowing</Link>,{" "}
+          <Link href="/read/learn">asking why</Link>, and{" "}
+          <Link href="/read/love">warmth and the plan</Link>.
+        </p>
       </section>
 
       <section className={styles.care} id="care">
@@ -291,6 +357,6 @@ export default function About() {
       <p className={styles.foot}>
         Peace Muse · from <em>The Dance of Love and Light</em> by Cory Harasha
       </p>
-    </div>
+    </main>
   );
 }

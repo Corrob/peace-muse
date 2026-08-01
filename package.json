@@ -2,7 +2,7 @@
   "name": "peace-muse",
   "version": "0.1.0",
   "private": true,
-  "description": "A quiet web practice for understanding a feeling and taking one kind step — Look, Let, Learn, Love.",
+  "description": "A quiet web practice for understanding a feeling and taking one kind step \u2014 Look, Let, Learn, Love.",
   "license": "MIT",
   "homepage": "https://peacemuse.org",
   "repository": {
@@ -19,7 +19,8 @@
     "dev": "next dev -p 4820",
     "build": "next build",
     "start": "next start -p 4820",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest run"
   },
   "dependencies": {
     "next": "^15.5.22",
@@ -30,6 +31,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }

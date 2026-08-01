@@ -56,7 +56,7 @@
 
 /* Second layer — opens out of the hub.
    NOTE: the group carries a `transform` *attribute* (rotate about the wheel
-   centre). Never put transform-box/transform-origin on it — those re-anchor
+   center). Never put transform-box/transform-origin on it — those re-anchor
    the attribute transform and fling the ring off-canvas. */
 .innerWedge {
   opacity: 0;
@@ -75,7 +75,7 @@
 .label {
   font-family: var(--sans);
   font-weight: 600;
-  /* fill comes from the element — it's picked per wedge colour for contrast */
+  /* fill comes from the element — it's picked per wedge color for contrast */
   pointer-events: none;
   text-anchor: middle;
   dominant-baseline: middle;

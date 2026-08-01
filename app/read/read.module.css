@@ -1,0 +1,339 @@
+/* The reading room: long-form pages for the four steps. Same tokens as the
+   rest of the site, but set for sustained reading rather than for a screen you
+   pass through — serif body, one 600px column, generous leading. */
+
+.page {
+  /* One column governs everything on the page — masthead, prose, and boxes.
+     The prose used to stop 88px short of the rules above it, because a 34em
+     max-width resolved against the inherited sans size, not the serif it wrapped. */
+  max-width: 600px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px) 24px 72px;
+}
+
+/* An essay is several thousand pixels tall, so the route to support rides
+   along instead of waiting at the bottom. Quiet running head, not chrome. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  margin: 0 -24px 26px;
+  padding: 6px 24px;
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.back:hover { color: var(--ink); }
+.support {
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 6px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+}
+.support:hover { color: var(--ink); border-color: var(--faint); }
+
+/* --- masthead --------------------------------------------------------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--faint);
+}
+.eyebrow i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+.h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+.h1 em { font-style: italic; color: var(--ember); }
+
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.6vw, 21px);
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.meta {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  margin: 34px 0 30px;
+}
+
+/* --- body ------------------------------------------------------------- */
+
+/* Groups the prose blocks. Width comes from .page, so every element on the
+   page shares one measure. */
+.body { display: flow-root; }
+
+.p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.72;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+/* Citations are underlined rather than colored: ember on ink is well under the
+   3:1 a color-only link needs, and a page of ember words reads as a different
+   product than the rest of the site. Same treatment as the About page's cites. */
+.p a, .list a, .note a, .scene a, .tryBox a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ember-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.p a:hover, .list a:hover, .note a:hover, .scene a:hover, .tryBox a:hover,
+.p a:focus-visible, .list a:focus-visible, .note a:focus-visible,
+.scene a:focus-visible, .tryBox a:focus-visible {
+  text-decoration-color: var(--ink);
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 42px 0 14px;
+  scroll-margin-top: 56px;
+}
+.h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  margin: 30px 0 10px;
+  color: var(--ink);
+}
+
+.list {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 20px;
+  padding-left: 1.2em;
+}
+.list li { margin-bottom: 9px; }
+.list li::marker { color: var(--ember-soft); }
+
+.quote {
+  margin: 30px 0;
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid var(--ember-soft);
+}
+.quote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+/* An aside that qualifies the claim just made — set apart, not buried. */
+.note {
+  margin: 26px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.note p {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* "On paper, without the app" — the practical half of each essay. */
+.tryBox {
+  margin: 34px 0;
+  padding: 22px 24px;
+  border: 1px solid color-mix(in oklab, var(--ember) 30%, var(--edge));
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--ember) 5%, var(--surface));
+}
+.tryBox h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  margin: 0 0 12px;
+  scroll-margin-top: 56px;
+}
+/* The practical payload of every essay, so it reads at body strength rather
+   than as a footnote. */
+.tryBox ol {
+  margin: 0;
+  padding-left: 1.15em;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.tryBox li { margin-bottom: 9px; }
+.tryBox li:last-child { margin-bottom: 0; }
+.tryBox li::marker { color: var(--ember); font-weight: 700; }
+.tryBox strong, .note strong, .p strong, .list strong { color: var(--ink); }
+
+/* The running example. Same voice as the prose, set one step aside from it. */
+.scene {
+  margin: 0 0 30px;
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid color-mix(in oklab, var(--ember) 45%, transparent);
+}
+.scene p {
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.66;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- contents --------------------------------------------------------- */
+
+.toc { margin: 18px 0 0; }
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.toc li { font-size: 13.5px; }
+.toc a {
+  color: var(--faint);
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+}
+.toc a:hover { color: var(--ink); text-decoration-color: var(--faint); }
+
+/* --- index page ------------------------------------------------------- */
+
+.cards {
+  display: grid;
+  gap: 14px;
+  margin: 30px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 20px 22px;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.12s ease;
+}
+.card:hover { border-color: var(--faint); transform: translateY(-1px); }
+.card h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+}
+.card h2 i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+/* Outside the heading, so the card's accessible name stays "Look". */
+.cardmeta {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* --- footers ---------------------------------------------------------- */
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 44px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--edge);
+}
+.nextLink {
+  color: var(--ember);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+}
+.nextLink:hover { text-decoration: underline; }
+
+.cta {
+  margin: 36px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.cta p { margin: 0; color: var(--faint); font-size: 14px; }
+
+.care {
+  margin-top: 40px;
+  background: color-mix(in oklab, var(--danger) 7%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--danger) 26%, transparent);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+.care p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.care strong { color: var(--ink); }
+.care a { color: var(--danger); font-weight: 600; text-decoration: none; }
+.care a:hover { text-decoration: underline; }
+
+.foot {
+  margin: 34px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.foot a { color: var(--faint); }

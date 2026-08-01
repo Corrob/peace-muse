@@ -1,6 +1,35 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Mark from "@/components/Mark";
+import { serializeJsonLd } from "@/lib/jsonLd";
 import styles from "./home.module.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Binds the brand name, and gives the essays' `publisher` something to resolve to.
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://peacemuse.org/#website",
+      url: "https://peacemuse.org/",
+      name: "Peace Muse",
+      inLanguage: "en",
+      publisher: { "@id": "https://peacemuse.org/#org" },
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://peacemuse.org/#org",
+      name: "Peace Muse",
+      url: "https://peacemuse.org/",
+      logo: "https://peacemuse.org/icon.svg",
+      founder: { "@type": "Person", name: "Cory Harasha" },
+    },
+  ],
+};
 
 const LEGEND = [
   { word: "Look", color: "#7d6bc0" },
@@ -46,11 +75,18 @@ export default function Home() {
         </div>
       </main>
 
+      {/* Three links, one destination each — a fourth made this read as a nav bar
+          and competed with the single "Begin". */}
       <footer className={styles.foot}>
         <Link href="/about">How it works</Link>
-        <Link href="/about#lineage">About</Link>
+        <Link href="/read">Read the practice</Link>
         <Link href="/about#care">Not a substitute for care</Link>
       </footer>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_JSON_LD) }}
+      />
     </div>
   );
 }
