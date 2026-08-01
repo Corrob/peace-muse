@@ -334,7 +334,7 @@ const LEARN: Essay = {
     },
     {
       k: "note",
-      t: "This is why the practice makes you take a step back *before* it will show you the word *why*. The order is the intervention. Asking why first and hoping to stay calm is the combination that does not work.",
+      t: "This is why the practice makes you take a step back *before* it asks you anything about the feeling. The order is the intervention. Asking why first and hoping to stay calm is the combination that does not work.",
     },
 
     { k: "h2", t: "How to actually get some distance" },
@@ -363,7 +363,7 @@ const LEARN: Essay = {
     { k: "h2", t: "Under the feeling, a need" },
     {
       k: "p",
-      t: "A well-asked why usually bottoms out somewhere specific: something that mattered to you was not being met. That is the second half of the step, and it uses the same two-ring shape as the first — eight families of need, each with sharper words inside.",
+      t: "A well-asked why usually bottoms out somewhere specific: something that mattered to you was not being met. The practice aims the question straight at that floor — *what might someone feeling resentful be needing right now?* — which is the same distanced question with its answer already pointed at. That is the second half of the step, and it uses the same two-ring shape as the first: eight families of need, each with sharper words inside.",
     },
     {
       k: "list",

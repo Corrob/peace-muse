@@ -24,9 +24,9 @@ people. Expect the copy and the flow to keep moving.
 |---|---|
 | **Look** | Name the feeling exactly, on a two-ring wheel — family on the outer ring, shade on the inner. Then, optionally, one plain line about what happened. |
 | **Let** | Let the feeling be here for a few breaths. No fixing yet. |
-| **Learn** | Step back from it *first*, then ask why — and hear the need underneath, on a needs wheel built the same way. |
+| **Learn** | Step back from it *first*, then ask what you were needing — and name it on a needs wheel built the same way. |
 | **Love** | Warmth toward yourself first, then one small step that honors the need. |
-| **Close** | The step becomes an if-then plan, read back once. One skippable question — how's the weather now? — sits *before* the last screen, so the session still ends on its warmest moment with nothing asked of you. |
+| **Close** | The step becomes an if-then plan, read back once. One skippable question — how does it feel in your body now? — sits *before* the last screen, so the session still ends on its warmest moment with nothing asked of you. |
 
 The shape is deliberate and evidence-informed rather than invented: affect
 labeling, self-distanced reflection, self-compassion, and implementation
@@ -66,7 +66,7 @@ Two rules for edits here. Every claim links to a DOI, and every citation is one
 that already appears in [`docs/research.md`](docs/research.md) — don't add one
 that isn't checkable. And the essays describe the app as it actually behaves:
 the intensity read, the deferred writing at high intensity, the skippable
-weather question after the plan. If you change the flow, these change too.
+body-check question after the plan. If you change the flow, these change too.
 
 ## Stack
 
@@ -141,7 +141,7 @@ analytics.
 Two things are kept in `localStorage`: your most recent turn, so the practice can
 ask next time whether your plan happened; and — for the current trial — a short
 log of finished turns holding *which* feeling and need you picked, how long it
-took, and the closing weather read. **No words you write are in either one**, and
+took, and the closing body check. **No words you write are in either one**, and
 neither leaves the device unless you press "Copy my session log" on the About
 page and send it yourself. Clearing browser data removes both.
 

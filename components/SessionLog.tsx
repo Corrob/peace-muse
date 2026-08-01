@@ -24,7 +24,7 @@ export default function SessionLog() {
       <p style={{ margin: "0 0 12px" }}>
         This browser has recorded <strong>{count}</strong>{" "}
         {count === 1 ? "turn" : "turns"} — the feeling and need you chose, how long
-        it took, and how the weather read at the end. No words you wrote are in it.
+        it took, and how your body felt at the end. No words you wrote are in it.
         If you&rsquo;re helping trial Peace Muse, copy it and send it over.
       </p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

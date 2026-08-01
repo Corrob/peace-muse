@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#15131d",
+  // Declared in the head so the browser paints its own surfaces dark from the
+  // first frame, rather than waiting on the stylesheet. The site has one palette.
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const SUMMARY: Record<string, string> = {
   look: "Name the feeling exactly, and — if you like — what happened, plainly. Short on purpose.",
   let: "Let it be here for a few breaths. No fixing yet.",
-  learn: "Step back from it, then ask why — and hear the need underneath.",
+  learn: "Step back from it, then ask what you were needing — and name it.",
   love: "Warmth toward yourself first, then one small step that honors the need.",
 };
 
@@ -341,8 +341,8 @@ export default function About() {
         </p>
         <p>
           For the trial, this browser also keeps a short private log of each turn you
-          finish — which feeling and need you picked, how long it took, and the weather
-          read at the end. <strong>None of the words you write are in it</strong>, and it
+          finish — which feeling and need you picked, how long it took, and how your
+          body felt at the end. <strong>None of the words you write are in it</strong>, and it
           stays here unless you choose to copy it and send it to us.
         </p>
         <SessionLog />

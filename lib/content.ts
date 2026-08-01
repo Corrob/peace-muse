@@ -378,9 +378,16 @@ export const DISTANCE_CUES: string[] = [
   "From here you can watch it without being inside it.",
 ];
 
+/**
+ * The premise the need wheel rests on, said out loud before we ask for a pick.
+ * Without it, the wheel is eight words and no reason to choose between them.
+ */
+export const NEED_PREMISE =
+  "A feeling like this is a messenger. It shows up when something you need isn't being met.";
+
 /** Third-person framing for the Learn question, so the "why" stays cool. */
-export const distancedWhy = (feeling: string): string =>
-  `From over there — why might someone in that situation be feeling ${feeling}?`;
+export const distancedNeed = (feeling: string): string =>
+  `From over there — what might someone feeling ${feeling} be needing right now?`;
 
 /* ---------------------------------------------------------------
    LOVE · soothing

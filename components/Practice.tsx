@@ -14,7 +14,8 @@ import {
   DIRECTION_LABEL,
   TEMPER_ORDER,
   DISTANCE_CUES,
-  distancedWhy,
+  NEED_PREMISE,
+  distancedNeed,
   SOOTHE,
   FRIEND_PROMPT,
   FRIEND_TURN,
@@ -427,16 +428,21 @@ export default function Practice() {
           {step === "learn" && emotion && (
             <div className={styles.screen}>
               <p className="label">Learn &middot; from a few steps back</p>
-              {/* Distanced "why" — the reflection form of the question, rather
-                  than the immersed form that produces rumination. It stays put
-                  while you answer it; only the guidance beneath it changes. */}
+              {/* The wheel only makes sense if you know why it's there. Say the
+                  premise first, then ask — and retire it once the need is
+                  named, since by then the sentence below is saying it better,
+                  and this step has no vertical room to spare on a phone. */}
+              {!needSpecific && <p className={styles.premise}>{NEED_PREMISE}</p>}
+              {/* Distanced question — the reflection form, rather than the
+                  immersed form that produces rumination. It stays put while you
+                  answer it; only the guidance beneath it changes. */}
               <p className={styles.cue}>
-                {distancedWhy(specific || emotion.name.toLowerCase())}
+                {distancedNeed(specific || emotion.name.toLowerCase())}
               </p>
               <div className={styles.cueSwap}>
                 <p className={`${styles.sub} ${styles.dim} ${needKey ? styles.cueOff : ""}`}>
-                  Stay at that distance — the need underneath, not the play-by-play.
-                  A few are lit as guesses.
+                  Your task is to name that need. A few are lit as guesses —
+                  overrule them.
                 </p>
                 <p
                   className={`${styles.sub} ${styles.dim} ${
@@ -446,7 +452,7 @@ export default function Practice() {
                   Closer — which part of {need?.name.toLowerCase()}?
                 </p>
                 <p className={`${styles.sub} ${styles.dim} ${needSpecific ? "" : styles.cueOff}`}>
-                  That&rsquo;s the need beneath it.
+                  That&rsquo;s the need beneath the feeling.
                 </p>
               </div>
               <Wheel
@@ -456,8 +462,8 @@ export default function Practice() {
                 glow={!needKey ? emotion.needs : []}
                 inner={needShadeItems}
                 innerSelected={needSpecific}
-                hubTop={needKey ? need!.name.toLowerCase() : "a need"}
-                hubBottom={needKey ? "" : "beneath"}
+                hubTop={needKey ? need!.name.toLowerCase() : "which need"}
+                hubBottom={needKey ? "" : "is missing?"}
                 onPick={pickNeed}
                 onPickInner={setNeedSpecific}
               />
@@ -853,7 +859,7 @@ function DistanceScreen({
     <div className={styles.screen}>
       <p className="label">Learn &middot; step back</p>
       <p className={styles.cue}>
-        Before we ask why — put a little distance between you and{" "}
+        Before we look underneath — put a little distance between you and{" "}
         <em style={{ color }}>{feeling}</em>.
       </p>
       <div className={styles.reveal}>
@@ -1365,6 +1371,18 @@ function PlanScreen({
 }
 
 /**
+ * The stored values are terse; the buttons have to read as answers to the
+ * question above them. Declaration order is the order they're offered —
+ * lightest first, so the scale runs one way.
+ */
+const WEATHER_LABEL: Record<Weather, string> = {
+  lighter: "lighter",
+  same: "the same",
+  heavier: "heavier",
+};
+const WEATHER_ORDER = Object.keys(WEATHER_LABEL) as Weather[];
+
+/**
  * The one-item post measure — deliberately placed *before* the final screen,
  * so the last impression is the payoff and not an instrument (peak-end).
  */
@@ -1391,16 +1409,16 @@ function WeatherScreen({
   return (
     <div className={styles.screen}>
       <p className="label">One question, then we&rsquo;re done</p>
-      <p className={styles.cue}>How&rsquo;s the weather now?</p>
+      <p className={styles.cue}>How does it feel in your body now?</p>
       <div className={styles.weather}>
-        {(["lighter", "same", "heavier"] as Weather[]).map((w) => (
+        {WEATHER_ORDER.map((w) => (
           <button
             key={w}
             className={`${styles.wbtn} ${weather === w ? styles.wbtnOn : ""}`}
             aria-pressed={weather === w}
             onClick={() => setWeather(w)}
           >
-            {w}
+            {WEATHER_LABEL[w]}
           </button>
         ))}
       </div>

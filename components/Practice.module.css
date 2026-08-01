@@ -137,6 +137,17 @@
 }
 .sub { color: var(--muted); font-size: 15.5px; margin: 0; text-wrap: pretty; }
 .dim { color: var(--faint); }
+/* The idea a screen rests on, stated before the screen asks anything. It sits
+   above the serif cue, so it carries more weight than a sub-line without
+   competing with the question itself. */
+.premise {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
 
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 /* 22px padding + a 56px primary button: reserving the full height means a CTA

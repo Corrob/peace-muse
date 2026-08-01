@@ -2,53 +2,26 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* HOME — luminous, airy (light) */
-  --bg: #f4f2fb;
-  --bg-2: #ebe7f6;
-  --surface: #fffdff;
-  --edge: #e4dff1;
-  --ink: #241f34;
-  --muted: #5c5570;
-  --faint: #6d6580;      /* 4.95:1 on --bg — small text still has to be readable */
-  --ember: #a05f14;      /* 4.57:1 as text on --bg, 4.81:1 behind --ember-ink */
-  --ember-ink: #fff8ee;
-  --ember-soft: #d9a45f;
-  --danger: #b0455f;
-  --glow: #d9a45f;
-  --shadow: 0 40px 90px -55px rgba(36, 31, 52, 0.4);
+  /* One palette, everywhere. The practice is a dark room, and the pages that
+     lead into it should already feel like the same building — so the site does
+     not follow prefers-color-scheme. */
+  color-scheme: dark;
+  --bg: #161320;
+  --bg-2: #1c1828;
+  --surface: #221d30;
+  --edge: #342c47;
+  --ink: #ece7f4;
+  --muted: #a89fbb;
+  --faint: #8f86a6;      /* 5.34:1 on --bg — small text still has to be readable */
+  --ember: #e0a862;
+  --ember-ink: #2a1c08;
+  --ember-soft: #e0a862;
+  --danger: #e08aa0;
+  --glow: #e0a862;
+  --shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161320;
-    --bg-2: #1c1828;
-    --surface: #221d30;
-    --edge: #342c47;
-    --ink: #ece7f4;
-    --muted: #a89fbb;
-    --faint: #8f86a6;    /* 5.34:1 on --bg */
-    --ember: #e0a862;
-    --ember-ink: #2a1c08;
-    --ember-soft: #e0a862;
-    --danger: #e08aa0;
-    --glow: #e0a862;
-    --shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.8);
-  }
-}
-:root[data-theme="light"] {
-  --bg: #f4f2fb; --bg-2: #ebe7f6; --surface: #fffdff; --edge: #e4dff1;
-  --ink: #241f34; --muted: #5c5570; --faint: #6d6580;
-  --ember: #a05f14; --ember-ink: #fff8ee; --ember-soft: #d9a45f; --danger: #b0455f;
-  --glow: #d9a45f; --shadow: 0 40px 90px -55px rgba(36,31,52,.4);
-}
-:root[data-theme="dark"] {
-  --bg: #161320; --bg-2: #1c1828; --surface: #221d30; --edge: #342c47;
-  --ink: #ece7f4; --muted: #a89fbb; --faint: #8f86a6;
-  --ember: #e0a862; --ember-ink: #2a1c08; --ember-soft: #e0a862; --danger: #e08aa0;
-  --glow: #e0a862; --shadow: 0 40px 90px -50px rgba(0,0,0,.8);
-}
-
-/* PRACTICE — always a deep, immersive room, regardless of theme */
+/* PRACTICE — a room deeper than the pages that lead into it */
 .immersive {
   --bg: #15131d;
   --bg-2: #1b1826;
