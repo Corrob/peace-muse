@@ -27,6 +27,12 @@ import {
   Temper,
 } from "@/lib/content";
 import {
+  actionPhrase,
+  cueClause,
+  needPhrase,
+  observationClause,
+} from "@/lib/phrasing";
+import {
   loadLast,
   saveLast,
   markLastAnswered,
@@ -205,6 +211,9 @@ export default function Practice() {
   /** The sharpest word we have for the need. */
   const needWord = needSpecific || need?.name.toLowerCase() || "";
 
+  /** What they actually wrote, if anything — spaces don't count as an observation. */
+  const written = obs.trim();
+
   // the first-person half of the plan
   const actionMe = own ? custom.trim() : chosen?.me || "";
   const plan = planText(cue, actionMe);
@@ -228,12 +237,12 @@ export default function Practice() {
       setObs("");
       setObsSkipped(true);
     } else {
-      setObsSkipped(!obs.trim());
+      setObsSkipped(!written);
     }
     setStep(obsAfterLet ? "distance" : "let");
   }
   function letReady() {
-    if (band === "high" && !obs && !obsSkipped) {
+    if (band === "high" && !written && !obsSkipped) {
       setObsAfterLet(true);
       setStep("observation");
     } else {
@@ -260,7 +269,7 @@ export default function Practice() {
       need: needKey || "",
       needShade: needSpecific,
       action: own ? "own" : chosen?.dir || "",
-      wroteObservation: !!obs.trim(),
+      wroteObservation: !!written,
       usedFriendDoor: usedFriendDoor.current,
       weather: null,
     });
@@ -372,8 +381,10 @@ export default function Practice() {
             <div className={styles.screen}>
               <p className="label">Let &middot; let it be</p>
               <p className={styles.cue}>
-                {obs
-                  ? `You noticed “${obs}” and you're feeling `
+                {/* Quoted back as written — this is their line, not ours, so
+                    it only gets the whitespace trimmed. */}
+                {written
+                  ? `You noticed “${written}” and you're feeling `
                   : "You're feeling "}
                 <em style={{ color: emotion.color }}>
                   {specific || emotion.name.toLowerCase()}
@@ -662,8 +673,12 @@ function ReturnScreen({
       <p className="label">Welcome back</p>
       <p className={styles.cue}>
         Last time, you moved from{" "}
-        <em style={{ color: e.color }}>{e.name.toLowerCase()}</em> toward{" "}
-        <em className={styles.slot}>{prev.needSpecific || n.name.toLowerCase()}</em>.
+        <em style={{ color: e.color }}>{e.name.toLowerCase()}</em> toward what you
+        needed —{" "}
+        <em className={styles.slot}>
+          {needPhrase(prev.needSpecific || n.name.toLowerCase())}
+        </em>
+        .
       </p>
       <p className={styles.sub}>Your plan was:</p>
       <p className={styles.nurture}>
@@ -859,7 +874,7 @@ function DistanceScreen({
     <div className={styles.screen}>
       <p className="label">Learn &middot; step back</p>
       <p className={styles.cue}>
-        Before we look underneath — put a little distance between you and{" "}
+        Before we look underneath — put a little distance between you and feeling{" "}
         <em style={{ color }}>{feeling}</em>.
       </p>
       <div className={styles.reveal}>
@@ -914,21 +929,25 @@ function SentenceBlock({
   useEffect(() => {
     confirmRef.current?.focus();
   }, []);
-  const parts: { t: string; slot?: boolean }[] = obs
+  // The wheels hand over labels, not grammar — mend the seams before the
+  // sentence writes itself.
+  const clause = observationClause(obs);
+  const needSaid = needPhrase(needName);
+  const parts: { t: string; slot?: boolean }[] = clause
     ? [
         { t: "When " },
-        { t: obs, slot: true },
+        { t: clause, slot: true },
         { t: ", I feel " },
         { t: feeling, slot: true },
         { t: ", because I need " },
-        { t: needName, slot: true },
+        { t: needSaid, slot: true },
         { t: "." },
       ]
     : [
         { t: "I feel " },
         { t: feeling, slot: true },
         { t: ", because I need " },
-        { t: needName, slot: true },
+        { t: needSaid, slot: true },
         { t: "." },
       ];
   // Animate word by word, not fragment by fragment. Each animated span is an
@@ -1130,7 +1149,9 @@ function LoveScreen({
       <p className="label">Love &middot; honoring the need</p>
       <p className={styles.nurture}>{need.honor}</p>
       <p className={styles.cue} style={{ fontSize: 22 }}>
-        So — what would honoring{" "}
+        {/* "honoring your need for mattering" — the detour through "your need
+            for" is what keeps the eight family names all grammatical here. */}
+        So — what would honoring your need for{" "}
         <em className={styles.slot}>{need.name.toLowerCase()}</em> actually look like?
       </p>
       <div className={styles.actions}>
@@ -1263,6 +1284,10 @@ function PlanScreen({
 }) {
   const [rehearsing, setRehearsing] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Both halves as planText will say them — the preview and the plan they
+  // rehearse must never be two different sentences.
+  const cueSaid = cueClause(cue);
+  const stepSaid = actionPhrase(actionMe);
   const suggestions = useMemo(() => {
     const list = [...CUES[temper]];
     if (obs.trim()) list.unshift("I'm in that situation again");
@@ -1349,11 +1374,11 @@ function PlanScreen({
       <div className={styles.planBox}>
         <p className={styles.planLine}>
           <b>If</b>{" "}
-          <span className={cue.trim() ? styles.slot : styles.blank}>
-            {cue.trim() || "a moment you'll notice"}
+          <span className={cueSaid ? styles.slot : styles.blank}>
+            {cueSaid || "a moment you'll notice"}
           </span>
           ,<br />
-          <b>then I will</b> <span className={styles.slot}>{actionMe}</span>.
+          <b>then I will</b> <span className={styles.slot}>{stepSaid}</span>.
         </p>
       </div>
       <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
@@ -1479,6 +1504,8 @@ function CloseScreen({
 }) {
   const positive = emotion.temper === "positive";
   const feeling = specific || emotion.name.toLowerCase();
+  const clause = observationClause(obs);
+  const needSaid = needPhrase(needWord);
 
   return (
     <div className={styles.screen}>
@@ -1493,19 +1520,19 @@ function CloseScreen({
         <p className={styles.cardSentence}>
           {positive ? (
             <>
-              A moment of <span className={styles.slot}>{feeling}</span> — and something
-              to pass on.
+              A moment of feeling <span className={styles.slot}>{feeling}</span> — and
+              something to pass on.
             </>
-          ) : obs ? (
+          ) : clause ? (
             <>
-              When <span className={styles.slot}>{obs}</span>, I feel{" "}
+              When <span className={styles.slot}>{clause}</span>, I feel{" "}
               <span className={styles.slot}>{feeling}</span>, because I need{" "}
-              <span className={styles.slot}>{needWord}</span>.
+              <span className={styles.slot}>{needSaid}</span>.
             </>
           ) : (
             <>
               I feel <span className={styles.slot}>{feeling}</span>, because I need{" "}
-              <span className={styles.slot}>{needWord}</span>.
+              <span className={styles.slot}>{needSaid}</span>.
             </>
           )}
         </p>

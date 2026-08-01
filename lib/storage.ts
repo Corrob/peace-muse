@@ -3,6 +3,8 @@
 // The only persistence: the last completed turn, stored on the user's own device.
 // Powers the return-visit "did you take it?" accountability loop.
 
+import { actionPhrase, cueClause } from "./phrasing";
+
 export interface LastTurn {
   emotion: string;
   need: string;
@@ -21,10 +23,10 @@ export interface LastTurn {
  * form. Falls back to the bare step for turns saved before plans existed.
  */
 export function planText(cue: string | undefined, action: string): string {
-  const a = action.trim().replace(/\.$/, "");
-  const c = cue?.trim().replace(/[.,]$/, "");
+  const a = actionPhrase(action);
+  const c = cueClause(cue || "");
   if (!c) return a ? a.charAt(0).toUpperCase() + a.slice(1) + "." : "";
-  return `If ${c}, then I will ${a.charAt(0).toLowerCase() + a.slice(1)}.`;
+  return a ? `If ${c}, then I will ${a}.` : "";
 }
 
 const KEY = "peacemuse:last";

@@ -63,7 +63,7 @@ export const EMOTIONS: Emotion[] = [
     name: "Sadness",
     color: "#3f6fb0",
     temper: "tender",
-    specifics: ["down", "lonely", "grieving"],
+    specifics: ["down", "lonely", "grief"],
     release:
       "Sadness is heavy, and that's allowed. You don't have to lift it. Let it be here for a few breaths, and simply breathe underneath it.",
     needs: ["connection", "mattering", "meaning"],
