@@ -3,7 +3,8 @@
 **For:** Peace Muse (peacemuse.org) — Look / Let / Learn / Love
 **Purpose:** One plan covering what to build next and how to know whether it
 helps, interwoven, scoped to what two hands can actually do in about a month.
-**Status:** Plan. Nothing here is built yet except where marked *(exists)*.
+**Status:** Plan. Nothing here is built yet except where marked *(exists)* or
+*(built)* — the latter meaning it was in this plan and has since shipped.
 **See also:** [`research.md`](./research.md) constrains the flow — anything here
 that touches the session shape has to survive it, and its §4 sets the
 measurement rules this plan obeys. [`music.md`](./music.md) is a researched,
@@ -72,7 +73,7 @@ whether to keep going.
 Two things in parallel: the one that teaches the most, and the one that unblocks
 everything else.
 
-### Build: get it live *(half a day)*
+### Build: get it live *(built — the domain is up)*
 Domain live at peacemuse.org, HTTPS, share cards verified, `sitemap.ts` submitted
 to Google Search Console. The prerendering, canonical URLs, and `Article`
 structured data already exist — this is the last mile. Until it is done, the
@@ -128,8 +129,14 @@ Every question asked aloud in week 1 is a line of copy that failed. Fix those
 before adding anything. This is unglamorous and it is the highest-value week of
 the month if week 1 went badly.
 
-### Build: PWA and offline *(the single highest-leverage item in this document)*
+### Build: PWA and offline *(manifest built; the service worker is not)*
 A web app manifest and a service worker caching the whole app.
+
+`app/manifest.ts` ships, with icons generated from the mark (`assets/icon.svg` →
+`public/`), `start_url` on `/practice` rather than the front door, and iOS's own
+tags in `app/layout.tsx`. **The service worker is still missing**, which means the
+icon exists but offline does not — and Chrome wants a fetch handler before it
+will offer to install. Finish that before calling gap 1 closed.
 
 - **An icon on a home screen is the moment-of-need fix.** It is the difference
   between remembering a URL under stress and tapping a familiar mark. Gap 1,
@@ -139,10 +146,14 @@ A web app manifest and a service worker caching the whole app.
 - It proves the privacy claim in a way words cannot: the thing runs with the
   network off.
 
-### Build: keep the turn *(small)*
+### Build: keep the turn *(built)*
 An optional "keep this" — the plan as text or as a `.ics` — so the session
 survives closing the tab, with no account and nothing sent. This is also what
 makes a turn showable to the one person someone might want to show it to.
+
+"keep this turn" on the close screen copies the sentence and the plan together,
+subordinate to the warm close per `research.md` §3.4. The card and the copied text
+are built from one definition, so they can't drift.
 
 ---
 
@@ -154,7 +165,7 @@ duration, and the closing body check, and never records words.)*
 
 Two gaps make it weaker than it needs to be. Both are small.
 
-### Build: a commensurable pre/post item — the highest-value code change
+### Build: a commensurable pre/post item *(built)* — the highest-value code change
 `intensity` is a 0–10 slider at Look. `weather` is a three-way
 lighter/same/heavier read at the close. They are not on the same scale, so there
 is no delta and no turn produces a number.
@@ -167,15 +178,23 @@ slider returning with "and now?" rather than a second question — keep the
 lighter/same/heavier read as the visible framing if that tests better. What
 matters is that the two ends produce comparable numbers.
 
+Built as the slider returning, and it **replaced** the three-way read rather than
+joining it: asking both would have made the close a two-item scale, which §4
+forbids at the end of a session. So lighter/same/heavier is now derived from the
+delta and shown back as the answer, which costs nothing and keeps the warm
+acknowledgements that were already there.
+
 ### Build: log the things that predict whether it worked
 All structured, none of them words:
 
 - **`completed`** — log abandoned turns with the step they died on. This closes
-  gap 2 and is the most actionable number the app can produce.
-- `intensityEnd` — from above.
+  gap 2 and is the most actionable number the app can produce. **Still the biggest
+  hole in the log**, and the one item here that isn't a field: it needs a
+  turn-start row and a `pagehide`/`visibilitychange` flush.
+- `intensityEnd` — from above. *(built)*
 - `planSpecific` — whether the plan has both a cue and an action, computable from
-  what is already in state.
-- `revisit` — whether this turn started from a return check-in.
+  what is already in state. *(built)*
+- `revisit` — whether this turn started from a return check-in. *(built)*
 
 ### Learn: put it in front of twenty people
 Send the link to a wider friendly group — not watched this time, just used — and
@@ -204,15 +223,25 @@ study that moved symptoms at follow-up. **So whether the plan happened is the
 most important number in the product**, and right now it is asked and thrown
 away.
 
-### Build: log the answer
+### Build: log the answer *(built)*
 The check-in sets `answered` and moves on. Put the yes/no in `TurnLog`, joined to
 the plan's own row, so we can ask which kinds of plans get kept — which feelings,
 which needs, cue present or absent, plan specific or vague.
 
-### Build: give the plan a way to come back
+The join is by timestamp — `LastTurn.logAt` — since the answer arrives days later
+with other turns possibly logged in between. Moving on without answering still
+retires the question and records nothing, so a `null` means "not asked" and never
+"said no".
+
+### Build: give the plan a way to come back *(built)*
 `calendarLink()` exists but produces a bare reminder. Extend it into a proper
 `.ics` plus a deep link back to the check-in, anchored to the cue the person just
 named rather than to a fixed daily time.
+
+`icsFor()` replaced it: one all-day event on the following day, carrying the whole
+if-then as its title, with no invented clock time, no `RRULE` and no `VALARM`. No
+new route was needed for the return link — `/practice` raises the check-in by
+itself when a plan is unanswered.
 
 The distinction is not aesthetic. The implementation-intention literature finds
 larger effects for plans rehearsed at least once and anchored to a cue, so a
@@ -352,11 +381,16 @@ when the numbers are disappointing.
 
 | Week | Build | Learn | Gate |
 |---|---|---|---|
-| **1** | Domain live, Search Console | 12 moderated sessions | 8/12 finish unaided; half write specific plans |
-| **2** | Fix week 1's copy bugs; PWA + offline; keep-the-turn | — | It installs and runs with the network off |
-| **3** | Pre/post 0–10 item; log abandons + `planSpecific` | 20 friendly users, 50 logged turns | Median drop ≥ 1.0 points |
-| **4** | Log the check-in answer; cue-anchored `.ics` + return link; *(optional)* local coin flip | — | ≥ 25% report the plan happened |
+| **1** | ~~Domain live~~, Search Console | 12 moderated sessions | 8/12 finish unaided; half write specific plans |
+| **2** | Fix week 1's copy bugs; ~~manifest~~ + **service worker**; ~~keep-the-turn~~ | — | It installs and runs with the network off |
+| **3** | ~~Pre/post 0–10 item~~; **log abandons** + ~~`planSpecific`~~ | 20 friendly users, 50 logged turns | Median drop ≥ 1.0 points |
+| **4** | ~~Log the check-in answer~~; ~~cue-anchored `.ics`~~; *(optional)* local coin flip | — | ≥ 25% report the plan happened |
 | **5** | `/for-helpers`; printable card | Cookieless page analytics — **wording first** | An essay found on a real query |
+
+Struck through is built. What's left in weeks 2–4 is the **service worker** (so the
+installed icon actually works offline, and Chrome will offer to install at all) and
+**abandon logging** (so the log has a denominator) — plus the copy fixes, which are
+still waiting on the sessions that would tell us what to fix.
 
 **In one line:** make it reachable at the moment of need, make a turn produce a
 number, find out whether the plan happens, and hand it to the people who hand

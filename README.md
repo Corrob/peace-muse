@@ -78,6 +78,11 @@ an icon on a home screen at 11pm; add a closing 0–10 item that matches the
 opening one, so a turn finally produces a number; log whether the plan actually
 happened; then give it to the people who hand tools to other people.
 
+The domain is up, a turn now produces a pre/post pair, the plan leaves as a
+calendar event or as text, and the check-in's answer is kept. Still open, and
+marked as such in the plan: a service worker, so the home-screen icon works
+offline, and abandon logging, so the log has a denominator.
+
 It names its decision gates in advance, and the things it refuses to do. A
 controlled trial isn't in it — that needs a control arm, an IRB, and several
 hundred people, and the app's claim rests on the cited literature rather than on
@@ -127,7 +132,8 @@ app/
   globals.css           Design tokens (light/dark home + immersive dark practice)
   sitemap.ts, robots.ts Search surface for the reading pages
   opengraph-image.tsx   Share cards, prerendered (one site-wide, one per essay)
-  icon.svg              Favicon
+  icon.svg              Favicon, retuned for 16px rather than scaled down
+  manifest.ts           Installable-app manifest; opens straight into /practice
 components/
   Practice.tsx          The flow state machine and every step's UI
   Prose.tsx             Turns essay blocks into elements
@@ -142,7 +148,9 @@ lib/
   essays.ts             The four long-form essays, as near-plain text
   inline.ts             The 3-rule markup parser and heading slugs (tested)
   jsonLd.ts             Script-safe serialization for structured data
-  storage.ts            localStorage (last turn, trial log) + plan/calendar helpers
+  storage.ts            localStorage (last turn, trial log), the plan as .ics/text
+assets/
+  icon*.svg             Home-screen icon sources — regenerate public/*.png from these
 docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
@@ -156,10 +164,13 @@ analytics.
 
 Two things are kept in `localStorage`: your most recent turn, so the practice can
 ask next time whether your plan happened; and — for the current trial — a short
-log of finished turns holding *which* feeling and need you picked, how long it
-took, and the closing body check. **No words you write are in either one**, and
-neither leaves the device unless you press "Copy my session log" on the About
-page and send it yourself. Clearing browser data removes both.
+log of finished turns. That log holds *which* feeling and need you picked, how
+strong the feeling was at the start and again at the end, how long the turn took,
+whether your plan named both a moment and a step, whether the turn began from a
+check-in, and — once you answer it — whether the plan happened. **No words you
+write are in either one**, and neither leaves the device unless you press "Copy
+my session log" on the About page and send it yourself. Clearing browser data
+removes both.
 
 If remote collection is ever added, it will be opt-in, will never include written
 text, and the wording above will change before the behavior does.
