@@ -341,8 +341,9 @@ export default function About() {
         </p>
         <p>
           For the trial, this browser also keeps a short private log of each turn you
-          finish — which feeling and need you picked, how long it took, and how your
-          body felt at the end. <strong>None of the words you write are in it</strong>, and it
+          finish — which feeling and need you picked, how strong the feeling was when you
+          started and again at the end, how long it took, and whether the plan you made
+          happened. <strong>None of the words you write are in it</strong>, and it
           stays here unless you choose to copy it and send it to us.
         </p>
         <SessionLog />

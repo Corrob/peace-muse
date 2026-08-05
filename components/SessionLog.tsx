@@ -23,9 +23,10 @@ export default function SessionLog() {
     <div style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 12px" }}>
         This browser has recorded <strong>{count}</strong>{" "}
-        {count === 1 ? "turn" : "turns"} — the feeling and need you chose, how long
-        it took, and how your body felt at the end. No words you wrote are in it.
-        If you&rsquo;re helping trial Peace Muse, copy it and send it over.
+        {count === 1 ? "turn" : "turns"} — the feeling and need you chose, how strong
+        it was at the start and at the end, how long it took, and whether your plan
+        happened. No words you wrote are in it. If you&rsquo;re helping trial Peace
+        Muse, copy it and send it over.
       </p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <button
