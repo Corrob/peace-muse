@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   // The share card is the distribution channel for a page you send to a friend
   // having a hard day, so it gets the large format.
   twitter: { card: "summary_large_image" },
+  // iOS ignores the manifest's icons and wants its own, opaque and square.
+  icons: { apple: "/apple-touch-icon.png" },
+  // Added to a home screen on iOS, it opens as its own window rather than in a
+  // browser with a URL bar — see app/manifest.ts for why that matters here.
+  appleWebApp: { capable: true, title: "Peace Muse", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
