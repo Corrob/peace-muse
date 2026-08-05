@@ -68,6 +68,21 @@ that isn't checkable. And the essays describe the app as it actually behaves:
 the intensity read, the deferred writing at high intensity, the skippable
 body-check question after the plan. If you change the flow, these change too.
 
+## Where this is going
+
+[`docs/plan.md`](docs/plan.md) is the next month, week by week, with what to
+build and how to find out whether it helps interleaved rather than separated —
+because the answer to one keeps deciding the other. Get the domain live and watch
+twelve people use it; fix what they trip on and make it installable, so there's
+an icon on a home screen at 11pm; add a closing 0–10 item that matches the
+opening one, so a turn finally produces a number; log whether the plan actually
+happened; then give it to the people who hand tools to other people.
+
+It names its decision gates in advance, and the things it refuses to do. A
+controlled trial isn't in it — that needs a control arm, an IRB, and several
+hundred people, and the app's claim rests on the cited literature rather than on
+our own data.
+
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
@@ -131,6 +146,7 @@ lib/
 docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
+  plan.md               The next month: what to build, and how we'll know
 ```
 
 ## Privacy
