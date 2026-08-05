@@ -299,21 +299,7 @@
 }
 .stepText { margin: 7px 0 0; font-size: 17.5px; font-family: var(--serif); }
 
-.weatherWrap { text-align: center; }
-.weather { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
-.wbtn {
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  color: var(--muted);
-  padding: 12px 22px;
-  min-height: 46px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-.wbtn:hover { color: var(--ink); border-color: var(--faint); }
-.wbtnOn { border-color: var(--ember); color: var(--ink); background: color-mix(in oklab, var(--ember) 12%, var(--surface)); }
+/* The closing read is the opening slider again, so it wears .intense/.range. */
 .wnote { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 20px; }
 .wnoteHeavy { color: var(--danger); }
 .wnote a { color: var(--danger); font-weight: 600; }
@@ -399,6 +385,7 @@
   animation-delay: 2s;
 }
 .afterward:hover { opacity: 1; }
+.afterDot { color: var(--faint); margin: 0 10px; }
 @keyframes ctaInFaint {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 0.5; transform: none; }

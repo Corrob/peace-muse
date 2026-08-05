@@ -38,7 +38,8 @@ import {
   markLastAnswered,
   logTurn,
   amendLastLog,
-  calendarLink,
+  icsFor,
+  turnAsText,
   planText,
   LastTurn,
 } from "@/lib/storage";
@@ -55,10 +56,21 @@ type Step =
   | "love"
   | "savor"
   | "plan"
-  | "weather"
+  | "now"
   | "close";
 type Band = "high" | "mid" | "low";
 type Weather = "lighter" | "same" | "heavier";
+
+/**
+ * The closing read is one item on the same 1–10 scale as the opening one, so
+ * lighter/same/heavier is a fact about the delta rather than a second question.
+ * research.md §4 allows exactly one post item; asking both would be a scale.
+ */
+function weatherFor(start: number, end: number): Weather {
+  if (end < start) return "lighter";
+  if (end > start) return "heavier";
+  return "same";
+}
 
 const EMO_ITEMS: WheelItem[] = EMOTIONS.map((e) => ({ key: e.key, name: e.name, color: e.color }));
 const NEED_ITEMS: WheelItem[] = NEEDS.map((n) => ({ key: n.key, name: n.name, color: n.color }));
@@ -69,7 +81,7 @@ function phaseIndex(step: Step): number {
   if (step === "let") return 1;
   if (step === "distance" || step === "learn") return 2;
   if (step === "soothe" || step === "love" || step === "savor") return 3;
-  if (step === "plan" || step === "weather" || step === "close") return 4;
+  if (step === "plan" || step === "now" || step === "close") return 4;
   return -1;
 }
 
@@ -115,6 +127,20 @@ function onEnter(run: () => void) {
   };
 }
 
+/**
+ * Hand a file to the OS with no server in it: a blob, clicked, then released.
+ * Revoked on a later tick — Safari hasn't finished with the URL when click()
+ * returns.
+ */
+function download(filename: string, mime: string, body: string) {
+  const url = URL.createObjectURL(new Blob([body], { type: mime }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
 function prefersReduced(): boolean {
   return (
     typeof window !== "undefined" &&
@@ -137,11 +163,15 @@ export default function Practice() {
   const [own, setOwn] = useState(false);
   const [custom, setCustom] = useState("");
   const [cue, setCue] = useState("");
+  const [intensityEnd, setIntensityEnd] = useState<number | null>(null);
   const [weather, setWeather] = useState<Weather | null>(null);
   const [prev, setPrev] = useState<LastTurn | null>(null);
   const [returnMsg, setReturnMsg] = useState("");
   const startedAt = useRef(Date.now());
   const usedFriendDoor = useRef(false);
+  // Sticky for the whole visit: a turn that began from a check-in is a different
+  // kind of turn, and stays one after "begin a new turn" resets everything else.
+  const revisit = useRef(false);
 
   const emotion = getEmotion(emotionKey);
   const need = getNeed(needKey);
@@ -152,6 +182,7 @@ export default function Practice() {
     const last = loadLast();
     if (last && !last.answered && getEmotion(last.emotion) && getNeed(last.need)) {
       setPrev(last);
+      revisit.current = true;
       setStep("return");
     }
   }, []);
@@ -175,6 +206,7 @@ export default function Practice() {
     setOwn(false);
     setCustom("");
     setCue("");
+    setIntensityEnd(null);
     setWeather(null);
     startedAt.current = Date.now();
     usedFriendDoor.current = false;
@@ -259,8 +291,9 @@ export default function Practice() {
     if (a) setCustom("");
   }
   function commitPlan() {
+    const at = new Date().toISOString();
     logTurn({
-      at: new Date().toISOString(),
+      at,
       seconds: Math.round((Date.now() - startedAt.current) / 1000),
       path: emotion?.temper === "positive" ? "savor" : "standard",
       emotion: emotionKey || "",
@@ -271,7 +304,15 @@ export default function Practice() {
       action: own ? "own" : chosen?.dir || "",
       wroteObservation: !!written,
       usedFriendDoor: usedFriendDoor.current,
+      // Both arrive later — the closing read on the next screen, the check-in
+      // on some later visit.
+      intensityEnd: null,
       weather: null,
+      // The specificity test in research.md §3.3: a plan needs a moment as well
+      // as a step. "I want to be more patient" has no moment and fails.
+      planSpecific: !!cue.trim() && !!actionMe,
+      revisit: revisit.current,
+      planHappened: null,
     });
     saveLast({
       emotion: emotionKey || "joy",
@@ -279,9 +320,14 @@ export default function Practice() {
       actionText: actionMe,
       needSpecific: needSpecific || undefined,
       cue: cue.trim(),
+      logAt: at,
       when: Date.now(),
     });
-    setStep(emotion?.temper === "positive" ? "close" : "weather");
+    // A second lap after "sit in Let again" is its own turn with its own row, so
+    // the closing read starts unanswered rather than carrying the first lap's.
+    setIntensityEnd(null);
+    setWeather(null);
+    setStep(emotion?.temper === "positive" ? "close" : "now");
   }
 
   // ---- derived ----
@@ -300,9 +346,9 @@ export default function Practice() {
             <ReturnScreen
               prev={prev}
               msg={returnMsg}
-              onAnswer={(m) => {
+              onAnswer={(m, happened) => {
                 setReturnMsg(m);
-                markLastAnswered();
+                markLastAnswered(happened);
               }}
               onBegin={() => {
                 // Moving on counts as dealing with it — either way, asked once.
@@ -542,12 +588,18 @@ export default function Practice() {
             />
           )}
 
-          {step === "weather" && (
-            <WeatherScreen
+          {step === "now" && emotion && (
+            <NowScreen
+              feeling={specific || emotion.name.toLowerCase()}
+              color={emotion.color}
+              start={intensity}
+              answered={intensityEnd !== null}
               weather={weather}
-              setWeather={(w) => {
+              onCommit={(v) => {
+                const w = weatherFor(intensity, v);
+                setIntensityEnd(v);
                 setWeather(w);
-                amendLastLog({ weather: w });
+                amendLastLog({ intensityEnd: v, weather: w });
               }}
               onReLet={() => setStep("let")}
               onClose={() => setStep("close")}
@@ -663,7 +715,7 @@ function ReturnScreen({
 }: {
   prev: LastTurn;
   msg: string;
-  onAnswer: (m: string) => void;
+  onAnswer: (m: string, happened: boolean) => void;
   onBegin: () => void;
 }) {
   const e = getEmotion(prev.emotion)!;
@@ -693,7 +745,7 @@ function ReturnScreen({
         <button
           className="btn btn-ghost"
           onClick={() =>
-            onAnswer("Then the loop has turned once. It gets a little easier each time.")
+            onAnswer("Then the loop has turned once. It gets a little easier each time.", true)
           }
         >
           It did
@@ -701,7 +753,7 @@ function ReturnScreen({
         <button
           className="btn btn-ghost"
           onClick={() =>
-            onAnswer("No judgment — the plan is still yours. This turn may sharpen it, or hand you a truer one.")
+            onAnswer("No judgment — the plan is still yours. This turn may sharpen it, or hand you a truer one.", false)
           }
         >
           Not yet
@@ -1313,14 +1365,14 @@ function PlanScreen({
           className={`${styles.row} ${styles.ctaIn}`}
           style={{ "--cta-delay": "1.3s" } as React.CSSProperties}
         >
-          <a
+          {/* One event, carrying the whole if-then as its title, so what
+              surfaces later is the plan and not a bare errand. */}
+          <button
             className="btn btn-ghost"
-            href={calendarLink(plan)}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => download("peace-muse-plan.ics", "text/calendar", icsFor(plan, new Date()))}
           >
-            Schedule it
-          </a>
+            Add to calendar
+          </button>
           <button className="btn btn-ghost" onClick={copy}>
             {copied ? "Copied ✓" : "Copy"}
           </button>
@@ -1396,32 +1448,38 @@ function PlanScreen({
 }
 
 /**
- * The stored values are terse; the buttons have to read as answers to the
- * question above them. Declaration order is the order they're offered —
- * lightest first, so the scale runs one way.
+ * The one-item post measure — deliberately placed *before* the final screen, so
+ * the last impression is the payoff and not an instrument (peak-end).
+ *
+ * It is the opening slider come back around, on the same 1–10 scale, because two
+ * readings only mean something if you can subtract one from the other. Asking
+ * lighter/same/heavier *as well* would make this a scale, which research.md §4
+ * rules out at the end of a session — so that reading is derived from the delta
+ * and shown back as the answer to the question they just gave.
  */
-const WEATHER_LABEL: Record<Weather, string> = {
-  lighter: "lighter",
-  same: "the same",
-  heavier: "heavier",
-};
-const WEATHER_ORDER = Object.keys(WEATHER_LABEL) as Weather[];
-
-/**
- * The one-item post measure — deliberately placed *before* the final screen,
- * so the last impression is the payoff and not an instrument (peak-end).
- */
-function WeatherScreen({
+function NowScreen({
+  feeling,
+  color,
+  start,
+  answered,
   weather,
-  setWeather,
+  onCommit,
   onReLet,
   onClose,
 }: {
+  feeling: string;
+  color: string;
+  start: number;
+  answered: boolean;
   weather: Weather | null;
-  setWeather: (w: Weather) => void;
+  onCommit: (v: number) => void;
   onReLet: () => void;
   onClose: () => void;
 }) {
+  // Opens where they left it, so any movement is something they chose to say
+  // rather than an artefact of where the handle happened to sit.
+  const [value, setValue] = useState(start);
+
   // Acknowledge, then move on to the warm screen on its own.
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -1434,47 +1492,77 @@ function WeatherScreen({
   return (
     <div className={styles.screen}>
       <p className="label">One question, then we&rsquo;re done</p>
-      <p className={styles.cue}>How does it feel in your body now?</p>
-      <div className={styles.weather}>
-        {WEATHER_ORDER.map((w) => (
-          <button
-            key={w}
-            className={`${styles.wbtn} ${weather === w ? styles.wbtnOn : ""}`}
-            aria-pressed={weather === w}
-            onClick={() => setWeather(w)}
-          >
-            {WEATHER_LABEL[w]}
-          </button>
-        ))}
+      <p className={styles.cue}>
+        When you started, <em style={{ color }}>{feeling}</em> was at{" "}
+        <em className={styles.slot}>{start}</em>. Where is it now?
+      </p>
+      <div className={styles.intense}>
+        <input
+          className={styles.range}
+          type="range"
+          min={1}
+          max={10}
+          value={value}
+          onChange={(e) => {
+            const v = Number(e.target.value);
+            setValue(v);
+            // Still live after answering: someone who mis-set the handle can
+            // correct it, and the correction is what gets kept. Disabling it
+            // instead would grey the track out and make the answer they just
+            // gave look broken.
+            if (answered) onCommit(v);
+          }}
+          aria-label="How alive it feels now, from 1 to 10"
+        />
+        <div className={styles.ticks}>
+          <span>1 &middot; quiet</span>
+          <span>10 &middot; gripping</span>
+        </div>
       </div>
-      {weather === "lighter" && <p className={styles.wnote}>Good. Let that register.</p>}
-      {weather === "same" && (
-        <p className={styles.wnote}>That&rsquo;s honest. The sentence itself is the achievement.</p>
-      )}
-      {weather === "heavier" && (
-        <>
-          <p className={`${styles.wnote} ${styles.wnoteHeavy}`}>
-            Some feelings take more than one pass. You can{" "}
-            <button className="btn-inline" onClick={onReLet}>
-              sit in Let again
-            </button>
-            , or reach out — <a href="tel:988">988</a>, anytime.
-          </p>
-          <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
-            <span className={styles.grow} />
-            <button className="btn btn-primary" onClick={onClose}>
-              Close gently
-            </button>
-          </div>
-        </>
-      )}
-      {!weather && (
+
+      {!answered ? (
         <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
-          <span className={styles.grow} />
           <button className="btn-text" onClick={onClose}>
             skip
           </button>
+          <span className={styles.grow} />
+          <button className="btn btn-primary" onClick={() => onCommit(value)}>
+            That&rsquo;s where it is
+          </button>
         </div>
+      ) : (
+        <>
+          {weather === "lighter" && (
+            <p className={styles.wnote}>
+              {start - value >= 3
+                ? "That’s a real drop. Let that register."
+                : "Lighter than it was. Let that register."}
+            </p>
+          )}
+          {weather === "same" && (
+            <p className={styles.wnote}>
+              Still at {value}, and that&rsquo;s honest — the sentence itself is the
+              achievement.
+            </p>
+          )}
+          {weather === "heavier" && (
+            <>
+              <p className={`${styles.wnote} ${styles.wnoteHeavy}`}>
+                Some feelings take more than one pass. You can{" "}
+                <button className="btn-inline" onClick={onReLet}>
+                  sit in Let again
+                </button>
+                , or reach out — <a href="tel:988">988</a>, anytime.
+              </p>
+              <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
+                <span className={styles.grow} />
+                <button className="btn btn-primary" onClick={onClose}>
+                  Close gently
+                </button>
+              </div>
+            </>
+          )}
+        </>
       )}
     </div>
   );
@@ -1506,6 +1594,30 @@ function CloseScreen({
   const feeling = specific || emotion.name.toLowerCase();
   const clause = observationClause(obs);
   const needSaid = needPhrase(needWord);
+  const [kept, setKept] = useState(false);
+
+  // Defined once, as fragments, so the card on screen and the text someone
+  // copies away are the same sentence and cannot drift apart.
+  const sentence: { t: string; slot?: boolean }[] = positive
+    ? [
+        { t: "A moment of feeling " },
+        { t: feeling, slot: true },
+        { t: " — and something to pass on." },
+      ]
+    : [
+        ...(clause
+          ? [{ t: "When " }, { t: clause, slot: true }, { t: ", I feel " }]
+          : [{ t: "I feel " }]),
+        { t: feeling, slot: true },
+        { t: ", because I need " },
+        { t: needSaid, slot: true },
+        { t: "." },
+      ];
+
+  function keep() {
+    const text = turnAsText(sentence.map((p) => p.t).join(""), plan, new Date());
+    navigator.clipboard?.writeText(text).then(() => setKept(true));
+  }
 
   return (
     <div className={styles.screen}>
@@ -1518,22 +1630,14 @@ function CloseScreen({
           {need.name}
         </div>
         <p className={styles.cardSentence}>
-          {positive ? (
-            <>
-              A moment of feeling <span className={styles.slot}>{feeling}</span> — and
-              something to pass on.
-            </>
-          ) : clause ? (
-            <>
-              When <span className={styles.slot}>{clause}</span>, I feel{" "}
-              <span className={styles.slot}>{feeling}</span>, because I need{" "}
-              <span className={styles.slot}>{needSaid}</span>.
-            </>
-          ) : (
-            <>
-              I feel <span className={styles.slot}>{feeling}</span>, because I need{" "}
-              <span className={styles.slot}>{needSaid}</span>.
-            </>
+          {sentence.map((p, i) =>
+            p.slot ? (
+              <span key={i} className={styles.slot}>
+                {p.t}
+              </span>
+            ) : (
+              <Fragment key={i}>{p.t}</Fragment>
+            )
           )}
         </p>
         <div className={styles.step}>
@@ -1550,7 +1654,13 @@ function CloseScreen({
         Nothing else to do here. Close the tab whenever you like.
       </p>
 
+      {/* Subordinate by design (research.md §3.4) — an offer to keep the turn,
+          never a thing to do before you're allowed to leave. */}
       <div className={styles.afterward}>
+        <button className="btn-text" onClick={keep}>
+          {kept ? "copied ✓" : "keep this turn"}
+        </button>
+        <span className={styles.afterDot}>&middot;</span>
         <button className="btn-text" onClick={onAgain}>
           walk it again
         </button>

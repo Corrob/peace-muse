@@ -15,6 +15,12 @@ export interface LastTurn {
   cue?: string;
   /** Set once the check-in has been shown and dealt with — one ask per plan. */
   answered?: boolean;
+  /**
+   * The `at` of this turn's log row, so the check-in answer can be written back
+   * to the turn that produced the plan. Absent on turns saved before the log
+   * carried the answer.
+   */
+  logAt?: string;
   when: number;
 }
 
@@ -53,21 +59,107 @@ export function saveLast(turn: LastTurn): void {
 /**
  * Retire the check-in for the stored turn. Asking "did it happen?" again on a
  * later visit, about a plan already accounted for, just nags.
+ *
+ * Pass `happened` when the person actually answered, and the yes/no lands on the
+ * log row for the turn that made the plan — per research.md §1.7 the action plan
+ * is the only component that moved symptoms at follow-up, so whether it happened
+ * is the most important thing the log can carry. Simply moving on retires the
+ * question without recording an answer we didn't get.
  */
-export function markLastAnswered(): void {
+export function markLastAnswered(happened?: boolean): void {
   const last = loadLast();
   if (!last || last.answered) return;
+  if (typeof happened === "boolean" && last.logAt) {
+    amendLogAt(last.logAt, { planHappened: happened });
+  }
   saveLast({ ...last, answered: true });
 }
 
-export function calendarLink(text: string): string {
-  const base = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=";
-  return (
-    base +
-    encodeURIComponent("Peace Muse step: " + text) +
-    "&details=" +
-    encodeURIComponent("A small step toward what you need.")
-  );
+/* ---------------------------------------------------------------
+   Carrying the plan out of the session.
+   --------------------------------------------------------------- */
+
+/** RFC 5545 §3.3.11 — escape, then fold to 75 octets with CRLF + space. */
+function icsLine(name: string, value: string): string {
+  const escaped = value
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
+  const line = `${name}:${escaped}`;
+  const out: string[] = [];
+  let rest = line;
+  while (rest.length > 75) {
+    out.push(rest.slice(0, 75));
+    rest = " " + rest.slice(75);
+  }
+  out.push(rest);
+  return out.join("\r\n");
+}
+
+const stampUTC = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const dateOnly = (d: Date) =>
+  `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+
+/**
+ * The plan as a single calendar event.
+ *
+ * The whole if-then is the event's title, so what surfaces later is the plan
+ * itself rather than a bare errand — the implementation-intention literature
+ * finds larger effects for plans anchored to their cue, which makes the reminder
+ * text part of the intervention rather than decoration. It is one all-day event
+ * on the following day: no invented clock time the person never chose, no
+ * recurrence, no daily ping. The link goes back to the practice, where an
+ * unanswered plan raises the check-in on its own.
+ */
+export function icsFor(plan: string, now: Date): string {
+  const day = new Date(now.getTime());
+  day.setDate(day.getDate() + 1);
+  const end = new Date(day.getTime());
+  end.setDate(end.getDate() + 1);
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Peace Muse//Practice//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    icsLine("UID", `peacemuse-${now.getTime()}@peacemuse.org`),
+    icsLine("DTSTAMP", stampUTC(now)),
+    `DTSTART;VALUE=DATE:${dateOnly(day)}`,
+    `DTEND;VALUE=DATE:${dateOnly(end)}`,
+    icsLine("SUMMARY", plan),
+    icsLine(
+      "DESCRIPTION",
+      `${plan}\n\nOne kind step, from a turn at Peace Muse. When it happens — or if it doesn't — you can come back and say so: https://peacemuse.org/practice`
+    ),
+    icsLine("URL", "https://peacemuse.org/practice"),
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
+
+/**
+ * The turn as plain text, so it survives the tab closing and can be shown to
+ * the one person someone might want to show it to. Kept here rather than built
+ * in the close screen so the copy and the card can't drift.
+ */
+export function turnAsText(sentence: string, plan: string, when: Date): string {
+  const day = when.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  return [
+    `Peace Muse — a turn on ${day}`,
+    "",
+    sentence,
+    ...(plan ? ["", "My plan:", plan] : []),
+    "",
+    "Look · Let · Learn · Love — peacemuse.org",
+    "",
+  ].join("\n");
 }
 
 /* ---------------------------------------------------------------
@@ -90,7 +182,20 @@ export interface TurnLog {
   action: string;
   wroteObservation: boolean;
   usedFriendDoor: boolean;
+  /**
+   * The same 1–10 item as `intensity`, asked once more before the warm close, so
+   * every finished turn carries a within-person pre/post pair rather than two
+   * readings on scales that can't be subtracted.
+   */
+  intensityEnd: number | null;
+  /** lighter / same / heavier — read off the delta, not asked separately. */
   weather: string | null;
+  /** Whether the plan named both a moment and a step (research.md §3.3). */
+  planSpecific: boolean;
+  /** Whether this turn began from a return check-in rather than cold. */
+  revisit: boolean;
+  /** Filled in later, by the check-in on a return visit. Null until answered. */
+  planHappened: boolean | null;
 }
 
 const LOG_KEY = "peacemuse:log";
@@ -119,12 +224,25 @@ export function logTurn(entry: TurnLog): void {
   writeLog([...readLog(), entry]);
 }
 
-/** Patch the most recent entry — the weather read comes after the turn is saved. */
+/** Patch the most recent entry — the closing read comes after the turn is saved. */
 export function amendLastLog(patch: Partial<TurnLog>): void {
   if (typeof window === "undefined") return;
   const all = readLog();
   if (!all.length) return;
   all[all.length - 1] = { ...all[all.length - 1], ...patch };
+  writeLog(all);
+}
+
+/**
+ * Patch one entry by timestamp. The check-in answer arrives days later, with
+ * other turns possibly logged in between, so it can't just amend the last row.
+ */
+export function amendLogAt(at: string, patch: Partial<TurnLog>): void {
+  if (typeof window === "undefined") return;
+  const all = readLog();
+  const i = all.findIndex((r) => r.at === at);
+  if (i === -1) return;
+  all[i] = { ...all[i], ...patch };
   writeLog(all);
 }
 
@@ -142,10 +260,14 @@ export function logAsText(): string {
   const rows = readLog();
   const cols: (keyof TurnLog)[] = [
     "at", "seconds", "path", "emotion", "shade", "intensity",
-    "need", "needShade", "action", "wroteObservation", "usedFriendDoor", "weather",
+    "need", "needShade", "action", "wroteObservation", "usedFriendDoor",
+    "intensityEnd", "weather", "planSpecific", "revisit", "planHappened",
   ];
   return [
+    // Turns logged before a column existed leave it blank rather than "undefined".
     cols.join("\t"),
-    ...rows.map((r) => cols.map((c) => (r[c] === null ? "" : String(r[c]))).join("\t")),
+    ...rows.map((r) =>
+      cols.map((c) => (r[c] === null || r[c] === undefined ? "" : String(r[c]))).join("\t")
+    ),
   ].join("\n");
 }
