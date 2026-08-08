@@ -158,6 +158,8 @@ docs/
   music.md              Design spec for adding music — researched, not yet built
   plan.md               The next month: what to build, and how we'll know
   book.md               The book the practice is made of — title, voice, outline
+  book-review.md        Twelve readers against that plan, and what changed
+  book-research.md      Evidence for the chapters the app never needed
 ```
 
 ## Privacy

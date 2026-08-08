@@ -13,6 +13,11 @@ chapter. [`plan.md`](./plan.md) is the app's next month, and §"Past the month"
 and week 5 are where Part V's material comes from.
 **And:** [`lib/essays.ts`](../lib/essays.ts), which holds the existing prose and
 whose relationship to the manuscript is specified in §9.
+**Reviewed:** [`book-review.md`](./book-review.md) — twelve independent readers,
+six experts and six personas, against this plan. Everything below marked
+*(panel)* changed because of it. [`book-research.md`](./book-research.md) is the
+literature work that review made necessary, and Parts III and V are blocked on
+it.
 
 ---
 
@@ -117,8 +122,17 @@ spend twenty minutes reading and five doing.
 
 Three things follow from that and constrain everything below:
 
-1. **They read several grades below their calm level.** Short sentences.
-   Concrete instructions. No paragraph that has to be read twice to be parsed.
+1. **Stress costs them working memory, and the text has to absorb that.** The
+   earlier wording here — "they read several grades below their calm level" —
+   was a folk translation with no source behind it, and the plan is not allowed
+   claims it would reject in the manuscript. What is supported: acute stress
+   impairs working memory and cognitive flexibility, and high anxiety tracks
+   attentional-control deficits. What is *not* supported is the grade-level
+   arithmetic, or the assumption that lowering reading grade fixes it — the one
+   large randomized test of that (n = 2,235, materials at grades 8 through 14)
+   found no difference in knowledge, perceived ease, or trust. See
+   [`book-research.md`](./book-research.md). So: short sentences and concrete
+   instructions, yes — but the fix is structural, not lexical.
 2. **They are suspicious, and they should be.** They have been promised things
    by books like this before. Sourcing, effect sizes, and stated limits are not
    scholarly decoration here — they are how the book earns a second chapter.
@@ -126,9 +140,22 @@ Three things follow from that and constrain everything below:
    something alone. Chapter 1 alone must be enough to begin.
 
 Two secondary readers get served without steering the book: **helpers** who hand
-tools to people (one chapter, plus the evidence appendix written at the level a
-clinician would want), and **the curious**, who get the research inline rather
-than in a separate section they'd have to want.
+tools to people (a back-matter section, plus the evidence appendix written at the
+level a clinician would want), and **the curious**, who get the research inline
+rather than in a separate section they'd have to want.
+
+**An unresolved tension, named rather than smoothed over** *(panel)*. The
+19-year-old persona — night anxiety, eleven weeks on a campus waitlist —
+answered the reader definition with: *"Nobody's on an eleven-week waitlist for a
+hard week."* Page one says this is not built for ongoing anxiety. For a reader
+whose alternative is nothing for eleven weeks, that sentence is a door closing.
+
+The book does not resolve this by widening its claims, which would be the
+dishonest fix. It resolves it by being explicit about what it *can* still offer
+that reader — a way to get through tonight is not a treatment, and saying so does
+not require saying *not you*. Every place the book states a limit, it states what
+remains available in the same breath. That is a drafting rule, and it applies
+hardest in the front matter and chapter 20.
 
 ---
 
@@ -149,9 +176,66 @@ this project has. Written down so it survives 40,000 words:
 - Each chapter names how the step goes wrong, at the same length as how it goes
   right. The failure modes are the most useful writing in the book.
 - Rhythm: a claim, then the qualifier that honestly undercuts it. This is the
-  signature of the existing prose. Keep it.
+  signature of the existing prose. Keep it — **as two sentences.** See the period
+  rule below.
 - One person wrote this. Anything drafted with help gets rewritten by hand until
   it sounds like the essays.
+
+**The period rule, and the four that follow from it** *(panel)*. The plain-
+language reviewer measured the existing prose at grade 5–6 in the instructions
+and grade 12–14 wherever a study appears, and located the cause in these very
+rules — which means a cleanup pass later cannot fix it. Two personas independently
+put down the same paragraphs. So these are drafting rules, applied as the words
+are written, not a pass deferred to §12:
+
+1. **Claim, full stop, qualifier.** Never a semicolon or dash holding a double
+   reversal. "Expecting them to carry into your actual Tuesday is reasonable; it
+   has not been shown" is one sentence asking a tired reader to hold two
+   reversals at once, and it reads as *this doesn't work* — the exact misread the
+   naming chapter exists to prevent.
+2. **Plain size before the number.** "Small, but real (d = 0.18)." The bare
+   number persuades the suspicious reader and says nothing at all to the tired
+   one. Both are gettable; only one is currently being got.
+3. **One claim per sentence, and nothing over ~25 words** in any passage carrying
+   evidence. No method vocabulary — *crossed*, *dismantled*, *conditions*,
+   *outcomes* — without a plain gloss in the same sentence.
+4. **Every safety instruction is complete where it stands.** No forward
+   references, no "use the gesture described below," no capitalized app labels.
+   **988 gets its own sentence** and is never appended to the tail of a caveat.
+5. **Grade-check each chapter at draft.** Not at the end, when §3's "one person
+   wrote this" makes rewriting 40,000 words by hand the only remedy. Use it as a
+   smoke alarm, not a target — readability formulas do not measure comprehension,
+   and AHRQ says so itself.
+
+**Four more, from the literature rather than the panel** — the research
+commissioned after the review partly *contradicted* the plain-language reviewer,
+and these are what survived both:
+
+6. **Separate the number from the instruction structurally.** This is the real
+   fix for the "two books" problem, and it beats simplifying the evidence prose:
+   put quantities where a reader can look at them or skip them — the ranked
+   effect-size table in the back matter is exactly this — and keep the
+   instruction line clean. Deleting the numbers was never the answer; moving
+   them was.
+7. **Name a limitation only if you answer it in the same breath.** Two-sided
+   messages that raise an objection *and rebut it* are more persuasive and more
+   credible than one-sided ones; two-sided messages that raise an objection and
+   leave it hanging are significantly *less* persuasive than saying nothing. The
+   existing prose does the second thing often.
+8. **Never state an effect as a relative change**, and prefer natural frequencies
+   — "12 of 100 people" — over probabilities and percentages.
+9. **Build a comprehension check into the text.** Readers cannot detect their own
+   misunderstanding: in one emergency-department study, 78% had a comprehension
+   deficit and only about a fifth of those knew it. The "On paper" boxes are
+   already the right shape for this — they are the book's teach-back.
+
+**One finding the author should sit with.** Stating uncertainty appears to be
+close to *free* rather than persuasive: a meta-analysis of 28 studies found no
+overall effect of communicating uncertainty on trust in the source, with 23 of
+28 null. So the honesty that this book treats as its differentiation probably
+does not buy credibility — it costs little, and it is the right thing to do. That
+is a better reason than the commercial one, and §0's claim that the effect sizes
+*are* the differentiation should be softened accordingly.
 
 **Refused, in advance, because these are what a self-help manuscript drifts
 toward:**
@@ -188,14 +272,27 @@ The essays already have this furniture. It becomes the book's grammar:
 
 | Element | What it does |
 |---|---|
-| **Scene** | Two to four sentences of the running thread, opening the chapter. |
+| **Scene** *(optional)* | Two to four sentences of the running thread. Only where the thread has actually moved. |
 | **What the step is** | Plain description, no evidence yet. |
-| **What this rests on** | The evidence inline — study, size, limit. Set as body text, not a box to skip. |
+| **What this rests on** | The evidence inline — study, size, limit — under the period rule in §3. Body text, not a box to skip. |
 | **How to do it** | Physical, specific, numbered where it helps. |
 | **How it goes wrong** | Bolded failure modes, two to four of them. |
 | **On paper** | The chapter's practice, runnable with a pen and no screen. |
-| **One line** | The pull quote. One per chapter, and it has to be true. |
-| **The handoff** | A closing sentence that hands the reader to the next chapter. |
+| **One line** *(optional)* | A pull quote, where one is true. Not a quota. |
+| **The handoff** | A closing sentence to the next chapter — in the web essays. **In the book, used sparingly**: books end chapters, they don't run a hallway. |
+
+**Habit, not template** *(panel)*. The editor's verdict on the original version:
+a mandated pull quote per chapter "turns aphorism into quota, and the reader
+smells it by ch. 6." The optional marks above are the fix, and so is the unbinding
+of chapter length in §6 — uniform chapters at a uniform tempo were called the
+single most reliable tell of a blog in binding.
+
+One structural consequence, also from the panel: the furniture gives every
+chapter a *how it goes wrong* section, and the original outline **also** had three
+chapters made entirely of failure modes. That is double-billing the same material,
+and it is the tell that the chapters were assembled from posts. Those chapters are
+folded into their neighbours in §6. The failure modes stay — inside the chapter
+whose step they belong to.
 
 ---
 
@@ -220,98 +317,250 @@ clinical framing, no outcome claimed for them. Thread C never resolves neatly;
 a book that resolves 2am is lying. **These are written before Part I is
 redrafted**, because the chapters hand them to each other.
 
+### How they run *(panel — this changed)*
+
+The plan originally rotated all three threads across all chapters. Two reviewers
+independently called that confetti: three threads across twenty-odd chapters is
+~8 appearances each, three sentences apiece, three chapters apart — a new stranger
+every chapter, when continuity was the scene's entire job. The essays work
+*because* one incident moves forward four times in a row.
+
+But the personas proved the threads themselves earn their place. Every reader
+whose thread existed reacted to it, unprompted and hard:
+
+> "Literally my life right now." — retail manager, thread A
+> "That's the dishwasher fight that isn't about the dishwasher." — parent, thread B
+> "The only thing in the whole plan that sounded like me." — student, thread C
+
+So the threads stay and the rotation goes:
+
+- **Thread A is the spine.** It appears in every part, consecutively, exactly as
+  it does in the essays now — one incident moving forward, four times.
+- **Threads B and C get one continuous turn each**, as short interstitials
+  between parts. Start to finish, uninterrupted, ~800 words apiece. B sits
+  between Parts II and III; C sits between Parts IV and V, where the reader has
+  just been given the plan and needs to see it fail to resolve something.
+
+That keeps the continuity the editor wanted and the recognition the personas
+gave, which the rotating version had traded against each other.
+
+**A gap neither the plan nor the panel's threads cover.** The parent named it:
+"half my grind isn't hurt, it's the snapping-at-my-kid and the awful ten minutes
+after. Nobody's thread is that." Shame following your own behavior toward someone
+you love is the most common hard feeling there is, and none of A, B or C is it.
+It is also the state where self-compassion most often backfires (§6, ch. 13).
+Consider it thread D, and if only three fit, it should displace one of them.
+
 ---
 
 ## 6. The outline
 
-24 chapters, five parts, ~34,900 words of chapters plus ~5,500 of front and back
-matter. **Source** says where the material already exists: `LOOK`/`LET`/`LEARN`/
-`LOVE` are the essays in `lib/essays.ts`, `§` numbers are `research.md`, and
-`content.ts` means the vocabulary and copy are already written as data.
+**20 chapters, five parts, two interstitials, ~44,000 words.** *(panel — this was
+24 uniform chapters at ~40,000.)* Chapters no longer sit in a 1,200–1,800 band:
+some run 900 and some run 3,000, because a book that breathes at one tempo reads
+as a website. **Source** says where the material already exists:
+`LOOK`/`LET`/`LEARN`/`LOVE` are the essays in `lib/essays.ts`, `§` numbers are
+`research.md`, and `content.ts` means the vocabulary is already written as data.
 
-### Front matter — ~2,500 words
+### Front matter — ~3,000 words
 
-- **Before you start.** Not therapy, not for crisis, 988 and findahelpline.com.
+*(panel — the safety material moved here from chapters 9 and 23, and the card
+moved here from chapter 20.)*
+
+- **Before you start.** Not therapy, not for crisis, 988 and findahelpline.com,
+  and — per §2 — what this *is* still good for when it isn't the right tool.
   One page, first page, unhedged. *(Source: `/about#care`)*
-- **How to read this.** Chapter 1 is enough to begin. The rest is why. You may
-  read one chapter and stop, and that is a complete use of this book.
+- **When not to do this, and what to do instead.** The contraindications, at the
+  front: the signs that turning inward is going wrong (numbness, unreality,
+  losing time), the stop rule, the eyes-open alternative presented as a peer of
+  the breath rather than an exception, the "don't use the disclosure frame with
+  someone you're afraid of" line, and the if-then exclusion for anyone whose
+  plans turn into rules. Depth stays in chapters 7, 15 and 18; **the protection
+  lives here**, because §2 says a reader may read one chapter and stop.
+- **The practice on one page.** The card — four steps, the vocabularies in
+  miniature, nothing else. Designed to be photocopied, and licensed so it can be.
+  Three personas asked for this independently, and one of them will never read
+  past it. That is a complete use of this book.
+- **How to read this.** Chapter 1 is enough to begin. The rest is why.
 
-### Part I — Look · ~7,300 words
+### Part I — Look · ~5,800 words · 3 chapters
 
 | # | Chapter | Words | Source | Status |
 |---|---|---|---|---|
-| 1 | Bad, fine, off | 1,400 | `LOOK` | draft exists |
-| 2 | The second word | 1,600 | `LOOK`, `content.ts` EMOTIONS | draft exists |
-| 3 | What a camera saw | 1,400 | `LOOK`, `content.ts` EVAL_WORDS | partial |
-| 4 | Why naming doesn't feel like it works | 1,600 | `LOOK`, §1.1 | draft exists |
-| 5 | Three ways it swells | 1,300 | `LOOK`, §1.2 | draft exists |
+| 1 | Bad, fine, off | 1,200 | `LOOK` | draft exists |
+| 2 | The second word | 2,400 | `LOOK`, `content.ts` EMOTIONS + EVAL_WORDS | draft exists |
+| 3 | Why naming doesn't feel like it works | 2,200 | `LOOK`, §1.1, §1.2 | draft exists |
 
-Chapter 4 is the book's first real argument, and it is counterintuitive: the step
+*(panel — was five chapters. "What a camera saw" folds into ch. 2, where it
+belongs: it is how you find the true word, not a separate discipline. "Three ways
+it swells" folds into ch. 3, since the failure modes of naming and the reason
+naming doesn't feel like it works are the same subject seen twice.)*
+
+Chapter 3 is the book's first real argument, and it is counterintuitive: the step
 that works is the one that will not feel like it worked. Say it early, so the
-reader doesn't quit at chapter 5 for lack of a click.
+reader doesn't quit for lack of a click. It is also the chapter two personas
+named as the reason they'd keep reading — *"because it wouldn't, and I appreciate
+being told so up front instead of finding out."*
 
-### Part II — Let · ~5,600 words
-
-| # | Chapter | Words | Source | Status |
-|---|---|---|---|---|
-| 6 | The step where nothing happens | 1,400 | `LET`, §1.3 | draft exists |
-| 7 | What the breath is for | 1,600 | `LET`, `content.ts` SOOTHE | draft exists |
-| 8 | Contact, not narration | 1,400 | `LET` | draft exists |
-| 9 | When turning inward isn't safe | 1,200 | `LET` note | **needs writing** |
-
-Chapter 9 is currently one paragraph in an essay and needs to be a chapter. It
-is also the thinnest evidence in the book and the place where getting it wrong
-costs the most — write it carefully, keep it short, and let it say plainly that
-the alternative (eyes open, name three things in the room) is not a lesser
-version.
-
-### Part III — Learn · ~7,300 words
+### Part II — Let · ~6,200 words · 4 chapters
 
 | # | Chapter | Words | Source | Status |
 |---|---|---|---|---|
-| 10 | The most dangerous question | 1,500 | `LEARN`, §1.4 | draft exists |
-| 11 | From across the room | 1,500 | `LEARN`, `content.ts` DISTANCE_CUES | draft exists |
-| 12 | Under the feeling, a need | 1,700 | `LEARN`, `content.ts` NEEDS | draft exists |
-| 13 | A need is not a strategy | 1,300 | `LEARN` | partial |
-| 14 | When why turns on you | 1,300 | `LEARN` | draft exists |
+| 4 | The step where nothing happens | 2,000 | `LET`, §1.3 | draft exists |
+| 5 | What the breath is for | 1,800 | `LET`, `content.ts` SOOTHE | draft exists |
+| 6 | Contact, not narration | 1,500 | `LET` | draft exists |
+| 7 | When turning inward isn't safe | 900 | `LET` note, `book-research.md` | **blocked on research** |
 
-Chapter 13 is short in the essay and deserves the expansion: *I need him to reply
-within the hour* versus *I need to know where I stand* is the hinge the whole
-fourth part swings on. Without it, chapter 18's plans come out as demands.
+*(panel — the contraindications no longer wait for ch. 7.)* Chapter 4 opens with
+the short version — the signs, the stop rule, the eyes-open route — because
+chapters 4 through 6 instruct sustained attention to the body and the warning
+cannot arrive after the exposure. Chapter 7 is the depth, and it is short.
 
-### Part IV — Love · ~7,400 words
+Two rules for chapter 7 specifically. It is currently one unsourced paragraph
+about the riskiest thing in the book, which is a violation of §9's own canon
+rule; it does not get drafted until `book-research.md` says what is evidence,
+what is clinical convention, and what is folklore, and it labels each in the
+text. And the eyes-open alternative is written as a peer of the breath, not an
+exception for the damaged — the 19-year-old persona skipped it precisely because
+it was filed under trauma and therefore read as not-for-them.
+
+### Part III — Learn · ~7,400 words · 4 chapters
 
 | # | Chapter | Words | Source | Status |
 |---|---|---|---|---|
-| 15 | Warmth before the plan | 1,600 | `LOVE`, §1.5 | draft exists |
-| 16 | If warmth makes you flinch | 1,500 | `LOVE`, Gilbert 2011 | draft exists |
-| 17 | Kindness with spine | 1,300 | `LOVE`, Neff 2023 | partial |
-| 18 | One small step, in if-then form | 1,800 | `LOVE`, §1.7 | draft exists |
-| 19 | How it ends | 1,200 | `LOVE`, §1.6 | partial |
+| 8 | The most dangerous question | 1,600 | `LEARN`, §1.4 | draft exists |
+| 9 | From across the room | 1,600 | `LEARN`, `content.ts` DISTANCE_CUES | draft exists |
+| 10 | Under the feeling, a need | 2,800 | `LEARN`, `content.ts` NEEDS, `book-research.md` | **rewrite — see below** |
+| 11 | When why turns on you | 1,400 | `LEARN` | draft exists |
+
+*(panel — "A need is not a strategy" folds into ch. 10. It is the hinge, and a
+hinge belongs inside the door, not beside it. Chapter 10 runs long because it is
+now the book's thesis chapter: the subtitle promises what a hard feeling is
+asking for, and this is where the book has to make good on it.)*
+
+**Chapter 10 is the book's largest honesty problem, and the research is in.**
+The feelings-carry-needs frame is Nonviolent Communication, and the literature
+search commissioned after the panel found the ground thinner than anyone
+assumed: one randomized NVC trial with a small self-report-only effect and null
+results on every behavioral measure, a dozen small quasi-experiments, no
+meta-analysis, no component isolation, and **no direct test at all** of the
+specific claim this book is built on. Details and citations are in
+[`book-research.md`](./book-research.md).
+
+Three consequences, all binding:
+
+1. **The chapter says so, early and plainly**, in the same voice it uses for
+   every other limit. This frame is borrowed, it is not established, and it
+   earns its place by making the last step possible rather than by having been
+   measured.
+2. **No credibility laundering.** Self-determination theory's three needs are
+   genuinely well-evidenced; the practice's eight families are not SDT, and
+   citing SDT beside them would transfer evidence that does not attach. The book
+   may name the honest overlap and must not imply more.
+3. **The strategy-versus-need argument is the book's own, not a finding.** No
+   evidence shows that naming a need rather than a strategy improves subsequent
+   action — and what evidence exists on converting intention into action favors
+   specifying the strategy. That is uncomfortable and it goes in the chapter.
+   The therapist on the panel called this the most clinically useful page in the
+   book; it can keep that value while being honest about its standing.
+
+Consider also whether the true thesis is smaller and better-supported than the
+one the subtitle promises: *a feeling points at something that mattered to you,
+and aiming at that rather than at the person who caused it produces a step you
+can actually take.* That version needs no needs taxonomy at all.
+
+**Also flagged here, in one paragraph, and answered in chapter 19: some needs
+cannot be met.** The frame's largest limit gets signalled where the frame is
+introduced, not two hundred pages later. Same reasoning as the safety fix.
+
+### Part IV — Love · ~9,100 words · 5 chapters
+
+| # | Chapter | Words | Source | Status |
+|---|---|---|---|---|
+| 12 | Warmth before the plan | 1,800 | `LOVE`, §1.5 | draft exists |
+| 13 | If warmth makes you flinch | 1,800 | `LOVE`, Gilbert 2011, `book-research.md` | expand — shame |
+| 14 | Kindness with spine | 1,300 | `LOVE`, Neff 2023 | partial |
+| 15 | One small step, in if-then form | 3,000 | `LOVE`, §1.7, `book-research.md` | draft exists + exclusions |
+| 16 | How it ends | 1,200 | `LOVE`, §1.6 | partial |
 
 This is the part that carries the book, per §1.5 — the only step with
 demonstrated in-session felt reward. It gets the most drafting attention and the
-most revision, and chapter 19 is where the book explains its own shape: why the
-warm thing is last, and why nothing comes after it.
+most revision, and chapter 16 is where the book explains its own shape.
 
-### Part V — The turn in the world · ~7,300 words · **all new**
+Three panel changes land here:
+
+- **Chapter 13 gains shame.** The practice currently files shame inside the
+  *hurt* family with no distinct handling, and shame is the state where
+  self-directed warmth most often backfires — which makes it the exact state
+  chapter 13 exists for. It is also the parent persona's whole life ("the
+  snapping-at-my-kid and the awful ten minutes after"), and no running thread
+  covers it. See §5's thread D.
+- **Chapter 15 gains its exclusions.** An if-then plan can become a rule, and for
+  a reader with OCD or a restrictive eating disorder a rule is the disorder's
+  food. One honest paragraph, plus the short version in the front matter.
+- **Chapter 15 runs to 3,000 words** because it holds the best-evidenced move in
+  the book. The critic's charge — that the alliteration buries the one
+  medium-effect move inside a step named for warmth — is answered by weight and
+  by the ranked effect-size table in the back matter, not by renaming the step.
+
+### Part V — The turn in the world · ~7,400 words · 4 chapters · **all new**
 
 | # | Chapter | Words | Source |
 |---|---|---|---|
-| 20 | The practice on one page | 1,200 | `plan.md` week 5 (the printable card) |
-| 21 | Three shapes of a turn | 1,600 | `plan.md` "Past the month" |
-| 22 | Turns that involve someone else | 1,700 | `phrasing.ts`, NVC |
-| 23 | What this cannot do | 1,500 | §5, `/about#care` |
-| 24 | Handing it to someone | 1,300 | `plan.md` week 5 (`/for-helpers`) |
+| 17 | Three shapes of a turn | 1,700 | `plan.md` "Past the month" |
+| 18 | Turns that involve someone else | 1,900 | `phrasing.ts`, `book-research.md` |
+| 19 | **When the need can't be met** | 2,200 | `book-research.md` — **new, panel** |
+| 20 | What this cannot do | 1,600 | §5, `/about#care` |
 
-Chapter 21 is the ninety-second turn, the turn taken *before* the hard thing —
-implementation intentions were designed for anticipated situations, which makes
-this the highest-evidence extension available — and the nightly one. Chapter 22
-is the "when… I feel… because I need…" sentence, and equally about when *not* to
-have the conversation tonight. Chapter 23 is the book's honest ceiling and is
-drafted first (§8).
+*(panel — the card moved to the front matter and "Handing it to someone" moved to
+the back, where a section addressed to helpers belongs. Chapter 19 is new and is
+the most important thing this review produced.)*
 
-### Back matter — ~3,000 words
+Chapter 17 is the ninety-second turn, the turn taken *before* the hard thing, and
+the nightly one. Chapter 18 is the "when… I feel… because I need…" sentence — and
+it now opens with safety rather than timing: **do not use a disclosure frame with
+someone you are afraid of.** A therapist on the panel has watched these scripts
+escalate a home. Timing is the second question; whether it is safe to be honest
+with this person is the first.
+
+**Chapter 19 exists because the book's frame has a hole in it**, found by the
+one persona positioned to see it — bereaved, and reading a book that says every
+feeling points at a need you can move toward:
+
+> "The book keeps saying a feeling is a message about a need that wasn't met,
+> and mine can't be met, and the book never once acknowledges that some can't.
+> That isn't a gap in the examples. It's a gap in the argument."
+
+What the chapter may honestly say is constrained hard by
+[`book-research.md`](./book-research.md), and most of the available moves are
+ruled out. It may not say grief has stages or a schedule. It may not say meaning-
+making causes recovery — that literature is cross-sectional and its own field's
+review says theory outran evidence. It may not take a side on holding on versus
+letting go; the evidence genuinely doesn't. It may not say self-compassion
+reduces grief. And it may not repeat the widespread claim that grief counseling
+harms people, which traces to an unpublished dissertation and does not survive
+scrutiny.
+
+What it may say is quieter and better: most people are resilient after loss, and
+formal help shows real value for those struggling markedly and little measurable
+value for the newly bereaved as a class. Which licenses the most generous
+sentence in the book — *you may not need this practice to get through this, and
+that is not a failure of you or of grief.*
+
+**And a structural finding that outruns the chapter — see §12.** The researcher's
+verdict was that this cannot be repaired by adding a chapter, because steps three
+and four both presuppose that needs are meetable. The evidence-supported repair
+is for the third step to branch on whether the situation is changeable at all.
+That is a change to the practice, not to the book, so it is a decision rather
+than an edit.
+
+### Interstitials — ~1,600 words *(panel)*
+
+Two complete turns, start to finish, between parts: **thread B** between Parts II
+and III, **thread C** between Parts IV and V. ~800 words each, uninterrupted. See
+§5 for why these are continuous rather than rotated through the chapters.
+
+### Back matter — ~3,500 words
 
 - **The feelings**, eight families and their shades. *(`content.ts` EMOTIONS)*
 - **The needs**, eight families and their shades. *(`content.ts` NEEDS)*
@@ -319,12 +568,29 @@ drafted first (§8).
   (§11), they are the reference the wheel would have been, and they get the
   typographic care to match: family, then its shades beneath it, on a page a
   reader can hold a thumb in.
+- **Every effect size, ranked, nulls included** *(panel)*. One table: d ≈ 0.65 for
+  the if-then plan next to d ≈ 0.1–0.2 for most of the rest, next to the things
+  with no number at all. The hostile critic's charge was that distributing sizes
+  one per chapter prevents the comparison that would embarrass the book, making
+  the honesty a technique rather than a disclosure. Assembling them answers it,
+  and it is the page the skeptical reader turns to first. It is also the page
+  that will most tempt us to leave a row out.
 - **What each claim rests on** — one entry per claim, with its effect size and
-  its caveat, at the level a clinician would want. *(`research.md`, `/about#evidence`)*
+  its caveat, at the level a clinician would want. *(`research.md`,
+  `book-research.md`, `/about#evidence`)*
 - **Sources.**
+- **Handing it to someone** *(moved from ch. 24)*. For the people who give tools
+  to other people: what this is, what it is not, and explicit permission to copy,
+  print and adapt. It is addressed to a different reader than the rest of the
+  book, which is why it sits back here rather than in Part V.
 - **The app, in one page.** Free, no account, nothing leaves the device.
 - **Where this came from** — RAIN, Plutchik, Nonviolent Communication, and
-  *The Dance of Love and Light*. The lineage is stated and not leaned on.
+  *The Dance of Love and Light*. The lineage is stated and not leaned on. Per the
+  panel, it also states the honest size of the change: this is RAIN with an
+  implementation intention where the self-soothing used to end, and that one
+  substitution carries the best-evidenced move in the book. A therapy-literate
+  reader called that "worth forty thousand words if the book says so plainly
+  instead of claiming a new practice."
 
 ---
 
@@ -337,12 +603,22 @@ web page had to be scannable.
 
 Genuinely new, in rough order of difficulty:
 
-1. **Part V entire** — ~7,300 words with no existing draft.
-2. **Threads B and C** — two full incidents, carried across twenty chapters.
-3. **Chapter 9** — the safety chapter, from one paragraph.
-4. **Front matter** — hardest per word in the book, because it is a promise.
-5. **The evidence appendix** — assembly rather than invention, but it must not
-   drift from `research.md`, and every DOI gets re-checked by hand.
+1. **Chapter 19, "When the need can't be met"** — 2,200 words on the hardest
+   subject in the book, where almost every available move is ruled out by the
+   evidence, and where getting the tone wrong makes a bereaved reader feel they
+   have failed the practice. *(panel)*
+2. **Part V entire** — ~7,400 words with no existing draft.
+3. **Chapter 10's rewrite.** Not new words so much as a new honesty: the thesis
+   chapter has to carry the subtitle while saying its own frame is unevidenced.
+4. **Threads B, C, and probably D** — full incidents, continuous, plus thread A's
+   spine reworked so it survives without the others interleaved. *(panel)*
+5. **Chapter 7** — the safety chapter, from one unsourced paragraph, and now
+   needing a different frame than it started with (see `book-research.md`).
+6. **Front matter** — hardest per word in the book, because it is a promise, and
+   now carrying the contraindications and the card as well.
+7. **The two appendix tables** — the ranked effect sizes and the per-claim
+   evidence. Assembly rather than invention, but every citation gets re-checked
+   by hand against a source document, for the reason in `book-research.md`.
 
 ---
 
@@ -350,26 +626,41 @@ Genuinely new, in rough order of difficulty:
 
 Not chapter 1 first.
 
-1. **Chapter 23, "What this cannot do."** It sets the ceiling every other
+1. **Chapter 20, "What this cannot do."** It sets the ceiling every other
    chapter writes under. Written first, it prevents the overclaiming that would
-   otherwise need excising from twenty-three chapters.
-2. **The three scenes**, end to end, before any chapter that carries them.
-3. **Part IV.** The part that carries the book, and the hardest. If it doesn't
-   work, better to know at 8,000 words than at 34,000.
-4. **Parts I–III**, in order, where drafts already exist.
-5. **Part V.**
-6. **Front matter, last.** Write the promise once you know what was delivered.
+   otherwise need excising from nineteen chapters.
+2. **Chapter 19, "When the need can't be met."** *(panel — promoted from
+   nonexistent to second.)* It is the largest hole in the argument, and if it
+   cannot be written honestly then the subtitle is wrong and better to learn that
+   at 4,000 words than at 40,000. It is also the chapter most likely to change
+   the practice itself (§12).
+3. **The scenes**, end to end, before any chapter that carries them.
+4. **Part IV.** The part that carries the book, and the hardest of the four. If
+   it doesn't work, better to know early.
+5. **Parts I–III**, in order, where drafts already exist — with chapter 10's
+   rewrite treated as new writing rather than revision.
+6. **The rest of Part V.**
+7. **Front matter, last.** Write the promise once you know what was delivered.
 
 At roughly two chapters a week, that is about three months to a complete first
 draft. The schedule is a shape, not a commitment.
 
 **The gate, and it is the same instrument as `plan.md` week 1.** When Part I and
-chapter 18 exist, give them to five people who have not seen the app — with no
+chapter 15 exist, give them to five people who have not seen the app — with no
 explanation, per that protocol. Ask them to run one turn on paper. Two questions
 decide whether the book works: *could you do it from the pages alone*, and *did
 the plan you wrote have both a cue and a step*. If people can't run a turn from
 the chapters, the book has failed at the only thing it is for, and no amount of
 Part V fixes that.
+
+**A second gate the panel added:** grade-check every chapter as it is drafted
+(§3, rule 5). The five-reader gate above already *is* the readability test, and
+discovering at 40,000 words that the evidence passages read four grades above the
+instructions means rewriting by hand under a rule that says one person wrote this.
+
+**And re-run the panel** ([`book-review.md`](./book-review.md)) against Part I,
+where the same twelve readers can judge actual chapters rather than inferring a
+book from a table.
 
 ---
 
@@ -515,6 +806,31 @@ the possibility of a review rather than being surprised by it.
 - **The subtitle.** §1 has a leading candidate and the rule that governs it;
   confirm the wording against a real cover when Part I exists, since the only
   open question left is length at trim size.
+**Three decisions the panel reopened, and one the research did. None are settled,
+and each has a real cost on both sides — see [`book-review.md`](./book-review.md)
+"Reopened" and [`book-research.md`](./book-research.md) §7.**
+
+- **Does the third step branch on controllability?** *(research)* The largest
+  question here, and the only one that changes shipped software. If needs that
+  cannot be met require acceptance-plus-warmth rather than a step toward them,
+  that is a change to `Practice.tsx`, `content.ts`, the four essays and `/about`
+  — not a chapter. Against acting: it rests on one N = 170 study. For acting: the
+  current design has no answer at all for a bereaved user, and the book's
+  subtitle makes that gap load-bearing.
+- **CC BY, or CC BY-NC-SA?** CC BY permits anyone to sell this manuscript on
+  Amazon, attribute in 6pt, and outrank the original. NC blocks that and still
+  serves every use §11 defends. Against NC: "noncommercial" is vague at the
+  edges, and it stops matching the repo's MIT.
+- **Does the title survive?** Two of six personas rejected it, and both are
+  target readers — "sounds like a church thing," "a mnemonic for children." The
+  KDP reviewer called it a discoverability dead zone. The editor kept it, barely,
+  because it is sayable. The panel also produced an unsolicited candidate: *Bad,
+  fine, off.*
+- **How far the reader spec excludes the people who need it** (§2). Not a wording
+  problem.
+
+**Still open, and lower stakes:**
+
 - **The cover.** The only design spend in the book, and with no interior art it
   is carrying the entire visual identity. The four-arc mark
   (`components/MarkSvg.tsx`) is the obvious starting point.
@@ -531,17 +847,21 @@ the possibility of a review rather than being surprised by it.
 
 | Part | Chapters | Words | State |
 |---|---|---|---|
-| Front matter | 2 | 2,500 | new |
-| **I — Look** | 5 | 7,300 | mostly drafted |
-| **II — Let** | 4 | 5,600 | mostly drafted |
-| **III — Learn** | 5 | 7,300 | mostly drafted |
-| **IV — Love** | 5 | 7,400 | mostly drafted |
-| **V — The turn in the world** | 5 | 7,300 | **new** |
-| Back matter | 6 | 3,000 | assembly |
-| | **24 + matter** | **~40,400** | |
+| Front matter | 4 | 3,000 | new — now carries safety and the card |
+| **I — Look** | 3 | 5,800 | mostly drafted |
+| **II — Let** | 4 | 6,200 | drafted except ch. 7 |
+| **III — Learn** | 4 | 7,400 | drafted except ch. 10's rewrite |
+| **IV — Love** | 5 | 9,100 | mostly drafted |
+| **V — The turn in the world** | 4 | 7,400 | **new** |
+| Interstitials | 2 | 1,600 | **new** |
+| Back matter | 8 | 3,500 | assembly |
+| | **20 + matter** | **~44,000** | |
 
-Text only, ~160 pages, self-published to KDP: ebook at $2.99, paperback around
-$9.99, manuscript free in the repo under CC BY 4.0 and openly linked.
+Text only, ~180–200 typeset pages *(160 was optimistic)*, self-published to KDP:
+ebook at $2.99, paperback priced from a real proof rather than from this estimate,
+manuscript free in the repo and openly linked. **Six chapters are blocked on
+[`book-research.md`](./book-research.md), and nothing in that document may be
+printed until a human has read the sources.**
 
 **In one line:** four steps, forty thousand words, every claim carrying its
 effect size — a book someone in a hard week can finish, and a practice they can
