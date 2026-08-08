@@ -43,7 +43,9 @@ Some people want to understand a thing before doing it. `/read` is the long
 version — `/read/look`, `/read/let`, `/read/learn`, `/read/love` — each saying
 what the step is, what the evidence does and does not support, how it goes
 wrong, and how to run it on paper with no app at all. Roughly 5,500 words in
-total, and the first draft of what a book on this practice would say.
+total, and the first draft of what a book on this practice would say —
+[`docs/book.md`](docs/book.md) is that book's plan, and says which chapters
+these four essays already cover and which have to be written from nothing.
 
 One incident runs through all four essays as `scene` blocks — the same person,
 the same week, one step further along each time — so a reader can follow a
@@ -155,6 +157,7 @@ docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
   plan.md               The next month: what to build, and how we'll know
+  book.md               The book the practice is made of — title, voice, outline
 ```
 
 ## Privacy
