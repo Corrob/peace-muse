@@ -30,6 +30,8 @@ describe("essay links", () => {
   it("points every cross-reference at a page that exists", () => {
     const known = new Set([
       "/read",
+      // Rendered by <Prose> from READING_ORDER's h2, which slugify()s to this.
+      "/read#why-this-order",
       "/about",
       "/about#care",
       "/about#author",

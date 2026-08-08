@@ -322,6 +322,60 @@ export const NEEDS: Need[] = [
   },
 ];
 
+/**
+ * LOVE · when the need can't be met.
+ *
+ * The practice's fourth step asks what would honor the need, which quietly
+ * assumes the need can be honored. For grief, and for anything else that is
+ * simply over, it cannot — and asking a bereaved person what small step would
+ * meet their need for connection is the wrong question, evidently enough that
+ * it needs no study behind it.
+ *
+ * These replace the need's own actions when that door is taken. They aim at
+ * kindness rather than at the need, and they claim nothing: the closest
+ * evidence (matching strategy to whether a situation is changeable at all) is
+ * a single study, described in `docs/book-research.md` §2, and is not strong
+ * enough to rest a design on. This is here because the question was wrong,
+ * not because the literature told us the answer.
+ */
+export const TENDING_ACTIONS: Action[] = [
+  {
+    dir: "self",
+    t: "Write down what you'd want someone to understand about this.",
+    me: "write down what I'd want someone to understand about this",
+  },
+  {
+    dir: "other",
+    t: "Tell one person that this is hard right now — nothing more.",
+    me: "tell one person that this is hard right now",
+  },
+  {
+    dir: "body",
+    t: "Do one ordinary, kind thing for yourself in the next hour.",
+    me: "do one ordinary, kind thing for myself in the next hour",
+  },
+];
+
+/**
+ * Plans written as prohibitions backfire: "if X, then NOT Y" plans have
+ * produced ironic rebound, strengthening the very habit they targeted, and
+ * most strongly when the habit was already strong (Adriaanse et al., 2011 —
+ * see `docs/book-research.md` §5). So the custom step gets a nudge toward
+ * what the person will do instead.
+ *
+ * A gentle heuristic, like EVAL_WORDS: it prompts, it never blocks, and it
+ * will sometimes be wrong ("stop by the store" is a fine step).
+ */
+export const NEGATION_HINTS = [
+  "n't", "not ", "stop ", "avoid", "never", "no more", "quit ", "resist",
+  "refrain", "cut out", "give up",
+];
+
+export const readsAsNegation = (s: string): boolean => {
+  const v = ` ${s.toLowerCase().trim()} `;
+  return NEGATION_HINTS.some((w) => v.includes(w));
+};
+
 export const SAVOR_ACTIONS: Action[] = [
   {
     dir: "other",
@@ -381,9 +435,16 @@ export const DISTANCE_CUES: string[] = [
 /**
  * The premise the need wheel rests on, said out loud before we ask for a pick.
  * Without it, the wheel is eight words and no reason to choose between them.
+ *
+ * Stated as a working idea rather than a fact, deliberately. The feelings-carry-
+ * needs frame comes from Nonviolent Communication and has no direct empirical
+ * test behind it (`docs/book-research.md` §1) — one randomized trial of NVC with
+ * null behavioural results, and nothing at all on this specific claim. It earns
+ * its place by making the last step possible, which is a reason to keep it and
+ * not a reason to assert it.
  */
 export const NEED_PREMISE =
-  "A feeling like this is a messenger. It shows up when something you need isn't being met.";
+  "Here's the idea the next part rests on: a feeling like this usually points at something that mattered to you, and didn't happen.";
 
 /** Third-person framing for the Learn question, so the "why" stays cool. */
 export const distancedNeed = (feeling: string): string =>
@@ -441,6 +502,34 @@ export const SOOTHE: Record<Temper, SootheCopy> = {
       "May you let it land, all the way, before you move on.",
     ],
     gesture: "If it feels right: slow down for one breath and notice where you feel it.",
+  },
+};
+
+/**
+ * Shame gets its own words, keyed by the shade rather than the family.
+ *
+ * It sits inside Hurt on the wheel, and it does not behave like the rest of
+ * that family: hurt is defined by relational devaluation — someone valued you
+ * less than you thought — while shame is a verdict on the whole self, and it
+ * tracks depressive symptoms far more closely than guilt does (r = .43 vs .28
+ * across 108 studies; `docs/book-research.md` §4). Sharing Hurt's soothing copy
+ * meant answering "I am bad" with "nothing about you is wrong for feeling this",
+ * which addresses the feeling and leaves the verdict standing.
+ *
+ * Warmth is still the right move here — compassion-focused imagery reduced
+ * shame, and worked *better* for the most ashamed. What changes is the content:
+ * separate the act from the self, and say the common-humanity line about the
+ * doing rather than about the feeling.
+ */
+export const SHADE_SOOTHE: Record<string, SootheCopy> = {
+  ashamed: {
+    opener: "Shame goes after the whole of you. That's the part it gets wrong.",
+    lines: [
+      "What you did and what you are aren't the same size.",
+      "Anyone who cared about doing right by people has been here.",
+      "May you be as fair to yourself as you'd be to anyone else who did this.",
+    ],
+    gesture: "If it feels right: unhunch a little — shoulders back, chin level.",
   },
 };
 

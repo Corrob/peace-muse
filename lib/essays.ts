@@ -334,7 +334,7 @@ const LEARN: Essay = {
     },
     {
       k: "note",
-      t: "This is why the practice makes you take a step back *before* it asks you anything about the feeling. The order is the intervention. Asking why first and hoping to stay calm is the combination that does not work.",
+      t: "This is why the practice makes you take a step back *before* it asks you anything about the feeling. Asking why from inside the memory is the combination that does not work — that part *was* tested. Whether the four steps have to come in this order is a different question, and nobody has tested that one — [the reading index says what we do and don't know about that](/read#why-this-order).",
     },
 
     { k: "h2", t: "How to actually get some distance" },
@@ -593,7 +593,11 @@ export const READING_ORDER: Block[] = [
   { k: "h2", t: "Why this order" },
   {
     k: "p",
-    t: "Each step sets up the next, and the order is the intervention. Naming first, because a feeling with no name cannot be examined. Allowing second, because analysis attempted mid-fight comes out as prosecution. Then the why, and only from a step back, since the same question asked from inside the memory is rumination rather than reflection. Warmth last, because the ending is most of what gets remembered — and because kindness makes the plan that follows something you are doing for yourself.",
+    t: "Each step sets up the next. Naming first, because a feeling with no name cannot be examined. Allowing second, because analysis attempted mid-fight comes out as prosecution. Then the why, and only from a step back, since the same question asked from inside the memory is rumination rather than reflection. Warmth last, because the ending is most of what gets remembered — and because kindness makes the plan that follows something you are doing for yourself.",
+  },
+  {
+    k: "note",
+    t: "An earlier version of this page said the order *is* the intervention. That was more than we can support, and it has been corrected. No study has tested the order of these four steps. The evidence is for the ingredients — naming, distance, warmth, a plan in if-then form — and where the sequencing of components has been tested elsewhere, in a randomized trial of four orderings of four cognitive-behavioral components in 282 adolescents, the order made no significant difference to outcomes. So treat this as a rationale we can explain rather than a result we can cite. If a different order works better for you, nothing here argues with that.",
   },
   {
     k: "p",

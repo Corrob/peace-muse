@@ -766,15 +766,28 @@ cost, chosen, not an oversight.
 
 ### License
 
-**The manuscript is CC BY 4.0.** The repo stays MIT for code and for the practice
-text and vocabulary in `lib/`, which is where MIT belongs. MIT is a software
-license — it says "the Software," carries warranty language written for code, and
-has no attribution convention that a prose reader recognizes. A school counselor
-photocopying chapter 20 knows what a CC mark means and does not know what to do
-with an MIT header.
+**The manuscript is CC BY-NC-SA 4.0** *(panel — changed from CC BY)*. The repo
+stays MIT for code and for the practice text and vocabulary in `lib/`, which is
+where MIT belongs. MIT is a software license — it says "the Software," carries
+warranty language written for code, and has no attribution convention that a
+prose reader recognizes. A school counselor photocopying the card knows what a CC
+mark means and does not know what to do with an MIT header.
 
-Both licenses permit the same thing in practice: take it, print it, adapt it,
-credit the source.
+The NC clause is the change, and the reason is concrete: **CC BY permits
+commercial use**, so anyone may legally wrap this manuscript in a cover, list it
+on Amazon, attribute in six-point type on the copyright page, and outrank the
+original. That happens to CC-licensed books routinely. Every use the openness is
+*for* — the counselor photocopying, the translation, the fork, the helper
+printing a chapter — survives NC-SA untouched.
+
+The costs, stated so nobody has to rediscover them: "noncommercial" is vague at
+the edges and will occasionally need a judgement call (a therapist including a
+chapter in a paid workshop is the likely case, and the answer is yes, ask me and
+I'll say yes); it no longer matches the repo's MIT, so the two licenses have to
+be labelled clearly; and SA means an adapter cannot fold a chapter into a
+proprietary work. All three are smaller than a competing listing.
+
+When `book/` is created it carries its own `LICENSE` with this text, per §9.
 
 ### The free version is free, and says so
 
@@ -806,30 +819,43 @@ the possibility of a review rather than being surprised by it.
 - **The subtitle.** §1 has a leading candidate and the rule that governs it;
   confirm the wording against a real cover when Part I exists, since the only
   open question left is length at trim size.
-**Three decisions the panel reopened, and one the research did. None are settled,
-and each has a real cost on both sides — see [`book-review.md`](./book-review.md)
-"Reopened" and [`book-research.md`](./book-research.md) §7.**
+### Settled since the review
 
-- **Does the third step branch on controllability?** *(research)* The largest
-  question here, and the only one that changes shipped software. If needs that
-  cannot be met require acceptance-plus-warmth rather than a step toward them,
-  that is a change to `Practice.tsx`, `content.ts`, the four essays and `/about`
-  — not a chapter. Against acting: it rests on one N = 170 study. For acting: the
-  current design has no answer at all for a bereaved user, and the book's
-  subtitle makes that gap load-bearing.
-- **CC BY, or CC BY-NC-SA?** CC BY permits anyone to sell this manuscript on
-  Amazon, attribute in 6pt, and outrank the original. NC blocks that and still
-  serves every use §11 defends. Against NC: "noncommercial" is vague at the
-  edges, and it stops matching the repo's MIT.
+- **The needs step keeps its place; the subtitle pays for it.** The frame is
+  unevidenced (§6, ch. 10) and the cheapest honest answer is not a different
+  cover but a loud disclosure: chapter 10 says so early, and the ranked
+  effect-size table carries a row for the needs step with *no direct test* where
+  the number goes. That row will be the most honest line in the book. The
+  fallback, if this ever reads as too clever: the narrower thesis that needs no
+  taxonomy — *a feeling points at something that mattered to you, and aiming at
+  that rather than at the person who caused it produces a step you can take.*
+- **Licence: CC BY-NC-SA** (§11).
+- **The third step does not branch on controllability. Step four gained a door
+  instead.** *(shipped)* Restructuring the practice on a single N = 170
+  cross-sectional study would be the overclaiming this project refuses. But the
+  design problem is real independent of the evidence — asking a bereaved person
+  what small step would honor their need for connection is the wrong question,
+  and no study is required to see it. So: `TENDING_ACTIONS` in `content.ts`, and
+  a "this one can't be met" door on the Love screen that changes the question to
+  *what would be kind, given that this part isn't going to change?* No new wheel,
+  no claim, no restructure of Learn. Chapter 19 carries the full argument.
+
+### Still open
+
 - **Does the title survive?** Two of six personas rejected it, and both are
   target readers — "sounds like a church thing," "a mnemonic for children." The
   KDP reviewer called it a discoverability dead zone. The editor kept it, barely,
   because it is sayable. The panel also produced an unsolicited candidate: *Bad,
-  fine, off.*
+  fine, off.* **Recommendation: keep it and test it.** Two personas is not data,
+  and `plan.md` week 1 already has the instrument — add one question to the
+  twelve moderated sessions. The search problem is real and is solved by the
+  subtitle and by KDP keywords, not by the title.
 - **How far the reader spec excludes the people who need it** (§2). Not a wording
-  problem.
-
-**Still open, and lower stakes:**
+  problem, and not yet answered.
+- **The new door needs testing.** It is one screen written from a design
+  argument, and the person it is for is the least able to tell us it landed
+  wrong. Put it in front of five people, per `plan.md` week 1, and include at
+  least one who has lost someone.
 
 - **The cover.** The only design spend in the book, and with no interior art it
   is carrying the entire visual identity. The four-arc mark

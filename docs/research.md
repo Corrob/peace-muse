@@ -8,6 +8,22 @@
 
 ---
 
+## Corrections
+
+Kept at the top rather than folded silently into the text below, because this document is the thing everything else has to survive, and a correction buried in a revision is how an overstated claim keeps circulating. Sources and detail in [`book-research.md`](./book-research.md), which extends this document into territory the app never entered.
+
+**"The order is the intervention" is not supported, and has been removed from the essays.** No study has tested the sequence of these four steps. §1.4 establishes that a self-*distanced* why beats an immersed one — that part is real and is about perspective, not about ordering. But the wider claim that each step must precede the next has no test behind it, and the nearest direct evidence points the other way: a cluster-randomized microtrial of four cognitive-behavioral components in 282 adolescents, delivered in four different orders, found sequence made no significant difference at post-test or six months. Sequencing within an episode is described in the emotion-regulation literature as an open question. Treat the order as a design rationale we can explain, not a result we can cite. (`book-research.md` §6.)
+
+**§1.6's peak-end reasoning is sound but was carried further than the evidence goes.** The rule itself has *not* collapsed — a meta-analysis of 174 effect sizes puts it at r = .581. Two caveats belong alongside it. That same analysis found peak-and-end no more predictive than the episode's overall average, which makes ending warm one good lever rather than a privileged one; and for extended, multi-episode stretches, a duration-weighted average predicted retrospective judgment *better* than peak-end. The colonoscopy return finding (OR 1.41, p = .038) remains a single marginal secondary outcome with no replication found, about a medical procedure. Nothing tests whether a warmer final step increases return to a self-guided practice. The design choice stands; the cost of ending warm is still zero. The confidence does not.
+
+**The needs step has no evidence entry here because there is no study.** The feelings-carry-needs frame is Nonviolent Communication: one randomized trial with a small self-report effect and null behavioral results, a dozen small quasi-experiments, no meta-analysis, no component isolation, and no direct test of the claim itself. Self-determination theory cannot be borrowed to cover it — SDT's evidence attaches to three needs defined by demonstrable harm when thwarted, not to an eight-family vocabulary. `NEED_PREMISE` in `content.ts` now states it as a working idea rather than a fact. (`book-research.md` §1.)
+
+**Two findings that changed shipped copy.** Shame is not a shade of hurt — different appraisal antecedents, and it tracks depression far more closely than guilt does — so it now has its own soothing words rather than inheriting the Hurt family's (`book-research.md` §4). And plans written as prohibitions rebound: "if X, then NOT Y" has strengthened the very habit it targeted, most strongly when the habit was already strong, so the custom-step field now nudges toward what the person will do instead (§5).
+
+**Everything in `book-research.md` is search-index-verified only.** The egress policy blocked every scholarly domain, so no full text was retrieved. It is good enough to decide what may be attempted and to retract what was overstated. It is not good enough to print from, and the corrections above should be re-checked against sources before they appear in a book.
+
+---
+
 ## 0. Executive summary
 
 Six findings drive the recommendations:
