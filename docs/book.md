@@ -36,12 +36,50 @@ size.
 **Decided: *Look, Let, Learn, Love***, with a subtitle carrying the promise and
 the words a person would actually search.
 
-Subtitle candidates, to settle later — all of them saying what it is and what it
-costs:
+**Subtitle — leading candidate:**
 
-- *A four-step practice for a hard feeling*
+> *Four steps for hearing what a hard feeling is asking for — and answering it*
+
+It carries the book's actual frame: a feeling is not a problem to be removed, it
+is a message about something you needed and didn't get, and answering it works
+better than arguing with it. That is chapter 12's argument, and it is fully
+backed. The subtitle ends on the answering rather than the hearing, which is the
+book's distinctive move and the one the evidence supports — §1.7 found the action
+plan moved outcomes and psychoeducation did not. And it holds the words a reader
+would actually type.
+
+Alternates, kept in case the line above reads long at trim size:
+
+- *Every feeling is asking for something. Four steps to find out what, and do one thing about it.*
+- *A short practice for finding the need under a feeling, and taking one small step*
 - *Four steps for a hard feeling, and how to run them on paper*
-- *A short practice for naming what you feel and doing one thing about it*
+
+**The rule this settles, so it stays settled at layout time: no outcome promises
+on the cover. Every word of the subtitle has to be backed by the evidence
+appendix.** The subtitle is the book's first claim and gets the same test as the
+other 40,000 words.
+
+That rule is what rules out the register this genre reaches for by default —
+*becoming whole*, *integrating the lessons of your emotions*, and their family.
+Three specific problems, worth writing down because the pull toward them returns
+every time the honest version sounds too small:
+
+- **The cover would contradict page one.** The first page says this is not
+  therapy and not built for crisis, trauma, or ongoing depression or anxiety.
+  A cover promising wholeness makes that page read as a retraction, and that page
+  is where the credibility comes from.
+- **Nothing in `research.md` establishes it.** The appendix can back a small
+  effect on distress from naming, a medium one from if-then plans, and a
+  physiological settling from self-compassion. It cannot back wholeness. A cover
+  that outruns its own appendix makes the careful chapters read as false modesty.
+- **"Integrating the lessons" sells step three**, and step three is the one the
+  dismantling study found inert. Insight is the satisfying part and not the part
+  that shows up in the data — chapter 18 says so outright. The cover should
+  promise the part that works.
+
+The idea underneath that impulse is real and belongs in the book — in flap copy
+and in "How to read this," both of which have room to qualify. A subtitle has
+none.
 
 Why these four words, and not the alternatives considered:
 
@@ -363,7 +401,9 @@ out of the essays, and the articles come out of the chapters. Going the other wa
 
 ## 11. Still open
 
-- **The subtitle.** Three candidates in §1; settle it when Part I exists.
+- **The subtitle.** §1 has a leading candidate and the rule that governs it;
+  confirm the wording against a real cover when Part I exists, since the only
+  open question left is length at trim size.
 - **The wheels in print.** Two two-ring wheels, black and white, print-legible.
   The geometry exists (`components/Wheel.tsx`, `markGeometry.ts`); the
   illustration decision does not, and it affects trim size and cost.
