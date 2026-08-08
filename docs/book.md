@@ -295,6 +295,10 @@ drafted first (§8).
 
 - **The feelings**, eight families and their shades. *(`content.ts` EMOTIONS)*
 - **The needs**, eight families and their shades. *(`content.ts` NEEDS)*
+  — these two are promoted rather than appended. With no wheel art in the book
+  (§11), they are the reference the wheel would have been, and they get the
+  typographic care to match: family, then its shades beneath it, on a page a
+  reader can hold a thumb in.
 - **What each claim rests on** — one entry per claim, with its effect size and
   its caveat, at the level a clinician would want. *(`research.md`, `/about#evidence`)*
 - **Sources.**
@@ -356,6 +360,10 @@ chapter, numbered, near-plain text. Same reasoning as `lib/essays.ts`: it stays
 editable, diffable, and liftable into a manuscript without touching markup. It
 sits outside `app/` and `lib/`, so it has no effect on the build or the tests.
 
+`book/` carries **its own `LICENSE`** (CC BY 4.0, per §11) and says so in its
+`README`, so the repo's root MIT doesn't silently appear to cover the manuscript
+and nobody has to guess which terms they're printing under.
+
 Three rules, because two bodies of the same prose will otherwise drift silently
 and nothing in CI will notice:
 
@@ -399,23 +407,103 @@ out of the essays, and the articles come out of the chapters. Going the other wa
 
 ---
 
-## 11. Still open
+## 11. Production, license, and price
+
+**Self-published to Amazon KDP — paperback and ebook. No illustrations.**
+
+### No art, and the two reasons
+
+Cost is the smaller half. Images are the main thing that breaks ebook reflow, and
+they carry a delivery fee against Kindle's 70% royalty band. A text-only book
+reflows correctly on every device, ships at near-zero delivery cost, and prints
+black-and-white on the cheapest stock there is.
+
+What it costs: the two-ring wheel is load-bearing in the app, and the chapters
+that describe picking a word off it have to describe a vocabulary instead. That
+is not a loss for a book whose argument is that the practice does not need the
+app. Two compensations, both already planned:
+
+- **The back-matter vocabularies get promoted** (§6) into the reference the wheel
+  would have been.
+- **Chapter 20 points at the printable card** on the site, for anyone who wants
+  the visual. `plan.md` week 5 was building that anyway; it now does two jobs.
+
+Production shape: 5.5×8.5", black and white, cream stock, no bleed, ~150–170
+pages at 40,000 words. The cover is the only design spend in the whole book.
+
+### Price
+
+Approximate — KDP's rates need checking before listing, but these have held for
+years.
+
+| | List | Royalty | Per copy |
+|---|---|---|---|
+| Paperback (~160pp) | $9.99 | 60% − ~$2.92 print | ~$3.07 |
+| Paperback | $7.99 | 60% − ~$2.92 print | ~$1.87 |
+| **Ebook** | **$2.99** | **70%** | **~$2.09** |
+| Ebook | $0.99 | 35% | ~$0.35 |
+
+**$2.99 is a cliff, not a slope.** Kindle pays 70% at $2.99 and above and 35%
+below it, so a 99-cent ebook earns about a sixth of a $2.99 one — over a
+difference no reader hesitates at. Ebook at $2.99, paperback at $8.99–$9.99;
+print cost puts a hard floor near $5 on the paperback whatever we'd prefer.
+
+**Accepted cost:** an open manuscript disqualifies the book from KDP Select, so
+no Kindle Unlimited. That is the right trade — KU is an exclusivity deal, and
+exclusivity is the opposite of a practice meant to be handed on — but it is a
+cost, chosen, not an oversight.
+
+### License
+
+**The manuscript is CC BY 4.0.** The repo stays MIT for code and for the practice
+text and vocabulary in `lib/`, which is where MIT belongs. MIT is a software
+license — it says "the Software," carries warranty language written for code, and
+has no attribution convention that a prose reader recognizes. A school counselor
+photocopying chapter 20 knows what a CC mark means and does not know what to do
+with an MIT header.
+
+Both licenses permit the same thing in practice: take it, print it, adapt it,
+credit the source.
+
+### The free version is free, and says so
+
+Full manuscript in the repo, linked from the site and from `/for-helpers`: *read
+the whole thing free, buy the paperback if you want it in your hand or want to
+give one away.*
+
+The alternative considered was keeping the free copy available but unadvertised.
+It was rejected because it does not hold together — a public, indexed repo *is*
+freely available, so the choice is between being generous and appearing to hedge
+— and because reticence would cost the one thing that sells this book. The
+credibility strategy for a non-clinician is that there is no funnel: sourced
+claims, stated limits, a crisis line on every screen, nothing withheld. A hidden
+free copy contradicts it for no gain.
+
+Precedent that this does not cannibalize print: *Pro Git*, *Crafting
+Interpreters*, and *The Rust Programming Language* are all free in full online
+and sell in print. People buy paper for paper reasons.
+
+**One risk to have an answer ready for:** Amazon sometimes flags titles whose text
+is freely available online. As the rights holder this is resolvable — the answer
+is "I am the author, the repository is under my name, here it is" — but expect
+the possibility of a review rather than being surprised by it.
+
+---
+
+## 12. Still open
 
 - **The subtitle.** §1 has a leading candidate and the rule that governs it;
   confirm the wording against a real cover when Part I exists, since the only
   open question left is length at trim size.
-- **The wheels in print.** Two two-ring wheels, black and white, print-legible.
-  The geometry exists (`components/Wheel.tsx`, `markGeometry.ts`); the
-  illustration decision does not, and it affects trim size and cost.
-- **Publishing route** — self-published, as *The Dance of Love and Light* was, or
-  queried. This changes deadlines and nothing about the writing, so it does not
-  block drafting.
-- **License.** The practice text is MIT today, which is a large part of why a
-  helper can print it. Whether the manuscript carries the same terms is a real
-  decision with a real cost, and it should be made deliberately rather than by
-  default.
+- **The cover.** The only design spend in the book, and with no interior art it
+  is carrying the entire visual identity. The four-arc mark
+  (`components/MarkSvg.tsx`) is the obvious starting point.
 - **Plain-language pass and Spanish**, both flagged in `plan.md` "Past the
-  month". The Spanish edition needs a human translator, not a model.
+  month". The Spanish edition needs a human translator, not a model — and under
+  CC BY, someone else may produce one without asking, which is a feature.
+- **Whether the ebook and paperback ship together.** Listing the ebook first
+  costs nothing and gets the review risk in §11 resolved before print files are
+  finalized.
 
 ---
 
@@ -431,6 +519,9 @@ out of the essays, and the articles come out of the chapters. Going the other wa
 | **V — The turn in the world** | 5 | 7,300 | **new** |
 | Back matter | 6 | 3,000 | assembly |
 | | **24 + matter** | **~40,400** | |
+
+Text only, ~160 pages, self-published to KDP: ebook at $2.99, paperback around
+$9.99, manuscript free in the repo under CC BY 4.0 and openly linked.
 
 **In one line:** four steps, forty thousand words, every claim carrying its
 effect size — a book someone in a hard week can finish, and a practice they can
