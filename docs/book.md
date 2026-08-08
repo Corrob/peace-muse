@@ -42,11 +42,20 @@ the words a person would actually search.
 
 It carries the book's actual frame: a feeling is not a problem to be removed, it
 is a message about something you needed and didn't get, and answering it works
-better than arguing with it. That is chapter 12's argument, and it is fully
-backed. The subtitle ends on the answering rather than the hearing, which is the
-book's distinctive move and the one the evidence supports — §1.7 found the action
-plan moved outcomes and psychoeducation did not. And it holds the words a reader
-would actually type.
+better than arguing with it. The subtitle ends on the answering rather than the
+hearing, which is the book's distinctive move and the one the evidence supports —
+§1.7 found the action plan moved outcomes and psychoeducation did not.
+
+**One honesty debt this creates, and it must be paid in chapter 12.** The
+feelings-carry-needs frame is borrowed from Nonviolent Communication and is not
+in `research.md` — there is no evidence entry behind it, because there is no
+study. The essay is already straight about this ("That mapping is ours, not a
+finding, and it is regularly wrong"); the subtitle is not allowed to be less
+straight than the essay. So chapter 12 says plainly, early, that this frame is
+borrowed and untested, and that it earns its place by making the last step
+possible rather than by having been measured. A subtitle resting on the
+least-sourced idea in the book is survivable. A subtitle resting on it silently
+is not.
 
 Alternates, kept in case the line above reads long at trim size:
 
@@ -147,10 +156,21 @@ this project has. Written down so it survives 40,000 words:
 **Refused, in advance, because these are what a self-help manuscript drifts
 toward:**
 
-- **No testimonials, and no composite clients presented as real people.** This is
-  a deliberate and unusual choice with a reason behind it: in the dismantling
-  study ([`research.md`](./research.md) §1.7) the testimonial component did not
-  move outcomes and the action plan did. The book says so out loud in chapter 18.
+- **No testimonials, and no composite clients presented as real people** — on
+  honest grounds, which are not the grounds first written here. The original
+  reasoning cited the dismantling study ([`research.md`](./research.md) §1.7) as
+  finding testimonials inert. It does not: the null arm bundled testimonials
+  *with* saying-is-believing, a non-significant cell in one 2³ factorial is not
+  evidence of no effect, and §1.8 recommends both elements. Using an effect size
+  to settle a craft question was the one place this book's rigor pointed the
+  wrong way. **The real reason stands on its own:** a testimonial manufactures
+  expectancy the book cannot back, and §1.7 found expectancy predicts symptom
+  change — which makes a moving success story the most effective thing we could
+  put in here and the least honest. Chapter 18 says that, and does not claim the
+  study said it.
+  *Corollary, from the same review:* refusing testimonials is not a reason to
+  write 40,000 words with no human being in them. One real person is allowed —
+  the author, first person, sparingly, sourced like everything else.
 - No promise of an outcome. No "imagine a life where."
 - No guru voice, no *you've got this*, no exclamation marks.
 - No streaks, habits, mastery, or thirty-day anything. A practice someone uses
