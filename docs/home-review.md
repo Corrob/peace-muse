@@ -193,7 +193,8 @@ decoration. The duration question is **not** answered — see *Reopened*, below.
   "so the two can't drift apart" — and `page.tsx` re-declared all four words and
   all four hexes, in the same file that renders `<Mark>`. Now imported.
 - **The footer wraps to two rows on every phone** and the row gap was the column
-  gap, 22px, so three links cost 110px of height. Now `6px 22px`.
+  gap, 22px, so three links cost 110px of height. Tightened here, then rebuilt —
+  see *After the round*, below.
 - **`<i>` as a swatch** is presentational markup doing decoration; it is now
   explicitly `aria-hidden`, which is the honest version of what it was.
 - **1440×900 scrolled by five pixels** — the specific annoyance of a page that
@@ -233,6 +234,50 @@ buys a second thing to read at the moment attention is thinnest.
 stops, so a tab left open never lets the compositor idle. Slow drift is the point
 of the mark and `prefers-reduced-motion` already halts it; the panel split on
 whether an idle timeout is worth the code.
+
+---
+
+## After the round: the footer
+
+Not a panel finding — the author asked, once the above had shipped, whether the
+bottom of the page could point harder at `/about` and `/read` without taking
+anything from *Begin*. Recorded here because it changes what finding 6 measured.
+
+The panel had already noticed the footer was ragged; what it had not said is
+*why*. Three links sat in one row at one weight, but they were two different
+kinds of thing: two doorways and a disclaimer. The row order made the disclaimer
+look like a third destination, and where the wrap fell was decided by how wide
+the labels happened to be that day.
+
+Checked first, because it decides how hard the page may push: every destination
+these links reach ends on a Begin button — `/about` has two, `/read` and all four
+essays have one each. Nobody sent through that door has to come back here to
+start. So pointing at them costs the funnel nothing.
+
+**Done:** the two doorways now sit together in a `<nav>` of their own, in
+`--muted`, and the safety note has its own line in `--faint` below them. The
+hierarchy is by brightness and never by size — shrinking a route to help to make
+room for a hierarchy would be the wrong trade. Labels borrow from the rest of the
+site: `/read`'s own ghost button calls `/about` *"How it works, and the
+evidence"*, and home was the one place underselling the evidence — which is the
+skeptical reader's entry point and the project's most defensible asset.
+`/read` became *"Read it first"*, which is what that page is for.
+
+Two things stayed deliberate. There is still no fourth link — the original
+comment in `page.tsx` records that a fourth made this read as a nav bar, and that
+still holds. And the labels are short on purpose: at *"How it works, and the
+evidence"* plus *"Read the practice first"* the row spanned 306 of 390px, running
+nearly edge to edge and reading as exactly the nav bar being avoided. At the
+shipped pair it spans 264px — 68% of a 390px screen, 18% of a 1440px one — one
+row on every viewport down to 320px, and the vertical rhythm was retightened so
+all eight still fit with the care link above the fold.
+
+**Not done, and worth saying:** the four step words are also the names of four
+essays, with the same swatches `/read` gives them, which makes them the best
+unused navigation on the page. They were left as text. They sit directly above
+the button, and turning the last thing a person reads before deciding into four
+more tap targets is the one change here that could genuinely take from *Begin*.
+That is a call for the author, not for a measurement.
 
 ---
 

@@ -35,7 +35,7 @@
   /* Every vertical value on this page is a clamp whose floor is small enough to
      keep the footer — and with it the route to real help — above the fold on a
      320x568 screen. The ceilings are what a tall screen still gets. */
-  padding: clamp(20px, 4vh, 48px) 24px 16px;
+  padding: clamp(20px, 4vh, 48px) 24px clamp(8px, 1.5vh, 16px);
   gap: 0;
 }
 
@@ -44,7 +44,7 @@
   position: relative;
   width: min(230px, 44vw);
   aspect-ratio: 1;
-  margin-bottom: clamp(24px, 5vh, 48px);
+  margin-bottom: clamp(20px, 4.5vh, 40px);
   display: grid;
   place-items: center;
 }
@@ -114,7 +114,7 @@
 .legend {
   display: flex;
   gap: clamp(10px, 3.5vw, 26px);
-  margin: clamp(18px, 5vh, 44px) 0 0;
+  margin: clamp(12px, 4.5vh, 40px) 0 0;
   padding: 0;
   list-style: none;
   flex-wrap: wrap;
@@ -136,7 +136,7 @@
 }
 
 .cta {
-  margin-top: clamp(22px, 5vh, 46px);
+  margin-top: clamp(16px, 4.5vh, 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -148,20 +148,39 @@
   margin: 0;
 }
 
-/* Three links that wrap to two rows on every phone — so the row gap is tight,
-   and the block is cheap enough in height to stay on the first screen. */
+/* Two doorways on one row, then the safety note on its own — the phones were
+   already wrapping 2 + 1, so this costs nothing and makes the split deliberate
+   rather than a function of how wide the labels happened to be. The narrow
+   side padding is what keeps both doorways on one row down to 360px. */
 .foot {
   position: relative;
   z-index: 1;
-  padding: clamp(12px, 2vh, 20px) 24px clamp(14px, 2.4vh, 26px);
+  padding: clamp(8px, 1.6vh, 16px) 16px clamp(6px, 2vh, 20px);
   display: flex;
-  justify-content: center;
-  gap: 6px 22px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
+  text-align: center;
 }
 .foot a {
   color: var(--faint);
   text-decoration: none;
 }
 .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.ways {
+  display: flex;
+  justify-content: center;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+}
+/* The doorways lead somewhere, so they read a step above the note — by
+   brightness, never by size. Shrinking a route to help to make room for
+   hierarchy would be the wrong trade. */
+.ways a {
+  color: var(--muted);
+}
+.note {
+  margin: 0;
+}

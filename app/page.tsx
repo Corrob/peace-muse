@@ -76,12 +76,21 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Three links, one destination each — a fourth made this read as a nav bar
-          and competed with the single "Begin". */}
+      {/* Still three links, one destination each — a fourth made this read as a
+          nav bar and competed with the single "Begin". What changed is that they
+          were three equal items of two different kinds: two doorways and a
+          disclaimer, sharing one row and one weight, wrapping raggedly. The
+          doorways now sit together and carry the labels the rest of the site
+          gives those pages; the note gets its own line. Both stay far quieter
+          than an ember button in the middle of the screen. */}
       <footer className={styles.foot}>
-        <Link href="/about">How it works</Link>
-        <Link href="/read">Read the practice</Link>
-        <Link href="/about#care">Not a substitute for care</Link>
+        <nav className={styles.ways} aria-label="More about Peace Muse">
+          <Link href="/about">How it works, and the evidence</Link>
+          <Link href="/read">Read it first</Link>
+        </nav>
+        <p className={styles.note}>
+          <Link href="/about#care">Not a substitute for care</Link>
+        </p>
       </footer>
 
       <script
