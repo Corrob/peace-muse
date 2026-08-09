@@ -674,7 +674,7 @@ and the check-in already sits outside the peak-end structure as a separate momen
 rather than the close of a session. `Practice.tsx` raises it on its own when a
 plan is unanswered, so there is a natural place for it.
 
-Failing that, the safe pattern is the one "keep this turn" already uses: quiet,
+Failing that, the safe pattern is the one "copy this turn" already uses: quiet,
 subordinate, always available, never the last word, never blocking the export.
 
 There's a measurement bonus to keeping it off the close screen. If sign-ups

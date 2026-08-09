@@ -336,6 +336,18 @@
 }
 .stepText { margin: 7px 0 0; font-size: 17.5px; font-family: var(--serif); }
 
+/* Replaces the calendar/copy row once the step has already been taken, so the
+   row keeps its height and the buttons below don't jump up a line. */
+.doneNote {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-wrap: pretty;
+}
+
 /* The closing read is the opening item again, so it wears .intense/.states. */
 .wnote { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 20px; }
 .wnoteHeavy { color: var(--danger); }

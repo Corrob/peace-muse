@@ -210,6 +210,13 @@ export interface TurnLog {
   planSpecific: boolean;
   /** Whether this turn began from a return check-in rather than cold. */
   revisit: boolean;
+  /**
+   * Whether the step was taken inside the session rather than planned for
+   * later. Kept apart from `planHappened` on purpose: a step done here is a
+   * good outcome but not evidence about whether plans survive the walk home,
+   * which is what the week-4 gate in plan.md is asking.
+   */
+  doneNow: boolean;
   /** Filled in later, by the check-in on a return visit. Null until answered. */
   planHappened: boolean | null;
 }
@@ -277,7 +284,7 @@ export function logAsText(): string {
   const cols: (keyof TurnLog)[] = [
     "at", "seconds", "path", "emotion", "shade", "intensity", "scale",
     "need", "needShade", "action", "wroteObservation", "usedFriendDoor",
-    "unmeetable", "intensityEnd", "weather", "planSpecific", "revisit",
+    "unmeetable", "intensityEnd", "weather", "planSpecific", "revisit", "doneNow",
     "planHappened",
   ];
   return [

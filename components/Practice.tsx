@@ -308,7 +308,10 @@ export default function Practice() {
     setOwn(false);
     setCustom("");
   }
-  function commitPlan() {
+  // Required rather than defaulted: `onClick={commitPlan}` would otherwise
+  // compile and hand this a MouseEvent, which is truthy, marking every plan
+  // done-in-session and quietly wrecking the week-4 gate. Make the type refuse.
+  function commitPlan(doneNow: boolean) {
     const at = new Date().toISOString();
     logTurn({
       at,
@@ -332,7 +335,12 @@ export default function Practice() {
       // as a step. "I want to be more patient" has no moment and fails.
       planSpecific: !!cue.trim() && !!actionMe,
       revisit: revisit.current,
-      planHappened: null,
+      // A step taken here is a real outcome and is recorded as one — but in its
+      // own column, because plan.md's week-4 gate asks whether a plan carried
+      // out of the session survives contact with a later day, and a step done
+      // before the session ended never faced that test.
+      doneNow,
+      planHappened: doneNow ? true : null,
     });
     saveLast({
       emotion: emotionKey || "joy",
@@ -341,6 +349,10 @@ export default function Practice() {
       needSpecific: needSpecific || undefined,
       cue: cue.trim(),
       logAt: at,
+      // Already answered, so the check-in never raises it. Asking someone
+      // whether they did a thing they told us they had done reads as not
+      // having listened.
+      answered: doneNow || undefined,
       when: Date.now(),
     });
     // A second lap after "sit in Let again" is its own turn with its own row, so
@@ -855,22 +867,24 @@ function IntensityScreen({
   band: Band;
   onNext: () => void;
 }) {
+  /**
+   * Only the high band says anything, and only because it changes what happens
+   * next: the writing step is skipped and the breath comes first, which is
+   * otherwise invisible — the person just lands somewhere they didn't expect.
+   *
+   * The other two used to speak here and shouldn't have. Both went straight to
+   * the writing screen, so "a breath with it" described the wrong screen, and
+   * "go straight to understanding it" described a shortcut that doesn't exist —
+   * low and mid route identically. A line that narrates the ordinary path adds
+   * reading at the step with the least patience for it, and it was wrong.
+   */
   const msg =
     band === "high" ? (
       <>
         That&rsquo;s a lot to hold. <b>Let&rsquo;s settle the body first</b> — words
         can come after.
       </>
-    ) : band === "low" ? (
-      <>
-        Quiet, from here. <b>We&rsquo;ll let it be for a moment, then go straight to
-        understanding it.</b>
-      </>
-    ) : (
-      <>
-        It&rsquo;s here. <b>A breath with it, then we&rsquo;ll understand it.</b>
-      </>
-    );
+    ) : null;
   return (
     <div className={styles.screen}>
       <p className="label">Look &middot; how strong</p>
@@ -888,6 +902,9 @@ function IntensityScreen({
           value={intensity}
           onChange={onChange}
         />
+        {/* Kept in the layout even when empty: its reserved height means moving
+            between "clearly here" and "strong" doesn't shove the options under
+            the thumb that's choosing them. */}
         <p className={styles.band}>{msg}</p>
       </div>
       <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
@@ -1436,10 +1453,19 @@ function PlanScreen({
   setCue: (s: string) => void;
   actionMe: string;
   plan: string;
-  onCommit: () => void;
+  /** `doneNow` when they say the step already happened, here, in the session. */
+  onCommit: (doneNow: boolean) => void;
 }) {
   const [rehearsing, setRehearsing] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Some steps take five seconds — writing one line down, naming one thing.
+  // Scheduling those for tomorrow is ceremony around something already within
+  // reach, so the screen lets a person say they just did it instead.
+  //
+  // Past tense on purpose. "I'll do it now" would be one more intention, and
+  // the log already has a field for those; "I just did it" is a report, and is
+  // the only version worth recording as an outcome.
+  const [didItNow, setDidItNow] = useState(false);
   // Both halves as planText will say them — the preview and the plan they
   // rehearse must never be two different sentences.
   const cueSaid = cueClause(cue);
@@ -1469,28 +1495,48 @@ function PlanScreen({
           className={`${styles.row} ${styles.ctaIn}`}
           style={{ "--cta-delay": "1.3s" } as React.CSSProperties}
         >
-          {/* One event, carrying the whole if-then as its title, so what
-              surfaces later is the plan and not a bare errand. */}
-          <button
-            className="btn btn-ghost"
-            onClick={() => download("peace-muse-plan.ics", "text/calendar", icsFor(plan, new Date()))}
-          >
-            Add to calendar
-          </button>
-          <button className="btn btn-ghost" onClick={copy}>
-            {copied ? "Copied ✓" : "Copy"}
-          </button>
+          {didItNow ? (
+            // Nothing to schedule and nothing to keep — the calendar and the
+            // copy are both about carrying this forward, and it has arrived.
+            <p className={styles.doneNote}>
+              Then it&rsquo;s done, and there&rsquo;s nothing to carry. We
+              won&rsquo;t ask about it next time.
+            </p>
+          ) : (
+            <>
+              {/* One event, carrying the whole if-then as its title, so what
+                  surfaces later is the plan and not a bare errand. */}
+              <button
+                className="btn btn-ghost"
+                onClick={() => download("peace-muse-plan.ics", "text/calendar", icsFor(plan, new Date()))}
+              >
+                Add to calendar
+              </button>
+              <button className="btn btn-ghost" onClick={copy}>
+                {copied ? "Copied ✓" : "Copy"}
+              </button>
+              <button className="btn btn-ghost" onClick={() => setDidItNow(true)}>
+                I just did it
+              </button>
+            </>
+          )}
         </div>
         <div
           className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}
           style={{ "--cta-delay": "1.55s" } as React.CSSProperties}
         >
-          <button className="btn-text" onClick={() => setRehearsing(false)}>
+          <button
+            className="btn-text"
+            onClick={() => {
+              setDidItNow(false);
+              setRehearsing(false);
+            }}
+          >
             change it
           </button>
           <span className={styles.grow} />
-          <button className="btn btn-primary" onClick={onCommit}>
-            I&rsquo;ve read it
+          <button className="btn btn-primary" onClick={() => onCommit(didItNow)}>
+            {didItNow ? "Good" : <>I&rsquo;ve read it</>}
           </button>
         </div>
       </div>
@@ -1751,11 +1797,13 @@ function CloseScreen({
         Nothing else to do here. Close the tab whenever you like.
       </p>
 
-      {/* Subordinate by design (research.md §3.4) — an offer to keep the turn,
-          never a thing to do before you're allowed to leave. */}
+      {/* Subordinate by design (research.md §3.4) — an offer to take the turn
+          with you, never a thing to do before you're allowed to leave.
+          Says "copy" rather than "keep": next to "walk it again", "keep this
+          turn" read as staying in it — the opposite of what it does. */}
       <div className={styles.afterward}>
         <button className="btn-text" onClick={keep}>
-          {kept ? "copied ✓" : "keep this turn"}
+          {kept ? "copied ✓" : "copy this turn"}
         </button>
         <span className={styles.afterDot}>&middot;</span>
         <button className="btn-text" onClick={onAgain}>

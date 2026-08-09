@@ -15,7 +15,14 @@ export const metadata: Metadata = {
   // having a hard day, so it gets the large format.
   twitter: { card: "summary_large_image" },
   // iOS ignores the manifest's icons and wants its own, opaque and square.
-  icons: { apple: "/apple-touch-icon.png" },
+  //
+  // `icon` has to be named here even though `app/icon.svg` exists: declaring
+  // this field at all replaces Next's file convention rather than adding to it,
+  // so listing only `apple` silently dropped the <link rel="icon"> and every
+  // browser fell back to /favicon.ico, which this app doesn't serve. That is
+  // how the tab lost its mark. Adding an icon here means adding it to this
+  // object too.
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   // Added to a home screen on iOS, it opens as its own window rather than in a
   // browser with a URL bar — see app/manifest.ts for why that matters here.
   appleWebApp: { capable: true, title: "Peace Muse", statusBarStyle: "black-translucent" },

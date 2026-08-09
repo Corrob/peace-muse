@@ -37,6 +37,19 @@ export default function Home() {
     <div className={styles.page}>
       <div className={styles.aura} aria-hidden="true" />
 
+      {/* The two doorways live up here now. At the foot they were three items of
+          two different kinds sharing one weight, and the row read as a block of
+          grey text rather than as links — position is doing the work a colour
+          couldn't. A menu button was the other option and would have been worse:
+          two items behind a tap nobody is obliged to make, on a page whose whole
+          argument is that there is one thing to do. */}
+      <header className={styles.top}>
+        <nav className={styles.ways} aria-label="More about Peace Muse">
+          <Link href="/about">How it works</Link>
+          <Link href="/read">Read it first</Link>
+        </nav>
+      </header>
+
       <main className={styles.main}>
         <div className={styles.halo}>
           <Mark size={230} animated decorative className={styles.mark} />
@@ -81,18 +94,10 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Still three links, one destination each — a fourth made this read as a
-          nav bar and competed with the single "Begin". What changed is that they
-          were three equal items of two different kinds: two doorways and a
-          disclaimer, sharing one row and one weight, wrapping raggedly. The
-          doorways now sit together and carry the labels the rest of the site
-          gives those pages; the note gets its own line. Both stay far quieter
-          than an ember button in the middle of the screen. */}
+      {/* One line, one job. The route to real help is the last thing on the page
+          and stays there — it is the one link that has to be findable by someone
+          who is not looking for it. */}
       <footer className={styles.foot}>
-        <nav className={styles.ways} aria-label="More about Peace Muse">
-          <Link href="/about">How it works, and the evidence</Link>
-          <Link href="/read">Read it first</Link>
-        </nav>
         <p className={styles.note}>
           <Link href="/about#care">Not a substitute for care</Link>
         </p>

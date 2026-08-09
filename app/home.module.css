@@ -148,10 +148,38 @@
   margin: 0;
 }
 
-/* Two doorways on one row, then the safety note on its own — the phones were
-   already wrapping 2 + 1, so this costs nothing and makes the split deliberate
-   rather than a function of how wide the labels happened to be. The narrow
-   side padding is what keeps both doorways on one row down to 360px. */
+/* The two doorways, top right. A header is enough of a signal that these are
+   navigation, but they still carry a standing underline: the note at the foot
+   taught us that a link the same colour as text, with no decoration, reads as
+   text. Quiet, not invisible. */
+.top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  /* Same column as the practice room's own top bar — max-width 560, 20px of
+     side padding (see Practice.module.css .shell). Flush to the window edge,
+     these read as browser chrome rather than as part of the page, and on a wide
+     desktop they end up nowhere near anything else on it. Sharing the measure
+     means "How it works" lands where "Support" lands one screen later. */
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vh, 18px) 20px 0;
+}
+.top a {
+  color: var(--faint);
+  font-size: 13px;
+  /* A real 44px target regardless of how the font renders, without the padding
+     guesswork — the box grows, the text doesn't. */
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* One line now — the doorways moved to .top and this holds only the route to
+   real help. Its floor is what keeps that route above the fold on a 320x568
+   screen, so nothing here grows without checking that again. */
 .foot {
   position: relative;
   z-index: 1;
@@ -167,20 +195,32 @@
   color: var(--faint);
   text-decoration: none;
 }
-.foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.foot a:hover { color: var(--ink); }
 
 .ways {
   display: flex;
-  justify-content: center;
   gap: 6px 18px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
-/* The doorways lead somewhere, so they read a step above the note — by
-   brightness, never by size. Shrinking a route to help to make room for
-   hierarchy would be the wrong trade. */
-.ways a {
-  color: var(--muted);
-}
+/* The one link on the page that someone might need without going looking for
+   it, so it keeps its underline too. Never made smaller to buy hierarchy. */
 .note {
   margin: 0;
+}
+/* Both sets of links carry a standing underline: the footer taught us that a
+   link the same colour as the text, with no decoration, reads as text. Dimmed
+   so it stays quiet, full contrast the moment it's pointed at. */
+.top a,
+.note a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--faint) 45%, transparent);
+  text-underline-offset: 4px;
+}
+.top a:hover,
+.top a:focus-visible,
+.note a:hover,
+.note a:focus-visible {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }

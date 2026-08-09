@@ -154,7 +154,7 @@ An optional "keep this" — the plan as text or as a `.ics` — so the session
 survives closing the tab, with no account and nothing sent. This is also what
 makes a turn showable to the one person someone might want to show it to.
 
-"keep this turn" on the close screen copies the sentence and the plan together,
+"copy this turn" on the close screen copies the sentence and the plan together,
 subordinate to the warm close per `research.md` §3.4. The card and the copied text
 are built from one definition, so they can't drift.
 
@@ -262,6 +262,21 @@ with other turns possibly logged in between. Moving on without answering still
 retires the question and records nothing, so a `null` means "not asked" and never
 "said no".
 
+### Build: let a small step just happen *(built)*
+Some steps take five seconds. Scheduling "write the one question you need
+answered" for tomorrow is ceremony around something already within reach, and the
+calendar event is friction pretending to be support.
+
+"I just did it" sits beside *Add to calendar* on the rehearse screen. Past tense
+deliberately — "I'll do it now" would be one more intention, and the log has a
+field for those already. Taking it marks the turn answered, so the check-in never
+asks about a step the person told us they had taken.
+
+It does **not** end the session. The turn continues to the closing read and the
+warm screen, so the pre/post pair survives and `research.md` §1.6's ending is
+still the last thing that happens. A step done in the room shouldn't cost the
+person the end of their turn.
+
 ### Build: give the plan a way to come back *(built)*
 `calendarLink()` exists but produces a bare reminder. Extend it into a proper
 `.ics` plus a deep link back to the check-in, anchored to the cue the person just
@@ -294,6 +309,13 @@ at this sample size, not a trial, and should never be described as one.
 Fewer than **25%** of returners reporting the plan happened means the Close step
 produces plans people don't keep. Look at cue quality first — a plan with no
 situational trigger is an intention wearing an if-then costume.
+
+**Count only turns with `doneNow` false.** The rehearse screen now offers "I just
+did it" for steps small enough to take on the spot — writing one line down, naming
+one thing — and those turns record `planHappened: true` at once. They are a good
+outcome and a bad denominator: this gate asks whether a plan survives the walk
+home, and a step taken before the session ended never faced that test. Pooling
+them would raise the number while telling us less.
 
 ---
 
