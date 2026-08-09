@@ -183,6 +183,13 @@ export interface TurnLog {
   wroteObservation: boolean;
   usedFriendDoor: boolean;
   /**
+   * Whether they said the need couldn't be met, and took the tending door at
+   * Love instead of a step toward it. Logged for the same reason as the friend
+   * door: it is a screen written from a design argument rather than from
+   * evidence, and without a denominator we cannot tell whether anyone needs it.
+   */
+  unmeetable: boolean;
+  /**
    * The same 1–10 item as `intensity`, asked once more before the warm close, so
    * every finished turn carries a within-person pre/post pair rather than two
    * readings on scales that can't be subtracted.
@@ -261,7 +268,8 @@ export function logAsText(): string {
   const cols: (keyof TurnLog)[] = [
     "at", "seconds", "path", "emotion", "shade", "intensity",
     "need", "needShade", "action", "wroteObservation", "usedFriendDoor",
-    "intensityEnd", "weather", "planSpecific", "revisit", "planHappened",
+    "unmeetable", "intensityEnd", "weather", "planSpecific", "revisit",
+    "planHappened",
   ];
   return [
     // Turns logged before a column existed leave it blank rather than "undefined".

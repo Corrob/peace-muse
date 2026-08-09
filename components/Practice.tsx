@@ -172,6 +172,7 @@ export default function Practice() {
   const [returnMsg, setReturnMsg] = useState("");
   const startedAt = useRef(Date.now());
   const usedFriendDoor = useRef(false);
+  const unmeetableDoor = useRef(false);
   // Sticky for the whole visit: a turn that began from a check-in is a different
   // kind of turn, and stays one after "begin a new turn" resets everything else.
   const revisit = useRef(false);
@@ -213,6 +214,7 @@ export default function Practice() {
     setWeather(null);
     startedAt.current = Date.now();
     usedFriendDoor.current = false;
+    unmeetableDoor.current = false;
     setStep("look");
   }
 
@@ -317,6 +319,7 @@ export default function Practice() {
       action: own ? "own" : chosen?.dir || "",
       wroteObservation: !!written,
       usedFriendDoor: usedFriendDoor.current,
+      unmeetable: unmeetableDoor.current,
       // Both arrive later — the closing read on the next screen, the check-in
       // on some later visit.
       intensityEnd: null,
@@ -574,6 +577,9 @@ export default function Practice() {
               setCustom={setCustom}
               onChoose={chooseAction}
               onClearChoice={clearAction}
+              onUnmeetable={() => {
+                unmeetableDoor.current = true;
+              }}
               onCommit={() => setStep("plan")}
             />
           )}
@@ -1195,6 +1201,7 @@ function LoveScreen({
   setCustom,
   onChoose,
   onClearChoice,
+  onUnmeetable,
   onCommit,
 }: {
   emotion: Temper;
@@ -1205,6 +1212,7 @@ function LoveScreen({
   setCustom: (s: string) => void;
   onChoose: (a: Action | null) => void;
   onClearChoice: () => void;
+  onUnmeetable: () => void;
   onCommit: () => void;
 }) {
   const order = TEMPER_ORDER[emotion];
@@ -1265,6 +1273,7 @@ function LoveScreen({
             className="btn-text"
             onClick={() => {
               setUnmeetable(true);
+              onUnmeetable();
               // The action list is about to change; a pick from the old one
               // would still commit its own text.
               onClearChoice();

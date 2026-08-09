@@ -25,7 +25,7 @@ people. Expect the copy and the flow to keep moving.
 | **Look** | Name the feeling exactly, on a two-ring wheel — family on the outer ring, shade on the inner. Then, optionally, one plain line about what happened. |
 | **Let** | Let the feeling be here for a few breaths. No fixing yet. |
 | **Learn** | Step back from it *first*, then ask what you were needing — and name it on a needs wheel built the same way. |
-| **Love** | Warmth toward yourself first, then one small step that honors the need. |
+| **Love** | Warmth toward yourself first, then one small step that honors the need — or, when the need can't be met, one that's simply kind. |
 | **Close** | The step becomes an if-then plan, read back once. One skippable question — how does it feel in your body now? — sits *before* the last screen, so the session still ends on its warmest moment with nothing asked of you. |
 
 The shape is deliberate and evidence-informed rather than invented: affect
@@ -172,7 +172,8 @@ ask next time whether your plan happened; and — for the current trial — a sh
 log of finished turns. That log holds *which* feeling and need you picked, how
 strong the feeling was at the start and again at the end, how long the turn took,
 whether your plan named both a moment and a step, whether the turn began from a
-check-in, and — once you answer it — whether the plan happened. **No words you
+check-in, whether you took either of the two side doors at the Love step, and —
+once you answer it — whether the plan happened. **No words you
 write are in either one**, and neither leaves the device unless you press "Copy
 my session log" on the About page and send it yourself. Clearing browser data
 removes both.

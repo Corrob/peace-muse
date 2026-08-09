@@ -30,9 +30,18 @@ back that the question has an answer, and end with warmth and one small step you
 will actually take. It takes a few minutes, it needs no app, and every claim in
 it says how big the effect was and where it stops.
 
-That last sentence is the book's whole differentiation. There is no shortage of
-books about feeling better. There is a shortage of books that state the effect
-size.
+There is no shortage of books about feeling better. There is a shortage of books
+that state the effect size.
+
+**That is a reason to write it, and probably not a reason anyone will buy it.**
+An earlier draft of this section called the sourcing "the book's whole
+differentiation." The research says otherwise: across 28 studies, communicating
+uncertainty had **no overall effect on trust in the source**, with 23 of the 28
+null. Stating limits appears to be close to free — it costs little and buys
+little. So the honesty here is an ethical commitment rather than a marketing
+position, and the book should stop leaning on it as though readers will reward
+it. What actually has to carry the book is that the practice works on paper in
+five minutes and that the writing is good.
 
 ---
 
@@ -45,18 +54,18 @@ the words a person would actually search.
 
 > *Four steps for hearing what a hard feeling is asking for — and answering it*
 
-It carries the book's actual frame: a feeling is not a problem to be removed, it
-is a message about something you needed and didn't get, and answering it works
-better than arguing with it. The subtitle ends on the answering rather than the
+It carries the book's organizing frame: a feeling is treated here not as a
+problem to be removed but as a message about something you needed and didn't
+get, and answering it works better than arguing with it. The subtitle ends on the answering rather than the
 hearing, which is the book's distinctive move and the one the evidence supports —
 §1.7 found the action plan moved outcomes and psychoeducation did not.
 
-**One honesty debt this creates, and it must be paid in chapter 12.** The
+**One honesty debt this creates, and it must be paid in chapter 10.** The
 feelings-carry-needs frame is borrowed from Nonviolent Communication and is not
 in `research.md` — there is no evidence entry behind it, because there is no
 study. The essay is already straight about this ("That mapping is ours, not a
 finding, and it is regularly wrong"); the subtitle is not allowed to be less
-straight than the essay. So chapter 12 says plainly, early, that this frame is
+straight than the essay. So chapter 10 says plainly, early, that this frame is
 borrowed and untested, and that it earns its place by making the last step
 possible rather than by having been measured. A subtitle resting on the
 least-sourced idea in the book is survivable. A subtitle resting on it silently
@@ -88,7 +97,7 @@ every time the honest version sounds too small:
   that outruns its own appendix makes the careful chapters read as false modesty.
 - **"Integrating the lessons" sells step three**, and step three is the one the
   dismantling study found inert. Insight is the satisfying part and not the part
-  that shows up in the data — chapter 18 says so outright. The cover should
+  that shows up in the data — chapter 15 says so outright. The cover should
   promise the part that works.
 
 The idea underneath that impulse is real and belongs in the book — in flap copy
@@ -117,7 +126,7 @@ nothing you type there leaves your device. Nowhere else.
 ## 2. The reader
 
 **Someone in a hard week.** Not in crisis — the book says so on its first page
-and again in chapter 23 — but carrying something, at the end of a day, willing to
+and again in chapter 20 — but carrying something, at the end of a day, willing to
 spend twenty minutes reading and five doing.
 
 Three things follow from that and constrain everything below:
@@ -364,8 +373,9 @@ as a website. **Source** says where the material already exists:
 
 ### Front matter — ~3,000 words
 
-*(panel — the safety material moved here from chapters 9 and 23, and the card
-moved here from chapter 20.)*
+*(panel — the safety material moved here from what were chapters 9 and 23, and
+the card from what was chapter 20. Numbering below is the new one throughout;
+[`book-review.md`](./book-review.md) quotes reviewers using the old.)*
 
 - **Before you start.** Not therapy, not for crisis, 988 and findahelpline.com,
   and — per §2 — what this *is* still good for when it isn't the right tool.
@@ -579,7 +589,7 @@ and III, **thread C** between Parts IV and V. ~800 words each, uninterrupted. Se
   its caveat, at the level a clinician would want. *(`research.md`,
   `book-research.md`, `/about#evidence`)*
 - **Sources.**
-- **Handing it to someone** *(moved from ch. 24)*. For the people who give tools
+- **Handing it to someone** *(moved out of Part V)*. For the people who give tools
   to other people: what this is, what it is not, and explicit permission to copy,
   print and adapt. It is addressed to a different reader than the rest of the
   book, which is why it sits back here rather than in Part V.
@@ -699,11 +709,11 @@ The pipeline is real, and the seam is finer than "one chapter, one article."
 each is a complete thought, and each points back at the practice without needing
 it:
 
-- *Three ways naming a feeling goes wrong* (ch. 5)
-- *Letting versus wallowing: the tell is direction* (ch. 8)
-- *When "why" turns into "what's wrong with me"* (ch. 14)
-- *Plans that are really arguments* (ch. 18)
-- *A need is not a strategy* (ch. 13)
+- *Three ways naming a feeling goes wrong* (ch. 3)
+- *Letting versus wallowing: the tell is direction* (ch. 6)
+- *When "why" turns into "what's wrong with me"* (ch. 11)
+- *Plans that are really arguments* (ch. 15)
+- *A need is not a strategy* (ch. 10)
 
 Second seam: **the evidence entries.** Each appendix entry — claim, study, size,
 caveat — is a short letters post on its own, and the honest ones ("this is a
