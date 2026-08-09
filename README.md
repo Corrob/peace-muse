@@ -25,7 +25,7 @@ people. Expect the copy and the flow to keep moving.
 | **Look** | Name the feeling exactly, on a two-ring wheel — family on the outer ring, shade on the inner. Then, optionally, one plain line about what happened. |
 | **Let** | Let the feeling be here for a few breaths. No fixing yet. |
 | **Learn** | Step back from it *first*, then ask what you were needing — and name it on a needs wheel built the same way. |
-| **Love** | Warmth toward yourself first, then one small step that honors the need. |
+| **Love** | Warmth toward yourself first, then one small step that honors the need — or, when the need can't be met, one that's simply kind. |
 | **Close** | The step becomes an if-then plan, read back once. One skippable question — how does it feel in your body now? — sits *before* the last screen, so the session still ends on its warmest moment with nothing asked of you. |
 
 The shape is deliberate and evidence-informed rather than invented: affect
@@ -43,7 +43,9 @@ Some people want to understand a thing before doing it. `/read` is the long
 version — `/read/look`, `/read/let`, `/read/learn`, `/read/love` — each saying
 what the step is, what the evidence does and does not support, how it goes
 wrong, and how to run it on paper with no app at all. Roughly 5,500 words in
-total, and the first draft of what a book on this practice would say.
+total, and the first draft of what a book on this practice would say —
+[`docs/book.md`](docs/book.md) is that book's plan, and says which chapters
+these four essays already cover and which have to be written from nothing.
 
 One incident runs through all four essays as `scene` blocks — the same person,
 the same week, one step further along each time — so a reader can follow a
@@ -155,6 +157,9 @@ docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
   plan.md               The next month: what to build, and how we'll know
+  book.md               The book the practice is made of — title, voice, outline
+  book-review.md        Twelve readers against that plan, and what changed
+  book-research.md      Evidence for the chapters the app never needed
 ```
 
 ## Privacy
@@ -167,7 +172,8 @@ ask next time whether your plan happened; and — for the current trial — a sh
 log of finished turns. That log holds *which* feeling and need you picked, how
 strong the feeling was at the start and again at the end, how long the turn took,
 whether your plan named both a moment and a step, whether the turn began from a
-check-in, and — once you answer it — whether the plan happened. **No words you
+check-in, whether you took either of the two side doors at the Love step, and —
+once you answer it — whether the plan happened. **No words you
 write are in either one**, and neither leaves the device unless you press "Copy
 my session log" on the About page and send it yourself. Clearing browser data
 removes both.

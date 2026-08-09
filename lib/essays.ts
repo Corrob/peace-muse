@@ -233,7 +233,7 @@ const LET: Essay = {
     },
     {
       k: "note",
-      t: "For some people — particularly after trauma — turning attention inward onto the breath makes things worse rather than better. If that happens, use the Confusion gesture instead: eyes open, and name three things that are factually in the room. Allowing does not have to happen through the breath.",
+      t: "Turning attention inward does not settle everyone. In large surveys of people who meditate, roughly a quarter report unwanted or unpleasant effects, and the difficulties that last tend to involve climbing arousal or a sense of unreality — feeling numb, oddly distant from yourself, or that time has slipped. Those are the signs to stop on, and they matter more than which practice you were doing: there is no good evidence that the breath in particular is the risky ingredient. If any of that starts, stop, open your eyes, and name three things that are factually in the room. That alternative is what many clinicians use rather than something trials have tested, and it is offered here as a peer of the breath rather than a lesser version of it. Allowing does not have to happen through the breath at all.",
     },
     {
       k: "p",
@@ -334,7 +334,7 @@ const LEARN: Essay = {
     },
     {
       k: "note",
-      t: "This is why the practice makes you take a step back *before* it asks you anything about the feeling. The order is the intervention. Asking why first and hoping to stay calm is the combination that does not work.",
+      t: "This is why the practice makes you take a step back *before* it asks you anything about the feeling. Asking why from inside the memory is the combination that does not work — that part *was* tested. Whether the four steps have to come in this order is a different question, and nobody has tested that one — [the reading index says what we do and don't know about that](/read#why-this-order).",
     },
 
     { k: "h2", t: "How to actually get some distance" },
@@ -500,6 +500,14 @@ const LOVE: Essay = {
     },
     {
       k: "p",
+      t: "Except that some needs cannot be met. The person is gone; the job ended; the thing is simply done. Asking what small step would honor your need for connection, when the connection you mean is with someone who died, is the wrong question — and being asked a wrong question at your worst moment is its own small injury. So there is a fourth door on that screen, *this one can't be met*, and it changes the question rather than the person: not what would honor the need, but what would be kind, given that this part is not going to change. It is not a lesser version of the step. For some turns it is the only honest one.",
+    },
+    {
+      k: "note",
+      t: "That door is a design judgment, not a finding. The nearest evidence — that matching your strategy to whether a situation is changeable at all predicts how well it goes — is one study of 170 people, and it is not strong enough to build a practice on. What it is strong enough to do is stop the practice asking something impossible.",
+    },
+    {
+      k: "p",
       t: "Insight is the satisfying part. It is not the part that shows up in the data. A 2025 preprint from [Schleider and colleagues](https://doi.org/10.31234/osf.io/4er7m_v1) dismantled a single-session intervention into psychoeducation, testimonials, and action planning, and tested all combinations in 889 people: only action planning significantly reduced depressive symptoms at two and eight weeks, and the effects were small (d = −0.18 and −0.12). That was a behavioral-activation intervention rather than this one, and it is a preprint, so hold it loosely. It is a reason to end on a plan — not a claim that ending on a plan treats depression.",
     },
     {
@@ -593,7 +601,11 @@ export const READING_ORDER: Block[] = [
   { k: "h2", t: "Why this order" },
   {
     k: "p",
-    t: "Each step sets up the next, and the order is the intervention. Naming first, because a feeling with no name cannot be examined. Allowing second, because analysis attempted mid-fight comes out as prosecution. Then the why, and only from a step back, since the same question asked from inside the memory is rumination rather than reflection. Warmth last, because the ending is most of what gets remembered — and because kindness makes the plan that follows something you are doing for yourself.",
+    t: "Each step sets up the next. Naming first, because a feeling with no name cannot be examined. Allowing second, because analysis attempted mid-fight comes out as prosecution. Then the why, and only from a step back, since the same question asked from inside the memory is rumination rather than reflection. Warmth last, because the ending is most of what gets remembered — and because kindness makes the plan that follows something you are doing for yourself.",
+  },
+  {
+    k: "note",
+    t: "An earlier version of this page said the order *is* the intervention. That was more than we can support, and it has been corrected. No study has tested the order of these four steps. The evidence is for the ingredients — naming, distance, warmth, a plan in if-then form — and where the sequencing of components has been tested elsewhere, in a randomized trial of four orderings of four cognitive-behavioral components in 282 adolescents, the order made no significant difference to outcomes. So treat this as a rationale we can explain rather than a result we can cite. If a different order works better for you, nothing here argues with that.",
   },
   {
     k: "p",

@@ -9,6 +9,8 @@ import {
   EMOTIONS,
   NEEDS,
   SAVOR_ACTIONS,
+  TENDING_ACTIONS,
+  readsAsNegation,
   EVAL_WORDS,
   OBSERVATION_CHIPS,
   DIRECTION_LABEL,
@@ -17,6 +19,7 @@ import {
   NEED_PREMISE,
   distancedNeed,
   SOOTHE,
+  SHADE_SOOTHE,
   FRIEND_PROMPT,
   FRIEND_TURN,
   CUES,
@@ -169,6 +172,7 @@ export default function Practice() {
   const [returnMsg, setReturnMsg] = useState("");
   const startedAt = useRef(Date.now());
   const usedFriendDoor = useRef(false);
+  const unmeetableDoor = useRef(false);
   // Sticky for the whole visit: a turn that began from a check-in is a different
   // kind of turn, and stays one after "begin a new turn" resets everything else.
   const revisit = useRef(false);
@@ -210,6 +214,7 @@ export default function Practice() {
     setWeather(null);
     startedAt.current = Date.now();
     usedFriendDoor.current = false;
+    unmeetableDoor.current = false;
     setStep("look");
   }
 
@@ -290,6 +295,16 @@ export default function Practice() {
     setOwn(a === null);
     if (a) setCustom("");
   }
+  /**
+   * Back to nothing picked — distinct from chooseAction(null), which means
+   * "I'll write my own". Used when the Love step swaps its list of actions
+   * out from under a selection that no longer exists in it.
+   */
+  function clearAction() {
+    setChosen(null);
+    setOwn(false);
+    setCustom("");
+  }
   function commitPlan() {
     const at = new Date().toISOString();
     logTurn({
@@ -304,6 +319,7 @@ export default function Practice() {
       action: own ? "own" : chosen?.dir || "",
       wroteObservation: !!written,
       usedFriendDoor: usedFriendDoor.current,
+      unmeetable: unmeetableDoor.current,
       // Both arrive later — the closing read on the next screen, the check-in
       // on some later visit.
       intensityEnd: null,
@@ -542,6 +558,7 @@ export default function Practice() {
           {step === "soothe" && emotion && need && (
             <SootheScreen
               temper={emotion.temper}
+              specific={specific}
               needName={need.name.toLowerCase()}
               onFriendDoor={() => {
                 usedFriendDoor.current = true;
@@ -559,6 +576,10 @@ export default function Practice() {
               custom={custom}
               setCustom={setCustom}
               onChoose={chooseAction}
+              onClearChoice={clearAction}
+              onUnmeetable={() => {
+                unmeetableDoor.current = true;
+              }}
               onCommit={() => setStep("plan")}
             />
           )}
@@ -1048,16 +1069,19 @@ function SentenceBlock({
  */
 function SootheScreen({
   temper,
+  specific,
   needName,
   onFriendDoor,
   onNext,
 }: {
   temper: Temper;
+  /** The shade they picked — shame needs different words than the rest of Hurt. */
+  specific: string | null;
   needName: string;
   onFriendDoor: () => void;
   onNext: () => void;
 }) {
-  const copy = SOOTHE[temper];
+  const copy = (specific && SHADE_SOOTHE[specific]) || SOOTHE[temper];
   const reduced = prefersReduced();
   const [shown, setShown] = useState(reduced ? copy.lines.length : 0);
   const [door, setDoor] = useState<"self" | "friend">("self");
@@ -1176,6 +1200,8 @@ function LoveScreen({
   custom,
   setCustom,
   onChoose,
+  onClearChoice,
+  onUnmeetable,
   onCommit,
 }: {
   emotion: Temper;
@@ -1185,26 +1211,40 @@ function LoveScreen({
   custom: string;
   setCustom: (s: string) => void;
   onChoose: (a: Action | null) => void;
+  onClearChoice: () => void;
+  onUnmeetable: () => void;
   onCommit: () => void;
 }) {
   const order = TEMPER_ORDER[emotion];
+  // The fourth door: some needs can't be met, and the question has to change
+  // rather than the person having to answer a wrong one. See TENDING_ACTIONS.
+  const [unmeetable, setUnmeetable] = useState(false);
+  const pool = unmeetable ? TENDING_ACTIONS : need.actions;
   const sorted = useMemo(
     () =>
-      [...need.actions].sort(
-        (a, b) => order.indexOf(a.dir) - order.indexOf(b.dir)
-      ),
-    [need, order]
+      [...pool].sort((a, b) => order.indexOf(a.dir) - order.indexOf(b.dir)),
+    [pool, order]
   );
   const canCommit = own ? custom.trim().length > 0 : !!chosen;
   return (
     <div className={styles.screen}>
       <p className="label">Love &middot; honoring the need</p>
-      <p className={styles.nurture}>{need.honor}</p>
+      <p className={styles.nurture}>
+        {unmeetable
+          ? "Then the kind thing isn't a step toward it. It's how you treat yourself while it stays true."
+          : need.honor}
+      </p>
       <p className={styles.cue} style={{ fontSize: 22 }}>
         {/* "honoring your need for mattering" — the detour through "your need
             for" is what keeps the eight family names all grammatical here. */}
-        So — what would honoring your need for{" "}
-        <em className={styles.slot}>{need.name.toLowerCase()}</em> actually look like?
+        {unmeetable ? (
+          <>What would be kind, given that this part isn&rsquo;t going to change?</>
+        ) : (
+          <>
+            So — what would honoring your need for{" "}
+            <em className={styles.slot}>{need.name.toLowerCase()}</em> actually look like?
+          </>
+        )}
       </p>
       <div className={styles.actions}>
         {sorted.map((a: Action) => (
@@ -1227,6 +1267,22 @@ function LoveScreen({
           <b>Write my own step…</b>
         </button>
       </div>
+      {!unmeetable && (
+        <div className={styles.row}>
+          <button
+            className="btn-text"
+            onClick={() => {
+              setUnmeetable(true);
+              onUnmeetable();
+              // The action list is about to change; a pick from the old one
+              // would still commit its own text.
+              onClearChoice();
+            }}
+          >
+            This one can&rsquo;t be met
+          </button>
+        </div>
+      )}
       {own && (
         <div>
           <input
@@ -1241,6 +1297,14 @@ function LoveScreen({
             One check: could you finish it within a day, and know when it&rsquo;s done?
             Smaller is how loops keep turning.
           </p>
+          {/* Prohibitions rebound — see readsAsNegation. A nudge, never a block. */}
+          {readsAsNegation(custom) && (
+            <p className={`${styles.sub} ${styles.dim}`} style={{ marginTop: 8 }}>
+              If that&rsquo;s a step away from something, try writing what
+              you&rsquo;ll do <em>instead</em>. Plans shaped as
+              &ldquo;don&rsquo;t&rdquo; tend to pull you back toward the thing.
+            </p>
+          )}
         </div>
       )}
       <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
