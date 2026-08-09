@@ -394,6 +394,48 @@ export const SAVOR_ACTIONS: Action[] = [
   },
 ];
 
+/**
+ * How strong the feeling is — five named states rather than a 1–10 slider.
+ *
+ * A slider asked people to distinguish a 6 from a 7 about their own anger,
+ * which nobody can do reliably; the midpoints carried no shared meaning, so the
+ * same felt state landed on different numbers for different people and on
+ * different numbers for the same person twice. Five states with a plain
+ * description each are quicker to answer, mean the same thing across people,
+ * and read at a glance for someone who has little patience to spare.
+ *
+ * The cost is resolution: one step here is a fifth of the range rather than a
+ * tenth, so the pre/post gate in plan.md moves with it (≥ 0.5, not ≥ 1.0).
+ * Anything comparing turns across the change must check `scale` on the log row.
+ */
+export interface IntensityState {
+  value: number;
+  label: string;
+  detail: string;
+}
+
+export const INTENSITY_STATES: IntensityState[] = [
+  { value: 1, label: "Barely there", detail: "I notice it if I look" },
+  { value: 2, label: "Present", detail: "In the background" },
+  { value: 3, label: "Clearly here", detail: "Hard to ignore" },
+  { value: 4, label: "Strong", detail: "It's most of what I feel" },
+  { value: 5, label: "Gripping", detail: "It's all there is" },
+];
+
+/** The scale's identity, stored on every logged turn so old rows stay readable. */
+export const INTENSITY_SCALE = 5;
+
+/**
+ * The state for a value, for reading one back in a sentence.
+ *
+ * The fallback is the middle state, and it should be unreachable: every caller
+ * passes a value chosen in this session, and `LastTurn` stores no intensity, so
+ * a stale 1–10 reading from an older visit can never arrive here. It exists
+ * because the render path needs a word rather than a crash.
+ */
+export const intensityState = (v: number): IntensityState =>
+  INTENSITY_STATES.find((s) => s.value === v) ?? INTENSITY_STATES[2];
+
 // Gentle heuristic: evaluation/judgment words that aren't camera-observations.
 export const EVAL_WORDS = [
   "always", "never", "rude", "unfair", "disrespect", "selfish", "stupid",

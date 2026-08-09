@@ -8,7 +8,10 @@ helps, interwoven, scoped to what two hands can actually do in about a month.
 **See also:** [`research.md`](./research.md) constrains the flow — anything here
 that touches the session shape has to survive it, and its §4 sets the
 measurement rules this plan obeys. [`music.md`](./music.md) is a researched,
-unbuilt piece that sits just past the end of this plan.
+unbuilt piece that sits just past the end of this plan. [`vision.md`](./vision.md)
+is the long view — the mission, and the shape of the thing at full size. This
+plan takes precedence over it; if the gates below fail, most of that document is
+moot.
 
 ---
 
@@ -184,6 +187,30 @@ forbids at the end of a session. So lighter/same/heavier is now derived from the
 delta and shown back as the answer, which costs nothing and keeps the warm
 acknowledgements that were already there.
 
+### Build: five named states in place of the 0–10 slider *(built)*
+The slider asked people to tell a 6 from a 7 about their own anger, which nobody
+can do reliably. The midpoints carried no shared meaning, so the same felt state
+landed on different numbers for different people — and on different numbers for
+the same person twice, which is exactly the noise a within-person delta cannot
+afford.
+
+Replaced with **five states, each with a plain description** — barely there,
+present, clearly here, strong, gripping — as a native radio group at both ends of
+the turn. Quicker to answer, the same meaning across people, and readable at a
+glance by someone with no patience to spare. It stays one item at the close, so
+§4 is still satisfied.
+
+Three consequences, all handled:
+
+- **The gate below moves to ≥ 0.5**, since one step is now a fifth of the range
+  rather than a tenth. Holding the old ≥ 1.0 would have roughly doubled the
+  effect size demanded and could have failed a session that was working.
+- **The band thresholds rescaled** — strong/gripping (4–5) defer the writing,
+  barely-there/present (1–2) go straight to understanding.
+- **`scale` is stamped on every logged turn.** Rows written before the change
+  carry no `scale` at all, so a missing value means the old 0–10 item and the two
+  must never be pooled.
+
 ### Build: log the things that predict whether it worked
 All structured, none of them words:
 
@@ -206,10 +233,12 @@ who like you enough to press the button are in it. Use it to find bugs and form
 hypotheses, never to make a public claim.
 
 ### Gate
-Median within-person drop under **1.0 points** across the first fifty turns means
-the session is not delivering felt payoff, and the Love step — per `research.md`
-§1.5, the only step with demonstrated in-session reward — is the first place to
-look.
+Median within-person drop under **0.5 points on the five-state scale** across the
+first fifty turns means the session is not delivering felt payoff, and the Love
+step — per `research.md` §1.5, the only step with demonstrated in-session reward
+— is the first place to look. (This was ≥ 1.0 when the item was a 0–10 slider;
+it is the same stringency expressed on a fifth of the resolution. Only pool rows
+carrying the same `scale`.)
 
 ---
 
@@ -383,7 +412,7 @@ when the numbers are disappointing.
 |---|---|---|---|
 | **1** | ~~Domain live~~, Search Console | 12 moderated sessions | 8/12 finish unaided; half write specific plans |
 | **2** | Fix week 1's copy bugs; ~~manifest~~ + **service worker**; ~~keep-the-turn~~ | — | It installs and runs with the network off |
-| **3** | ~~Pre/post 0–10 item~~; **log abandons** + ~~`planSpecific`~~ | 20 friendly users, 50 logged turns | Median drop ≥ 1.0 points |
+| **3** | ~~Pre/post item~~ (~~now five named states~~); **log abandons** + ~~`planSpecific`~~ | 20 friendly users, 50 logged turns | Median drop ≥ 0.5 of 5 |
 | **4** | ~~Log the check-in answer~~; ~~cue-anchored `.ics`~~; *(optional)* local coin flip | — | ≥ 25% report the plan happened |
 | **5** | `/for-helpers`; printable card | Cookieless page analytics — **wording first** | An essay found on a real query |
 

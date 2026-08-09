@@ -85,7 +85,20 @@ calendar event or as text, and the check-in's answer is kept. Still open, and
 marked as such in the plan: a service worker, so the home-screen icon works
 offline, and abandon logging, so the log has a denominator.
 
-It names its decision gates in advance, and the things it refuses to do. A
+[`docs/vision.md`](docs/vision.md) is the longer view, kept deliberately separate:
+the mission — *inspire peace through Look, Let, Learn, Love, within reach of
+anyone, at whatever depth they want it* — and the shape of the thing at full
+size: the free turn for anyone, a
+supporter subscription that funds the reach, a book, and a weekly list. Nothing
+in it is built or scheduled, and the month above takes precedence over all of it.
+
+It separates the mission from the products that carry it, so that the privacy
+promise above is understood as **this website's** commitment rather than a
+constraint on every future thing with the name on it — and it names, rather than
+hides, the four places where that direction rubs against what has already been
+promised here.
+
+The plan names its decision gates in advance, and the things it refuses to do. A
 controlled trial isn't in it — that needs a control arm, an IRB, and several
 hundred people, and the app's claim rests on the cited literature rather than on
 our own data.
@@ -157,6 +170,7 @@ docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
   plan.md               The next month: what to build, and how we'll know
+  vision.md             The long view: mission, the four layers, and what's refused
   home-review.md        Thirteen reviewers against the home page, and what changed
   book.md               The book the practice is made of — title, voice, outline
   book-review.md        Twelve readers against that plan, and what changed

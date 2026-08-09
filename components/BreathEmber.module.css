@@ -11,13 +11,11 @@
   border-radius: 50%;
   background: radial-gradient(circle at 42% 36%, color-mix(in oklab, var(--ember) 72%, #fff), var(--ember));
   box-shadow: 0 0 54px color-mix(in oklab, var(--ember) 50%, transparent);
-  animation: breathe 11s ease-in-out infinite;
+  /* The breathing itself is driven from BreathEmber.tsx, so the circle and the
+     word share one clock and can't drift apart. This is only the resting size
+     it starts and ends at. */
+  transform: scale(0.64);
   will-change: transform;
-}
-@keyframes breathe {
-  0%, 100% { transform: scale(0.64); }
-  36% { transform: scale(1); }
-  64% { transform: scale(1); }
 }
 .word {
   min-height: 22px;
@@ -26,5 +24,7 @@
   font-size: 14.5px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ember { animation: none; transform: scale(0.9); }
+  /* The component skips the animation entirely here; this is the size it rests
+     at when it never moves. */
+  .ember { transform: scale(0.9); }
 }

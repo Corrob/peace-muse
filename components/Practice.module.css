@@ -157,8 +157,45 @@
 
 /* intensity */
 .intense { display: flex; flex-direction: column; gap: 10px; }
-.range { width: 100%; accent-color: var(--ember); height: 30px; }
-.ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); }
+
+/* The five named states. A native radio group, styled as rows: one tab stop,
+   arrow keys between options, and a tap target that spans the whole row. */
+.states {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.state {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in oklab, var(--faint) 40%, transparent);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.state:hover { border-color: color-mix(in oklab, var(--ember) 45%, transparent); }
+/* The input stays in the DOM and keeps its semantics; only the dot is hidden,
+   so focus still lands here and the ring below is drawn on the row. */
+.state input { position: absolute; opacity: 0; pointer-events: none; }
+.state:focus-within {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+.stateOn {
+  border-color: var(--ember);
+  background: color-mix(in oklab, var(--ember) 12%, transparent);
+}
+.stateLabel { font-family: var(--serif); font-size: 17px; }
+.stateDetail { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .state { transition: none; }
+}
 .band { font-family: var(--serif); font-size: 18px; margin: 0; min-height: 56px; }
 .band b { color: var(--ember); }
 
@@ -299,7 +336,7 @@
 }
 .stepText { margin: 7px 0 0; font-size: 17.5px; font-family: var(--serif); }
 
-/* The closing read is the opening slider again, so it wears .intense/.range. */
+/* The closing read is the opening item again, so it wears .intense/.states. */
 .wnote { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 20px; }
 .wnoteHeavy { color: var(--danger); }
 .wnote a { color: var(--danger); font-weight: 600; }

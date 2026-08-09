@@ -28,6 +28,9 @@ import {
   getNeed,
   Action,
   Temper,
+  INTENSITY_STATES,
+  INTENSITY_SCALE,
+  intensityState,
 } from "@/lib/content";
 import {
   actionPhrase,
@@ -65,7 +68,7 @@ type Band = "high" | "mid" | "low";
 type Weather = "lighter" | "same" | "heavier";
 
 /**
- * The closing read is one item on the same 1–10 scale as the opening one, so
+ * The closing read is one item on the same five states as the opening one, so
  * lighter/same/heavier is a fact about the delta rather than a second question.
  * research.md §4 allows exactly one post item; asking both would be a scale.
  */
@@ -155,7 +158,7 @@ export default function Practice() {
   const [step, setStep] = useState<Step>("look");
   const [emotionKey, setEmotionKey] = useState<string | null>(null);
   const [specific, setSpecific] = useState<string | null>(null);
-  const [intensity, setIntensity] = useState(5);
+  const [intensity, setIntensity] = useState(3);
   const [band, setBand] = useState<Band>("mid");
   const [obs, setObs] = useState("");
   const [obsSkipped, setObsSkipped] = useState(false);
@@ -199,7 +202,7 @@ export default function Practice() {
   function reset() {
     setEmotionKey(null);
     setSpecific(null);
-    setIntensity(5);
+    setIntensity(3);
     setBand("mid");
     setObs("");
     setObsSkipped(false);
@@ -314,6 +317,7 @@ export default function Practice() {
       emotion: emotionKey || "",
       shade: specific,
       intensity: emotion?.temper === "positive" ? null : intensity,
+      scale: INTENSITY_SCALE,
       need: needKey || "",
       needShade: needSpecific,
       action: own ? "own" : chosen?.dir || "",
@@ -423,7 +427,9 @@ export default function Practice() {
               intensity={intensity}
               onChange={(v) => {
                 setIntensity(v);
-                setBand(v >= 8 ? "high" : v <= 3 ? "low" : "mid");
+                // Rescaled with the 1–5 states: gripping/strong defer the
+                // writing, barely-there/present skip straight to understanding.
+                setBand(v >= 4 ? "high" : v <= 2 ? "low" : "mid");
               }}
               band={band}
               onNext={commitIntensity}
@@ -794,6 +800,46 @@ function ReturnScreen({
   );
 }
 
+/**
+ * The five named states, as a native radio group: one tab stop, arrow keys
+ * between options, and a real label per option — the same keyboard contract the
+ * wheel has. A listbox built from divs would have needed all of that written by
+ * hand and would still read worse to a screen reader.
+ */
+function IntensityChoice({
+  name,
+  legend,
+  value,
+  onChange,
+}: {
+  name: string;
+  legend: string;
+  value: number;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <fieldset className={styles.states}>
+      <legend className="sr-only">{legend}</legend>
+      {INTENSITY_STATES.map((s) => (
+        <label
+          key={s.value}
+          className={`${styles.state} ${value === s.value ? styles.stateOn : ""}`}
+        >
+          <input
+            type="radio"
+            name={name}
+            value={s.value}
+            checked={value === s.value}
+            onChange={() => onChange(s.value)}
+          />
+          <span className={styles.stateLabel}>{s.label}</span>
+          <span className={styles.stateDetail}>{s.detail}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 function IntensityScreen({
   emotion,
   specific,
@@ -812,7 +858,8 @@ function IntensityScreen({
   const msg =
     band === "high" ? (
       <>
-        Still gripping. <b>Let&rsquo;s settle the body first</b> — words can come after.
+        That&rsquo;s a lot to hold. <b>Let&rsquo;s settle the body first</b> — words
+        can come after.
       </>
     ) : band === "low" ? (
       <>
@@ -835,19 +882,12 @@ function IntensityScreen({
         . How alive is it right now, as you sit with it?
       </p>
       <div className={styles.intense}>
-        <input
-          className={styles.range}
-          type="range"
-          min={1}
-          max={10}
+        <IntensityChoice
+          name="intensity-start"
+          legend="How alive it feels right now"
           value={intensity}
-          onChange={(e) => onChange(Number(e.target.value))}
-          aria-label="How alive it feels right now, from 1 to 10"
+          onChange={onChange}
         />
-        <div className={styles.ticks}>
-          <span>1 &middot; quiet</span>
-          <span>10 &middot; gripping</span>
-        </div>
         <p className={styles.band}>{msg}</p>
       </div>
       <div className={`${styles.row} ${styles.rowEnd} ${styles.ctaIn}`}>
@@ -1557,31 +1597,24 @@ function NowScreen({
     <div className={styles.screen}>
       <p className="label">One question, then we&rsquo;re done</p>
       <p className={styles.cue}>
-        When you started, <em style={{ color }}>{feeling}</em> was at{" "}
-        <em className={styles.slot}>{start}</em>. Where is it now?
+        When you started, <em style={{ color }}>{feeling}</em> was{" "}
+        <em className={styles.slot}>{intensityState(start).label.toLowerCase()}</em>.
+        Where is it now?
       </p>
       <div className={styles.intense}>
-        <input
-          className={styles.range}
-          type="range"
-          min={1}
-          max={10}
+        <IntensityChoice
+          name="intensity-end"
+          legend="How alive it feels now"
           value={value}
-          onChange={(e) => {
-            const v = Number(e.target.value);
+          onChange={(v) => {
             setValue(v);
-            // Still live after answering: someone who mis-set the handle can
-            // correct it, and the correction is what gets kept. Disabling it
-            // instead would grey the track out and make the answer they just
+            // Still live after answering: someone who picked the wrong one can
+            // correct it, and the correction is what gets kept. Disabling the
+            // group instead would grey it out and make the answer they just
             // gave look broken.
             if (answered) onCommit(v);
           }}
-          aria-label="How alive it feels now, from 1 to 10"
         />
-        <div className={styles.ticks}>
-          <span>1 &middot; quiet</span>
-          <span>10 &middot; gripping</span>
-        </div>
       </div>
 
       {!answered ? (
@@ -1598,15 +1631,15 @@ function NowScreen({
         <>
           {weather === "lighter" && (
             <p className={styles.wnote}>
-              {start - value >= 3
+              {start - value >= 2
                 ? "That’s a real drop. Let that register."
                 : "Lighter than it was. Let that register."}
             </p>
           )}
           {weather === "same" && (
             <p className={styles.wnote}>
-              Still at {value}, and that&rsquo;s honest — the sentence itself is the
-              achievement.
+              Still {intensityState(value).label.toLowerCase()}, and that&rsquo;s
+              honest — the sentence itself is the achievement.
             </p>
           )}
           {weather === "heavier" && (

@@ -176,6 +176,15 @@ export interface TurnLog {
   emotion: string;
   shade: string | null;
   intensity: number | null;
+  /**
+   * Which intensity scale the two readings above are on. Turns logged before
+   * the five named states replaced the 1–10 slider carry no `scale` at all, so
+   * a missing value means "the old 1–10 one" and the two must not be pooled.
+   * Optional rather than required precisely because `readLog` casts stored JSON
+   * without validating it: typing this as always-present would be a lie about
+   * every row written before the change.
+   */
+  scale?: number;
   need: string;
   needShade: string | null;
   /** "self" | "other" | "body" | "own" — direction of the chosen step. */
@@ -190,7 +199,7 @@ export interface TurnLog {
    */
   unmeetable: boolean;
   /**
-   * The same 1–10 item as `intensity`, asked once more before the warm close, so
+   * The same five-state item as `intensity`, asked once more before the warm close, so
    * every finished turn carries a within-person pre/post pair rather than two
    * readings on scales that can't be subtracted.
    */
@@ -266,7 +275,7 @@ export function clearLog(): void {
 export function logAsText(): string {
   const rows = readLog();
   const cols: (keyof TurnLog)[] = [
-    "at", "seconds", "path", "emotion", "shade", "intensity",
+    "at", "seconds", "path", "emotion", "shade", "intensity", "scale",
     "need", "needShade", "action", "wroteObservation", "usedFriendDoor",
     "unmeetable", "intensityEnd", "weather", "planSpecific", "revisit",
     "planHappened",
