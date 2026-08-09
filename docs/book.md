@@ -652,8 +652,12 @@ Not chapter 1 first.
 6. **The rest of Part V.**
 7. **Front matter, last.** Write the promise once you know what was delivered.
 
-At roughly two chapters a week, that is about three months to a complete first
-draft. The schedule is a shape, not a commitment.
+At roughly two chapters a week, twenty chapters is about two and a half months of
+drafting — but **six of them are blocked on [`book-research.md`](./book-research.md)**
+(7, 10, 13, 15, 18, 19), and that document cannot be used until someone has read
+the sources behind it. The verification pass is therefore on the critical path,
+not a tidying job at the end. Treat the schedule as a shape, and treat the
+research as the thing that starts it.
 
 **The gate, and it is the same instrument as `plan.md` week 1.** When Part I and
 chapter 15 exist, give them to five people who have not seen the app — with no
@@ -662,6 +666,15 @@ decide whether the book works: *could you do it from the pages alone*, and *did
 the plan you wrote have both a cue and a step*. If people can't run a turn from
 the chapters, the book has failed at the only thing it is for, and no amount of
 Part V fixes that.
+
+**The gate has a hole, and it needs a third question.** As written it tests
+whether someone can run a turn from the pages. It tests nothing about the
+material that moved to the front — and the front matter is now where the
+protection lives. So: hand a reader the front matter alone and ask *what would
+make you stop, and what would you do instead?* If they cannot answer from that
+page, the contraindications have been written for the author's conscience rather
+than for the reader, which is the failure mode this whole reorganization was
+meant to fix.
 
 **A second gate the panel added:** grade-check every chapter as it is drafted
 (§3, rule 5). The five-reader gate above already *is* the readability test, and
@@ -798,6 +811,48 @@ be labelled clearly; and SA means an adapter cannot fold a chapter into a
 proprietary work. All three are smaller than a competing listing.
 
 When `book/` is created it carries its own `LICENSE` with this text, per §9.
+
+### Before it goes out — five things the plan was missing
+
+Found reviewing the plan against itself. None are drafting problems; all of them
+are the difference between a manuscript and a book, and each has a deadline
+earlier than it looks.
+
+- **A named clinical reader, in the front matter.** The panel therapist made this
+  their condition for buying copies at all, and they were right: this book now
+  carries contraindications, dissociation signs, a stop rule, an if-then
+  exclusion and a disclosure-safety line, all written by someone who says on the
+  same page that he is not a clinician. Disclosed non-expertise plus visible
+  sourcing is a trust signal; disclosed non-expertise plus unreviewed safety copy
+  is a liability. Find one licensed reader for the front matter and chapters 7,
+  18, 19 and 20, pay them, and name them. **Book this before drafting those
+  chapters, not after** — a reviewer who shapes the copy is worth more than one
+  who approves it.
+- **A copyedit, by someone who is not the author.** §3 says one person wrote
+  this and that everything gets rewritten by hand until it sounds like the
+  essays. That is right for voice and disastrous for typos. A self-published book
+  is judged on its comma errors, and craft is the only quality signal a
+  non-clinician has.
+- **The crisis resources are US-only.** Page one says 988, and Amazon sells this
+  in every market it operates in. `findahelpline.com` is already the fallback and
+  needs to be the *first* line for a reader outside the US, not the footnote.
+- **Rights and attribution.** The practice text and vocabulary are ours and
+  openly licensed, so the exposure is narrow — but the book leans on RAIN, on
+  Plutchik, and on the NVC needs tradition by name, and "feelings wheel" exists
+  as a commercial product some publishers treat as proprietary. Nothing here
+  reproduces one, and the lineage note should stay explicit about what is
+  borrowed. Worth twenty minutes of checking rather than a surprise at layout.
+- **An index.** The back matter is turning into a reference — two vocabularies, a
+  ranked effect-size table, a per-claim evidence appendix — and a reference
+  without an index is a book you cannot use in the moment you need it. This is
+  also the cheapest possible answer to the parent persona who reads in ten-minute
+  fragments and said they would raid the book rather than read it.
+
+**And one decision still open from §5: is there a thread D?** Shame following
+your own behavior toward someone you love is the most common hard feeling there
+is, no current thread carries it, and it is the state chapter 13 exists for. If
+only three threads fit, it should probably displace one — most likely A, which
+is the one an office-slight reader already sees everywhere.
 
 ### The free version is free, and says so
 
