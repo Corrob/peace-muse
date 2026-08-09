@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Mark from "@/components/Mark";
+import { ARCS } from "@/components/markGeometry";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import styles from "./home.module.css";
 
@@ -31,13 +32,6 @@ const SITE_JSON_LD = {
   ],
 };
 
-const LEGEND = [
-  { word: "Look", color: "#7d6bc0" },
-  { word: "Let", color: "#3e9e8e" },
-  { word: "Learn", color: "#e0a63c" },
-  { word: "Love", color: "#c77fb0" },
-];
-
 export default function Home() {
   return (
     <div className={styles.page}>
@@ -53,34 +47,55 @@ export default function Home() {
           Understand a feeling.<br />
           Take one <em>kind</em> step.
         </h1>
+        {/* Names a felt state rather than a category — "a feeling you can't put
+            down" is something a person recognizes at 11pm, where "any feeling
+            you'd like to understand" asks them to already think in the
+            vocabulary. The two time frames are the permission: you do not have
+            to be in crisis, and an old thing counts. */}
         <p className={styles.tagline}>
-          A few quiet minutes with any feeling you&rsquo;d like to understand —
-          from right now, or a moment you still carry.
+          Four quiet steps for a feeling you can&rsquo;t put down — one from an
+          hour ago, or one you&rsquo;ve carried for years.
         </p>
 
-        <div className={styles.legend} aria-hidden="true">
-          {LEGEND.map((l) => (
-            <span key={l.word}>
-              <i style={{ background: l.color }} />
-              {l.word}
-            </span>
+        {/* The four steps, in order — a list rather than a decorative color key,
+            because these four words are the only description of the practice on
+            the page, and hiding them left a screen reader with none. The swatch
+            is the decoration; the word is the content. */}
+        <ol className={styles.legend}>
+          {ARCS.map((a) => (
+            <li key={a.word}>
+              <i style={{ background: a.color }} aria-hidden="true" />
+              {a.word}
+            </li>
           ))}
-        </div>
+        </ol>
 
         <div className={styles.cta}>
           <Link href="/practice" className="btn btn-primary">
             Begin
           </Link>
-          <p className={styles.cue}>Free &middot; private &middot; nothing saved or sent</p>
+          {/* Two things are kept in localStorage (see lib/storage.ts), so
+              "nothing saved" was false — and a returning visitor is met by name
+              on the very next screen. What is true is that nothing leaves. */}
+          <p className={styles.cue}>Free &middot; private &middot; nothing leaves your device</p>
         </div>
       </main>
 
-      {/* Three links, one destination each — a fourth made this read as a nav bar
-          and competed with the single "Begin". */}
+      {/* Still three links, one destination each — a fourth made this read as a
+          nav bar and competed with the single "Begin". What changed is that they
+          were three equal items of two different kinds: two doorways and a
+          disclaimer, sharing one row and one weight, wrapping raggedly. The
+          doorways now sit together and carry the labels the rest of the site
+          gives those pages; the note gets its own line. Both stay far quieter
+          than an ember button in the middle of the screen. */}
       <footer className={styles.foot}>
-        <Link href="/about">How it works</Link>
-        <Link href="/read">Read the practice</Link>
-        <Link href="/about#care">Not a substitute for care</Link>
+        <nav className={styles.ways} aria-label="More about Peace Muse">
+          <Link href="/about">How it works, and the evidence</Link>
+          <Link href="/read">Read it first</Link>
+        </nav>
+        <p className={styles.note}>
+          <Link href="/about#care">Not a substitute for care</Link>
+        </p>
       </footer>
 
       <script

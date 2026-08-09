@@ -157,6 +157,7 @@ docs/
   research.md           Why the flow is shaped this way, with citations
   music.md              Design spec for adding music — researched, not yet built
   plan.md               The next month: what to build, and how we'll know
+  home-review.md        Thirteen reviewers against the home page, and what changed
   book.md               The book the practice is made of — title, voice, outline
   book-review.md        Twelve readers against that plan, and what changed
   book-research.md      Evidence for the chapters the app never needed
@@ -187,6 +188,14 @@ Keyboard-operable end to end (the wheel is a single tab stop with arrow-key
 navigation), `prefers-reduced-motion` respected throughout, color contrast
 checked against WCAG 2.1 AA, and the whole flow scanned with axe-core.
 Regressions here are bugs — please report them.
+
+One caveat worth knowing before you trust the scan: axe reports text over a
+gradient as `incomplete` rather than as a failure, because it cannot resolve the
+background — so on the home page, where the aura sits behind everything, it
+returns zero violations and twelve unanswered questions. Contrast there is
+measured by sampling the composited pixels instead. That check found a real AA
+failure the scan was silent about; [`docs/home-review.md`](docs/home-review.md)
+§4 has the numbers.
 
 ## Contributing
 
