@@ -47,9 +47,14 @@ export default function Home() {
           Understand a feeling.<br />
           Take one <em>kind</em> step.
         </h1>
+        {/* Names a felt state rather than a category — "a feeling you can't put
+            down" is something a person recognizes at 11pm, where "any feeling
+            you'd like to understand" asks them to already think in the
+            vocabulary. The two time frames are the permission: you do not have
+            to be in crisis, and an old thing counts. */}
         <p className={styles.tagline}>
-          Four quiet steps through any feeling you&rsquo;d like to understand —
-          one from right now, or one you still carry.
+          Four quiet steps for a feeling you can&rsquo;t put down — one from an
+          hour ago, or one you&rsquo;ve carried for years.
         </p>
 
         {/* The four steps, in order — a list rather than a decorative color key,

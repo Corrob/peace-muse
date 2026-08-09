@@ -180,11 +180,37 @@ before you commit to it. The parent — who in the book panel counted the Love s
 and found eight minutes where the text claimed five — asked the same question
 here and got no answer at all.
 
-**Done, partly:** the tagline is now *"Four quiet steps through any feeling you'd
-like to understand — one from right now, or one you still carry."* It stops
-duplicating the next screen, and it gives the four words below it a referent, so
-finding 3's list reads as an expansion of the sentence above rather than as
-decoration. The duration question is **not** answered — see *Reopened*, below.
+**Done, in two passes.** The first only removed the duplication — *"Four quiet
+steps through any feeling you'd like to understand"* — which fixed the collision
+and left the deeper problem the critic had named: every noun on the page was a
+placeholder. *A feeling. Any feeling. One kind step.* Nothing a person could
+recognize themselves in, and the reader this page is for at 11pm does not think
+in the phrase *a feeling I'd like to understand*.
+
+The line now reads:
+
+> Four quiet steps for a feeling you can't put down — one from an hour ago, or
+> one you've carried for years.
+
+*Can't put down* is a felt state rather than a category, and the two time frames
+are the permission clause made concrete: you do not have to be in crisis, and an
+old thing counts. The retired teacher, widowed two years, is inside that sentence
+rather than left to infer she is welcome — which does nothing for what
+[`book-review.md`](./book-review.md) §5 calls the grief hole, that being a hole in
+the argument, but does let her through the door. "Four quiet steps" survives both
+passes, so finding 3's list still reads as an expansion of the sentence above it
+rather than as decoration.
+
+Measured before shipping: three candidate lines, each rendered in place, all
+three exactly three lines and identical in height to the one they replaced at
+every viewport — the 34ch cap and `text-wrap: pretty` absorb 18 to 22 words the
+same way. So this was an editorial choice with no layout cost, which is worth
+knowing the next time this line is argued about.
+
+Two costs, taken knowingly. The line narrows toward stuck, heavy feelings, and so
+reads past the calm nightly-review user — `plan.md`'s fourth gap, one shape for
+every occasion, which a tagline cannot fix anyway. And the duration question is
+still **not** answered — see *Reopened*, below.
 
 ### 6. Smaller findings taken as-is
 
