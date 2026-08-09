@@ -14,8 +14,11 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* 26% put the peak's brightest pixels under the eyebrow, where --faint
+     measured 3.11:1. The warmth people actually read comes from .halo::before,
+     right behind the arcs; this layer only has to carry it outward. */
   background:
-    radial-gradient(48% 38% at 50% 34%, color-mix(in oklab, var(--glow) 26%, transparent), transparent 70%),
+    radial-gradient(48% 38% at 50% 34%, color-mix(in oklab, var(--glow) 18%, transparent), transparent 70%),
     radial-gradient(70% 55% at 50% 118%, color-mix(in oklab, var(--glow) 12%, transparent), transparent 70%),
     linear-gradient(180deg, var(--bg), var(--bg-2));
 }
@@ -29,7 +32,10 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 48px 24px 24px;
+  /* Every vertical value on this page is a clamp whose floor is small enough to
+     keep the footer — and with it the route to real help — above the fold on a
+     320x568 screen. The ceilings are what a tall screen still gets. */
+  padding: clamp(20px, 4vh, 48px) 24px 16px;
   gap: 0;
 }
 
@@ -44,7 +50,10 @@
 }
 /* On short screens the halo is the first thing that should give up space. */
 @media (max-height: 720px) {
-  .halo { width: min(150px, 34vw); margin-bottom: 20px; }
+  .halo { width: min(150px, 34vw); margin-bottom: 18px; }
+}
+@media (max-height: 660px) {
+  .halo { width: min(104px, 26vw); margin-bottom: 12px; }
 }
 /* Ambient warmth behind the arcs, replacing the old blurred-ring glow. */
 .halo::before {
@@ -64,14 +73,18 @@
 }
 
 
+/* --faint is 5.34:1 on --bg, but the eyebrow sits at the aura's peak rather
+   than on --bg, and measured 3.11:1 there — a real AA failure that axe reports
+   as "incomplete" rather than as a violation, because it cannot resolve a
+   gradient. Dimming the aura and lifting this to --muted clears it. */
 .eyebrow {
   font-family: var(--sans);
   font-size: 12px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
   font-weight: 600;
-  margin: 0 0 22px;
+  margin: 0 0 clamp(12px, 2.4vh, 22px);
 }
 .title {
   font-family: var(--serif);
@@ -84,10 +97,16 @@
   max-width: 18ch;
 }
 .title em { font-style: italic; color: var(--ember); }
+/* The headline is sized off width, so on a short-but-not-narrow screen it is
+   the one block that never gives anything back. Below 660px it does. */
+@media (max-height: 660px) {
+  .title { font-size: clamp(30px, 7.5vw, 46px); }
+  .tagline { font-size: 15.5px; }
+}
 .tagline {
   color: var(--muted);
   font-size: clamp(16px, 2.4vw, 18.5px);
-  margin: 20px 0 0;
+  margin: clamp(12px, 2.4vh, 20px) 0 0;
   max-width: 34ch;
   text-wrap: pretty;
 }
@@ -95,11 +114,13 @@
 .legend {
   display: flex;
   gap: clamp(10px, 3.5vw, 26px);
-  margin: clamp(30px, 6vh, 44px) 0 0;
+  margin: clamp(18px, 5vh, 44px) 0 0;
+  padding: 0;
+  list-style: none;
   flex-wrap: wrap;
   justify-content: center;
 }
-.legend span {
+.legend li {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -115,11 +136,11 @@
 }
 
 .cta {
-  margin-top: clamp(30px, 6vh, 46px);
+  margin-top: clamp(22px, 5vh, 46px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: clamp(10px, 1.6vh, 14px);
 }
 .cue {
   font-size: 14.5px;
@@ -127,13 +148,15 @@
   margin: 0;
 }
 
+/* Three links that wrap to two rows on every phone — so the row gap is tight,
+   and the block is cheap enough in height to stay on the first screen. */
 .foot {
   position: relative;
   z-index: 1;
-  padding: 20px 24px 26px;
+  padding: clamp(12px, 2vh, 20px) 24px clamp(14px, 2.4vh, 26px);
   display: flex;
   justify-content: center;
-  gap: 22px;
+  gap: 6px 22px;
   flex-wrap: wrap;
   font-size: 13px;
 }
