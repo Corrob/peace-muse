@@ -5,8 +5,13 @@ other way round.
 **Purpose:** decide the title, the reader, the voice, and the shape, then hold a
 chapter-by-chapter outline with word targets and honest sourcing, so drafting is
 writing rather than deciding.
-**Status:** plan. No manuscript exists yet. The four `/read` essays are a real
-first draft of roughly a seventh of it, and are marked as such below.
+**Status:** drafting. [`book/`](../book/) exists — the full scaffold, the claim
+manifest, and chapter 20. The four `/read` essays are a real first draft of
+roughly a seventh of the rest, and are marked as such below. **The verification
+rule is amended:** unconfirmed figures may enter the manuscript carrying a
+marker, and the gate moves to the moment the book leaves the repo. See
+[`book/README.md`](../book/README.md) for the convention and
+[`book/CLAIMS.md`](../book/CLAIMS.md) for the manifest that enforces it.
 **See also:** [`research.md`](./research.md) is the ceiling — nothing may be
 claimed in the book that isn't established there, and its §5 cautions bind every
 chapter. [`plan.md`](./plan.md) is the app's next month, and §"Past the month"
@@ -312,14 +317,19 @@ didn't — through all four steps. It works, and it is not enough for a book:
 readers whose hard week is not an office slight will conclude this is a practice
 for office slights.
 
-**Three threads, rotating.** Each appears in every part, so each gets carried
-through a full turn, and no part belongs to one kind of trouble.
+**Three threads.** Each gets carried through a full turn, and no part belongs to
+one kind of trouble.
 
 | Thread | The incident | Feeling → need it lands on |
 |---|---|---|
-| **A** *(exists)* | A colleague said they would handle it; in the meeting it came up as not done, and they said nothing. | resentful → mattering |
+| **D** *(new — the spine)* | You snapped at someone you love, over nothing, and the ten minutes after were worse than the ten minutes before. | ashamed → to be fair to yourself |
 | **B** *(new)* | A short, sharp exchange with someone you live with, over something that was not the thing. | hurt → to be seen |
 | **C** *(new)* | 2am, nothing happened, the day is tomorrow and the chest is tight. | overwhelmed → rest |
+| ~~**A**~~ *(cut — see §11)* | ~~A colleague said they would handle it; in the meeting it came up as not done, and they said nothing.~~ | ~~resentful → mattering~~ |
+
+A is cut rather than demoted. It stays in `lib/essays.ts`, where it works and
+where a web reader meets it once — the book is where it had to give way, because
+it is the thread that made this look like a practice for office slights.
 
 Rules: they are illustrations, not case studies, and are written as such — no
 clinical framing, no outcome claimed for them. Thread C never resolves neatly;
@@ -343,8 +353,10 @@ whose thread existed reacted to it, unprompted and hard:
 
 So the threads stay and the rotation goes:
 
-- **Thread A is the spine.** It appears in every part, consecutively, exactly as
-  it does in the essays now — one incident moving forward, four times.
+- **Thread D is the spine.** It appears in every part, consecutively — one
+  incident moving forward, four times — in the shape thread A has in the essays
+  now. Unlike A, it has no draft, and unlike A it reaches Part I before the book
+  can answer it. See the cost noted in §11.
 - **Threads B and C get one continuous turn each**, as short interstitials
   between parts. Start to finish, uninterrupted, ~800 words apiece. B sits
   between Parts II and III; C sits between Parts IV and V, where the reader has
@@ -620,8 +632,9 @@ Genuinely new, in rough order of difficulty:
 2. **Part V entire** — ~7,400 words with no existing draft.
 3. **Chapter 10's rewrite.** Not new words so much as a new honesty: the thesis
    chapter has to carry the subtitle while saying its own frame is unevidenced.
-4. **Threads B, C, and probably D** — full incidents, continuous, plus thread A's
-   spine reworked so it survives without the others interleaved. *(panel)*
+4. **Threads D, B and C** — D as the spine, carried consecutively through every
+   part, plus B and C as continuous interstitials. All three are new writing;
+   thread A is cut (§5), so nothing here is a rework. *(panel)*
 5. **Chapter 7** — the safety chapter, from one unsourced paragraph, and now
    needing a different frame than it started with (see `book-research.md`).
 6. **Front matter** — hardest per word in the book, because it is a promise, and
@@ -692,9 +705,14 @@ book from a table.
 The manuscript goes in **`book/`** at the repo root — one markdown file per
 chapter, numbered, near-plain text. Same reasoning as `lib/essays.ts`: it stays
 editable, diffable, and liftable into a manuscript without touching markup. It
-sits outside `app/` and `lib/`, so it has no effect on the build or the tests.
+sits outside `app/` and `lib/`, so it has no effect on the app's build or the
+app's tests. It carries **its own check** — `npm run book:check`, which reads only
+`book/` — because the amended verification rule (see the status note at the top)
+is only safe if its gate is mechanical rather than remembered. Forty thousand
+words of inline `TODO` are invisible by chapter six.
 
-`book/` carries **its own `LICENSE`** (CC BY 4.0, per §11) and says so in its
+`book/` carries **its own `LICENSE`** (CC BY-NC-SA 4.0, per §11 — an earlier
+draft of this line said CC BY, which §11 superseded) and says so in its
 `README`, so the repo's root MIT doesn't silently appear to cover the manuscript
 and nobody has to guess which terms they're printing under.
 
@@ -848,11 +866,20 @@ earlier than it looks.
   also the cheapest possible answer to the parent persona who reads in ten-minute
   fragments and said they would raid the book rather than read it.
 
-**And one decision still open from §5: is there a thread D?** Shame following
-your own behavior toward someone you love is the most common hard feeling there
-is, no current thread carries it, and it is the state chapter 13 exists for. If
-only three threads fit, it should probably displace one — most likely A, which
-is the one an office-slight reader already sees everywhere.
+**Decided: there is a thread D, and it displaces A.** Shame following your own
+behavior toward someone you love is the most common hard feeling there is, no
+other thread carries it, and it is the state chapter 13 exists for. A is the
+thread an office-slight reader already sees everywhere, and it is the one the
+essays have run into the ground; D is the one the parent persona said nobody had
+written. So: **D is the spine** — the incident that moves forward through every
+part, consecutively — and B and C keep their continuous interstitials.
+
+The cost, stated so it is not discovered later: A is the thread with an existing
+draft, so the spine is now new writing rather than a rework, and thread D lands
+its first appearance in Part I where the reader has not yet been given the
+warmth step. Chapter 1 therefore opens on a feeling the book cannot answer for
+another two hundred pages, which is either the most honest possible start or a
+reason to reconsider. Test it at the five-reader gate in §8.
 
 ### The free version is free, and says so
 
@@ -921,6 +948,11 @@ the possibility of a review rather than being surprised by it.
   argument, and the person it is for is the least able to tell us it landed
   wrong. Put it in front of five people, per `plan.md` week 1, and include at
   least one who has lost someone.
+- **Thread D as the spine needs the same treatment.** It is now the incident the
+  whole book carries, chosen on one persona's objection, and it puts shame in
+  chapter 1. If the five-reader gate says the opening is unbearable rather than
+  recognizable, B becomes the spine and D moves to Part IV where the warmth
+  arrives. Decided in §11, reversible in one edit.
 
 - **The cover.** The only design spend in the book, and with no interior art it
   is carrying the entire visual identity. The four-arc mark

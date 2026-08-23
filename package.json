@@ -20,7 +20,8 @@
     "build": "next build",
     "start": "next start -p 4820",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "book:check": "node book/check.mjs"
   },
   "dependencies": {
     "next": "^15.5.22",

@@ -1,0 +1,61 @@
+The manuscript in this directory is licensed under the
+
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+    License (CC BY-NC-SA 4.0)
+
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+Copyright (c) 2026 Cory Harasha
+
+Canonical license text:  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Human-readable summary:  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+--------------------------------------------------------------------------------
+NOTE — THIS FILE DOES NOT YET CONTAIN THE LEGAL TEXT
+
+The authoritative CC BY-NC-SA 4.0 legalcode is not reproduced below. It must be
+pasted in from the canonical URL above before publication. It is omitted rather
+than paraphrased because a license reconstructed from memory is not a license.
+Until then, the terms are incorporated by reference: the canonical text at the
+URL above governs.
+--------------------------------------------------------------------------------
+
+WHAT THIS COVERS
+
+Everything in this `book/` directory: the manuscript, its front and back matter,
+and the practice card.
+
+WHAT IT DOES NOT COVER
+
+The rest of this repository, which is MIT-licensed — the application code and the
+practice text and vocabulary in `lib/`. See the LICENSE file at the repository
+root. MIT is a software license; it says "the Software," carries warranty language
+written for code, and offers no attribution convention a prose reader would
+recognize. Hence two licenses.
+
+WHAT YOU MAY DO WITHOUT ASKING
+
+Copy it, print it, photocopy the card, hand it to a client or a student, quote it,
+translate it, adapt it, put it on a wall — for any noncommercial purpose, with
+attribution, and with adaptations shared under these same terms.
+
+The practice on one page is meant to be photocopied. That is not a grudging
+permission; it is the point.
+
+ON "NONCOMMERCIAL"
+
+The NonCommercial clause exists for one narrow reason: CC BY permits commercial
+use, which would let anyone wrap this manuscript in a cover, list it for sale,
+attribute in six-point type on the copyright page, and outrank the original. That
+happens to openly licensed books routinely.
+
+It is not meant to stop a professional from using this in their work. If you are a
+therapist, teacher, counselor, chaplain, or facilitator including a chapter in
+something people pay you for, the answer is yes — ask, and it will be yes.
+
+NO WARRANTY
+
+This book is not therapy, not diagnosis, and not a substitute for professional
+care. It is not built for crisis. See "Before you start," which is the first page
+for a reason. To the extent permitted by law, the work is provided as-is and the
+author disclaims all warranties and liability arising from its use.
